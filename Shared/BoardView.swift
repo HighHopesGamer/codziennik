@@ -1,22 +1,5 @@
 import SwiftUI
 
-/// Przerywana linia jak w maszynopisie.
-nonisolated struct DashedRule: Shape {
-    var vertical = false
-
-    func path(in rect: CGRect) -> Path {
-        var p = Path()
-        if vertical {
-            p.move(to: CGPoint(x: rect.midX, y: rect.minY))
-            p.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
-        } else {
-            p.move(to: CGPoint(x: rect.minX, y: rect.midY))
-            p.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
-        }
-        return p
-    }
-}
-
 /// Tablica: 25% zegar, 25% pogoda, 50% trzy bloki wiadomości. Na szerokim polu (iPad,
 /// widget „bardzo duży”, poziomo) te same proporcje układają się w kolumny.
 struct BoardView: View {
@@ -70,9 +53,9 @@ struct BoardView: View {
         .environment(\.locale, locale)
     }
 
+    /// Odstęp między segmentami (bez linii – czysty, minimalistyczny układ).
     private func rule(vertical: Bool) -> some View {
-        DashedRule(vertical: vertical)
-            .stroke(style.ink.opacity(0.45), style: StrokeStyle(lineWidth: 1, dash: [3, 4]))
+        Color.clear
             .frame(width: vertical ? 14 : nil, height: vertical ? nil : 9)
             .accessibilityHidden(true)
     }
@@ -243,7 +226,7 @@ struct BoardView: View {
     static func footer(_ item: NewsItem, now: Date, locale: Locale) -> String {
         let formatter = RelativeDateTimeFormatter()
         formatter.locale = locale
-        formatter.unitsStyle = .abbreviated
+        formatter.unitsStyle = .short
         let when = item.publishedDate > now.addingTimeInterval(-60)
             ? L10n.tr("time.now")
             : formatter.localizedString(for: item.publishedDate, relativeTo: now)

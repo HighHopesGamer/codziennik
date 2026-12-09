@@ -128,7 +128,7 @@ struct ContentView: View {
         .clipShape(.rect(cornerRadius: 22))
         .overlay {
             RoundedRectangle(cornerRadius: 22)
-                .strokeBorder(style.ink.opacity(0.35), style: StrokeStyle(lineWidth: 1, dash: [3, 4]))
+                .strokeBorder(style.ink.opacity(0.18), lineWidth: 1)
         }
         .accessibilityLabel(L10n.tr("preview"))
     }
@@ -141,7 +141,9 @@ struct ContentView: View {
             ForEach(0..<BoardSettings.slotCount, id: \.self) { slot in
                 let topic = TopicCatalog.shared.topic(model.topics[slot])
                 row(number: "\(slot + 1).", title: topic?.title ?? "—",
-                    subtitle: topic.flatMap { t in TopicCatalog.shared.categories.first { $0.id == t.category }?.title }) {
+                    subtitle: topic.flatMap { t in
+                        TopicCatalog.shared.categories.first { $0.id == t.category }?.title
+                    }.flatMap { $0 == topic?.title ? nil : $0 }) {
                     pickingSlot = PickerSlot(id: slot)
                 }
             }

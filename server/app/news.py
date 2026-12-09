@@ -24,6 +24,10 @@ MAX_AGE_H = 24 * 7      # starsze wpisy pomijamy całkowicie
 MAX_PER_SOURCE = 2      # różnorodność: najwyżej tyle wpisów z jednego serwisu na temat
 ITEMS_PER_TOPIC = 8     # ile wpisów trzymamy na temat
 USER_AGENT = "Mozilla/5.0 (compatible; CodziennikBot/1.0; czytnik RSS)"
+ENRICH_PER_RUN = 120    # ile brakujących opisów uzupełniamy w jednym odświeżeniu
+_META_DESC = re.compile(
+    r'<meta\s+[^>]*(?:property|name)=["\'](?:og:description|description|twitter:description)["\'][^>]*>', re.I)
+_CONTENT = re.compile(r'content=["\']([^"\']*)["\']', re.I)
 
 
 @dataclass
@@ -99,6 +103,8 @@ class NewsStore:
         self.feed_status: dict[str, dict] = {}
         self.updated_at: float = 0
         self._etags: dict[str, dict] = {}
+        # opisy pobrane ze stron artykułów (gdy RSS ich nie ma): url -> [opis, czas]
+        self.extra: dict[str, list] = {}
         self._matchers = [TopicMatcher(t) for t in TOPICS]
         self._load()
 
@@ -111,6 +117,7 @@ class NewsStore:
             data = json.loads(path.read_text("utf-8"))
             self.items = {k: [Item(**i) for i in v] for k, v in data["items"].items() if k in FEEDS}
             self.updated_at = data.get("updated_at", 0)
+            self.extra = data.get("extra", {})
             self._rebuild(time.time())
             log.info("Wczytano snapshot z %s", time.ctime(self.updated_at))
         except Exception:
@@ -119,12 +126,49 @@ class NewsStore:
     def _save(self):
         self.data_dir.mkdir(parents=True, exist_ok=True)
         tmp = self.data_dir / "snapshot.json.tmp"
-        tmp.write_text(json.dumps({"updated_at": self.updated_at,
+        tmp.write_text(json.dumps({"updated_at": self.updated_at, "extra": self.extra,
                                    "items": {k: [asdict(i) for i in v] for k, v in self.items.items()}},
                                   ensure_ascii=False), "utf-8")
         tmp.replace(self.data_dir / "snapshot.json")
 
     # ---- pobieranie
+    async def _enrich(self, client: httpx.AsyncClient, now: float) -> bool:
+        """Uzupełnia opisy wiadomości wybranych do tematów, którym RSS nie dał opisu."""
+        self.extra = {u: v for u, v in self.extra.items() if now - v[1] < MAX_AGE_H * 3600}
+        missing = []
+        for items in self.topics.values():
+            for it in items:
+                if not it["summary"] and it["url"] not in self.extra and it["url"] not in missing:
+                    missing.append(it["url"])
+        missing = missing[:ENRICH_PER_RUN]
+        if not missing:
+            return False
+        sem = asyncio.Semaphore(4)
+
+        async def one(url: str):
+            async with sem:
+                desc = ""
+                try:
+                    async with client.stream("GET", url) as r:
+                        body = b""
+                        async for chunk in r.aiter_bytes():
+                            body += chunk
+                            if len(body) > 300_000 or b"</head>" in body:
+                                break
+                    html_head = body.decode("utf-8", "ignore")
+                    for tag in _META_DESC.findall(html_head):
+                        m = _CONTENT.search(tag)
+                        if m and len(clean(m.group(1))) > 30:
+                            desc = first_sentence(clean(m.group(1)))
+                            break
+                except Exception as exc:
+                    log.debug("Opis %s: %s", url, exc)
+                self.extra[url] = [desc, now]
+
+        await asyncio.gather(*(one(u) for u in missing))
+        log.info("Uzupełniono opisy: %d", sum(1 for u in missing if self.extra[u][0]))
+        return True
+
     async def _fetch_one(self, client: httpx.AsyncClient, feed_id: str, url: str, now: float):
         headers = {}
         cache = self._etags.get(feed_id, {})
@@ -152,8 +196,10 @@ class NewsStore:
         async with httpx.AsyncClient(timeout=20, follow_redirects=True, limits=limits,
                                      headers={"User-Agent": USER_AGENT}) as client:
             await asyncio.gather(*(self._fetch_one(client, fid, url, now) for fid, url in FEEDS.items()))
-        self.updated_at = now
-        self._rebuild(now)
+            self.updated_at = now
+            self._rebuild(now)
+            if await self._enrich(client, now):
+                self._rebuild(now)
         self._save()
         ok = sum(1 for s in self.feed_status.values() if s.get("ok"))
         log.info("Odświeżono %d/%d kanałów", ok, len(FEEDS))
@@ -162,6 +208,12 @@ class NewsStore:
         pool = [i for items in self.items.values() for i in items if now - i.published <= MAX_AGE_H * 3600]
         pool.sort(key=lambda i: i.published, reverse=True)
         self.topics = {m.id: self._select(m, pool, now) for m in self._matchers}
+        for items in self.topics.values():
+            for it in items:
+                if not it["summary"]:
+                    extra = self.extra.get(it["url"])
+                    if extra and extra[0] and not is_redundant(extra[0], it["title"]):
+                        it["summary"] = extra[0]
 
     @staticmethod
     def _select(m: TopicMatcher, pool: list[Item], now: float) -> list[dict]:
