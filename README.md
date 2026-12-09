@@ -1,6 +1,6 @@
 # codziennik
 
-Spokojna tablica na iPhone'a i iPada w stylu e-ink / maszyny do pisania: zegar (25%), pogoda dla bieżącej lokalizacji (25%) i trzy tematy z polskich serwisów RSS (50%), wybierane spośród 100. Widget (Duży, Bardzo duży, Średni) i tablica na cały ekran.
+Spokojna tablica na iPhone'a i iPada w stylu e-ink / maszyny do pisania: zegar (25%), pogoda dla bieżącej lokalizacji (25%) i trzy tematy z polskich serwisów RSS (50%), wybierane spośród ponad 100 (m.in. okazje i promocje z Pepper). Strzałka odświeżania od razu pokazuje inne wiadomości. Widget (Duży, Bardzo duży, Średni) i tablica na cały ekran.
 
 ## Części
 

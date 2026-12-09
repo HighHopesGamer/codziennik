@@ -22,14 +22,14 @@ widget,wiadomości,pogoda,zegar,tablica,e-ink,newsy,sport,polityka,RSS,iPad,mini
 
 Pierwsza wersja.
 
-### desc (1242/4000)
+### desc (1266/4000)
 
 codziennik to spokojna tablica na iPhone'a i iPada, inspirowana papierem e-ink i maszyną do pisania. Dwa kolory, dużo powietrza, zero krzykliwych powiadomień.
 
 Na jednym ekranie:
 • duży zegar i data,
 • pogoda dla miejsca, w którym jesteś – temperatura, zachmurzenie, wiatr i opady,
-• trzy tematy, które sam wybierasz spośród 100: od najważniejszych wiadomości, przez polską i zagraniczną politykę, gospodarkę i technologie, po kolarstwo, siatkówkę, fotografię czy astronomię.
+• trzy tematy, które sam wybierasz spośród ponad 100: od najważniejszych wiadomości i okazji z Pepper, przez polską i zagraniczną politykę, gospodarkę i technologie, po kolarstwo, siatkówkę, fotografię czy astronomię.
 
 Każdy temat to nagłówek i jedno krótkie zdanie z polskich serwisów informacyjnych. Wiadomości zmieniają się co godzinę, a stuknięcie otwiera cały artykuł u wydawcy.
 
@@ -69,14 +69,14 @@ widget,news,weather,clock,board,e-ink,headlines,Poland,Polish,sport,politics,RSS
 
 First release.
 
-### desc (1189/4000)
+### desc (1201/4000)
 
 codziennik is a calm board for iPhone and iPad, inspired by e-ink paper and typewriters. Two colours, plenty of space and nothing shouting at you.
 
 On one screen:
 • a large clock and the date,
 • the weather where you are – temperature, sky, wind and precipitation,
-• three topics you choose from 100: top stories, Polish and world politics, business, technology, cycling, volleyball, photography, astronomy and more.
+• three topics you choose from over 100: top stories, deals, Polish and world politics, business, technology, cycling, volleyball, photography, astronomy and more.
 
 Each topic shows a headline and one short sentence from Polish news sites. Stories change every hour, and a tap opens the full article on the publisher's site.
 
@@ -116,14 +116,14 @@ Widget,Nachrichten,Wetter,Uhr,Tafel,E-Ink,Schlagzeilen,Polen,polnisch,Sport,Poli
 
 Erste Version.
 
-### desc (1296/4000)
+### desc (1311/4000)
 
 codziennik ist eine ruhige Tafel für iPhone und iPad, inspiriert von E-Ink-Papier und Schreibmaschinen. Zwei Farben, viel Luft und nichts, was dich anschreit.
 
 Auf einem Bildschirm:
 • eine große Uhr mit Datum,
 • das Wetter an deinem Ort – Temperatur, Himmel, Wind und Niederschlag,
-• drei Themen deiner Wahl aus 100: Top-Meldungen, polnische und internationale Politik, Wirtschaft, Technik, Radsport, Volleyball, Fotografie, Astronomie und mehr.
+• drei Themen deiner Wahl aus über 100: Top-Meldungen, Angebote, polnische und internationale Politik, Wirtschaft, Technik, Radsport, Volleyball, Fotografie, Astronomie und mehr.
 
 Jedes Thema zeigt eine Schlagzeile und einen kurzen Satz aus polnischen Nachrichtenseiten. Die Meldungen wechseln stündlich; ein Tipp öffnet den ganzen Artikel beim Verlag.
 
