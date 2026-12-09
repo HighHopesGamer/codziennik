@@ -1,4 +1,4 @@
-"""Katalog źródeł RSS i 100 tematów aplikacji Codziennik.
+"""Katalog źródeł RSS i ponad 100 tematów aplikacji Codziennik.
 
 Temat = kanały dedykowane (wszystkie wpisy) + słowa kluczowe dopasowywane
 do wszystkich pobranych wpisów. Słowo kluczowe to początek wyrazu (bez
@@ -134,6 +134,7 @@ FEEDS = {
     "sf_plywanie": "https://sportowefakty.wp.pl/plywanie/rss.xml",
     "sf_szachy": "https://sportowefakty.wp.pl/szachy/rss.xml",
     "sf_esport": "https://sportowefakty.wp.pl/esport/rss.xml",
+    "pepper_hot": "https://www.pepper.pl/rss/gor%C4%85ce",
     "ps_all": "https://www.polsatsport.pl/rss/wszystkie.xml",
     "ps_pilka": "https://www.polsatsport.pl/rss/pilkanozna.xml",
     "ps_siatkowka": "https://www.polsatsport.pl/rss/siatkowka.xml",
@@ -187,6 +188,7 @@ GENERAL_FEEDS = ["tvn_najnowsze", "polsat_all", "polsat_polska", "rmf_all", "rmf
 
 # Czytelne nazwy źródeł (po nazwie hosta kanału).
 SOURCE_NAMES = {
+    "pepper.pl": "Pepper",
     "tvn24.pl": "TVN24", "polsatnews.pl": "Polsat News", "rmf24.pl": "RMF24", "interia.pl": "Interia",
     "onet.pl": "Onet", "wp.pl": "WP", "money.pl": "Money.pl", "gazeta.pl": "Gazeta.pl", "rp.pl": "Rzeczpospolita",
     "newsweek.pl": "Newsweek", "wprost.pl": "Wprost", "dorzeczy.pl": "Do Rzeczy", "oko.press": "OKO.press",
@@ -311,6 +313,7 @@ TOPICS = [
     T("zakupy", "gospodarka", "Zakupy i konsument", "Shopping & consumers", "Einkauf & Verbraucher",
       kw=["sklep", "Biedronk", "Lidl", "Żabk", "konsument", "=UOKiK", "handel", "handlow", "zakup", "promocj",
           "ceny żywności", "drożej", "tanieje", "drożeje", "zwrot towaru"]),
+    T("okazje", "gospodarka", "Okazje i promocje", "Deals & promotions", "Angebote & Rabatte", ["pepper_hot"]),
     T("media", "gospodarka", "Media i marketing", "Media & marketing", "Medien & Marketing",
       ["wirtualnemedia", "press"]),
     # --- Technologie (10)
@@ -479,6 +482,29 @@ TOPICS = [
       kw=["Kościół", "Kościoła", "Kościele", "Kościołem", "kościeln", "papież", "papieża", "papieżem", "Watykan",
           "biskup", "arcybiskup", "ksiądz", "księdza", "księża", "duchown", "Episkopat", "Leon XIV", "parafi",
           "pielgrzym"]),
+    # --- Dodane w grudniu 2026 (ponad 100)
+    T("niemcy", "wiadomosci", "Niemcy", "Germany", "Deutschland", [], scope=GENERAL_FEEDS,
+      kw=['Niemc', 'niemieck', '=Berlin', 'Bundestag', '=Merz', '=AfD', 'Bundeswehr', '=RFN']),
+    T("wielka-brytania", "wiadomosci", "Wielka Brytania", "United Kingdom", "Großbritannien", [], scope=GENERAL_FEEDS,
+      kw=['Wielk Brytan', 'brytyjsk', 'Londyn', '=Starmer', 'Downing Street', 'Brytyjczy']),
+    T("wybory-sondaze", "wiadomosci", "Wybory i sondaże", "Elections & polls", "Wahlen & Umfragen", [], scope=GENERAL_FEEDS,
+      kw=['sondaż', '~wybory', '~wyborach', '~wyborów', 'kampani wyborcz', '=PKW', 'frekwencj', 'referend']),
+    T("prawo-sady", "spoleczenstwo", "Prawo i sądy", "Law & courts", "Recht & Gerichte", [], scope=GENERAL_FEEDS,
+      kw=['~sąd', '~sądu', '~sądzie', 'sędzi', 'Trybunał', 'prokurat', 'wyrok', '=KRS', 'Sąd Najwyższ', 'kodeks']),
+    T("emerytury", "gospodarka", "Emerytury i ZUS", "Pensions", "Renten", [],
+      kw=['emeryt', '=ZUS', '~renta', '~renty', 'waloryzacj', 'czternast']),
+    T("ceny-paliw", "gospodarka", "Ceny paliw", "Fuel prices", "Spritpreise", [],
+      kw=['paliw', 'benzyn', 'olej napędow', '=LPG', '=e-petrol', 'stacj benzynow', 'na stacjach']),
+    T("pogoda-ostrzezenia", "spoleczenstwo", "Pogoda i ostrzeżenia", "Weather & warnings", "Wetter & Unwetter", [], scope=GENERAL_FEEDS,
+      kw=['=IMGW', '~pogoda', '~pogody', '~pogodę', 'ostrzeżen', 'synoptyk', 'śnieżyc', 'przymrozk', 'wichur', 'gołoledź', 'zamieć', 'upał', 'opady śniegu']),
+    T("lublin", "regiony", "Lublin i Lubelskie", "Lublin region", "Lublin", [],
+      kw=['Lublin', 'lubelsk']),
+    T("gory", "styl", "Góry i Tatry", "Mountains & Tatras", "Berge & Tatra", [],
+      kw=['Tatr', '=TOPR', '=GOPR', 'schronisk', 'Zakopan', 'Karkonosz', 'Bieszczad', 'Giewont', 'himalai', 'ośmiotysięcz', 'Everest', 'Annapurn', '~K2']),
+    T("microsoft", "technologie", "Microsoft i Windows", "Microsoft & Windows", "Microsoft & Windows", [],
+      kw=['Microsoft', 'Windows', '=Xbox', 'Copilot']),
+    T("streaming", "kultura", "Netflix i streaming", "Netflix & streaming", "Netflix & Streaming", [],
+      kw=['Netflix', '=HBO', 'HBO Max', 'Disney+', 'Prime Video', 'SkyShowtime', 'Canal+', 'streaming', 'Apple TV']),
 ]
 
 
@@ -486,11 +512,90 @@ def topic_index():
     return {t["id"]: t for t in TOPICS}
 
 
+# Dodatkowe słowa dla wyszukiwarki tematów w aplikacji (synonimy, marki, skróty).
+ALIASES = {
+    "najwazniejsze": ["wiadomości", "news", "dzisiaj", "kraj"],
+    "polityka-polska": ["sejm", "rząd", "partie", "polityka"],
+    "polityka-swiatowa": ["świat", "zagranica", "dyplomacja", "polityka zagraniczna"],
+    "ukraina-rosja": ["wojna", "Putin", "Zełenski"],
+    "usa": ["Ameryka", "Trump", "Waszyngton"],
+    "okazje": ["pepper", "promocje", "rabaty", "przeceny", "kupony", "zniżki", "wyprzedaż", "deals", "Black Friday"],
+    "zakupy": ["sklepy", "handel", "Biedronka", "Lidl"],
+    "finanse-osobiste": ["oszczędzanie", "kredyt", "lokaty", "pieniądze", "budżet domowy"],
+    "waluty": ["kurs", "euro", "dolar", "frank", "NBP", "stopy procentowe", "RPP"],
+    "kryptowaluty": ["bitcoin", "krypto", "blockchain"],
+    "gielda": ["akcje", "GPW", "WIG", "notowania"],
+    "nieruchomosci": ["mieszkania", "kredyt hipoteczny", "deweloper", "czynsz"],
+    "praca": ["zarobki", "pensja", "rekrutacja", "kariera", "płaca minimalna"],
+    "podatki": ["PIT", "VAT", "skarbówka", "zeznanie"],
+    "energetyka": ["prąd", "gaz", "fotowoltaika", "OZE", "atom"],
+    "ceny-paliw": ["benzyna", "diesel", "LPG", "stacje", "Orlen", "tankowanie"],
+    "emerytury": ["ZUS", "renta", "waloryzacja", "trzynastka", "seniorzy"],
+    "technologie": ["tech", "gadżety", "nowinki"],
+    "smartfony": ["telefon", "komórka", "iPhone", "Samsung", "Xiaomi"],
+    "apple": ["iPhone", "iPad", "Mac", "iOS"],
+    "android": ["Google", "Pixel", "Samsung"],
+    "sztuczna-inteligencja": ["AI", "ChatGPT", "OpenAI", "Claude", "Gemini", "SI"],
+    "cyberbezpieczenstwo": ["hakerzy", "phishing", "oszustwa", "wyciek", "security"],
+    "gry": ["gaming", "PlayStation", "Xbox", "Nintendo", "PC", "konsole"],
+    "sprzet": ["komputer", "laptop", "karta graficzna", "procesor", "PC"],
+    "microsoft": ["Windows", "Xbox", "Office", "Copilot"],
+    "internet": ["social media", "Facebook", "TikTok", "Instagram", "X", "YouTube"],
+    "kosmos": ["NASA", "astronomia", "rakiety", "SpaceX", "planety"],
+    "medycyna": ["lekarze", "szpital", "NFZ", "choroby", "leki"],
+    "klimat": ["ekologia", "środowisko", "smog", "zmiany klimatu"],
+    "przyroda": ["zwierzęta", "natura", "las"],
+    "pilka-nozna": ["futbol", "football", "piłka", "mecz"],
+    "reprezentacja": ["kadra", "Biało-Czerwoni", "Lewandowski"],
+    "liga-mistrzow": ["Champions League", "Liga Europy", "Liga Konferencji"],
+    "pilka-zagraniczna": ["Premier League", "La Liga", "Bundesliga", "Serie A"],
+    "motorsport": ["F1", "Formuła 1", "rajdy", "Kubica"],
+    "tenis": ["Świątek", "Hurkacz", "Wimbledon"],
+    "skoki": ["skoki narciarskie", "Puchar Świata"],
+    "mma": ["KSW", "UFC"],
+    "koszykowka": ["NBA", "kosz"],
+    "esport": ["e-sport", "Counter-Strike", "CS2", "League of Legends", "gaming"],
+    "film": ["kino", "premiery", "filmy"],
+    "seriale": ["Netflix", "HBO", "serial"],
+    "streaming": ["Netflix", "HBO Max", "Disney+", "Prime Video", "VOD", "SkyShowtime"],
+    "muzyka": ["koncerty", "płyty", "rap", "rock", "pop"],
+    "ksiazki": ["literatura", "czytanie", "nowości wydawnicze"],
+    "show-biznes": ["gwiazdy", "celebryci", "plotki", "pudelek"],
+    "fantastyka": ["komiks", "anime", "manga", "fantasy", "sci-fi", "Marvel", "Star Wars"],
+    "zdrowie": ["profilaktyka", "choroby", "lekarz"],
+    "dieta-fitness": ["odchudzanie", "siłownia", "trening", "fit"],
+    "kuchnia": ["przepisy", "gotowanie", "jedzenie", "obiad"],
+    "podroze": ["wakacje", "urlop", "turystyka", "loty", "wycieczki"],
+    "gory": ["Tatry", "Zakopane", "szlaki", "TOPR", "turystyka górska", "Himalaje"],
+    "moda-uroda": ["kosmetyki", "ubrania", "trendy", "makijaż"],
+    "rodzina": ["dzieci", "rodzice", "ciąża", "wychowanie"],
+    "zwierzeta": ["psy", "koty", "pies", "kot", "weterynarz"],
+    "dom-ogrod": ["remont", "wnętrza", "ogród", "rośliny", "DIY"],
+    "motoryzacja": ["samochody", "auta", "auto", "kierowcy"],
+    "elektromobilnosc": ["Tesla", "elektryki", "EV", "ładowarki"],
+    "kryminalne": ["przestępstwa", "policja", "wypadki", "kryminał"],
+    "prawo-sady": ["sąd", "prokuratura", "Trybunał", "wyroki", "prawnik"],
+    "pogoda-ostrzezenia": ["IMGW", "prognoza", "śnieg", "burze", "upał", "alerty"],
+    "kolej-transport": ["PKP", "pociągi", "komunikacja", "autobusy", "tramwaje"],
+    "lotnictwo": ["samoloty", "lotnisko", "LOT", "loty"],
+    "obronnosc": ["armia", "wojsko", "NATO", "MON", "zbrojenia"],
+    "religia": ["papież", "Watykan", "Kościół katolicki"],
+    "wybory-sondaze": ["sondaże", "wybory", "PKW", "kampania", "referendum"],
+    "niemcy": ["Berlin", "Bundestag", "Deutschland"],
+    "wielka-brytania": ["UK", "Anglia", "Londyn", "Brexit"],
+    "warszawa": ["stolica", "Mazowsze"],
+    "trojmiasto": ["Gdańsk", "Gdynia", "Sopot"],
+    "slask": ["Katowice", "Górny Śląsk"],
+    "lublin": ["Lubelszczyzna", "lubelskie"],
+}
+
+
 def public_catalog():
     """Wersja katalogu bez źródeł — dla aplikacji."""
     return {
         "categories": CATEGORIES,
-        "topics": [{"id": t["id"], "category": t["category"], "name": t["name"]} for t in TOPICS],
+        "topics": [{"id": t["id"], "category": t["category"], "name": t["name"],
+                    "aliases": ALIASES.get(t["id"], [])} for t in TOPICS],
     }
 
 

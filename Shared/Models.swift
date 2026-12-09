@@ -44,16 +44,19 @@ nonisolated struct BoardSnapshot: Codable, Sendable {
 
     static let empty = BoardSnapshot(weather: nil, news: [:], newsFetchedAt: nil)
 
-    /// Wiadomość pokazywana dla tematu w danej godzinie: co godzinę kolejna z najświeższych.
-    static func rotatedItem(_ items: [NewsItem], at date: Date, window: Int = 4) -> NewsItem? {
+    /// Wiadomość pokazywana dla tematu w danej godzinie: co godzinę kolejna z najświeższych (okno `window`).
+    /// `offset` (przycisk ↻) przesuwa wybór dalej – po całej puli, także poza okno godzinowe.
+    static func rotatedItem(_ items: [NewsItem], at date: Date, offset: Int = 0, window: Int = 4) -> NewsItem? {
         guard !items.isEmpty else { return nil }
         let n = min(items.count, max(window, 1))
         let hour = Int(floor(date.timeIntervalSince1970 / 3600))
-        return items[((hour % n) + n) % n]
+        let base = ((hour % n) + n) % n
+        let count = items.count
+        return items[(((base + offset) % count) + count) % count]
     }
 
-    func item(for topic: String, at date: Date) -> NewsItem? {
-        Self.rotatedItem(news[topic] ?? [], at: date)
+    func item(for topic: String, at date: Date, offset: Int = 0) -> NewsItem? {
+        Self.rotatedItem(news[topic] ?? [], at: date, offset: offset)
     }
 }
 

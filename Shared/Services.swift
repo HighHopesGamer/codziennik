@@ -21,7 +21,7 @@ nonisolated enum NewsClient {
     static func request(topics: [String], base: URL) -> URLRequest {
         var components = URLComponents(url: base.appendingPathComponent("news"), resolvingAgainstBaseURL: false)!
         components.queryItems = [URLQueryItem(name: "topics", value: topics.joined(separator: ",")),
-                                 URLQueryItem(name: "limit", value: "6")]
+                                 URLQueryItem(name: "limit", value: "8")]
         var request = URLRequest(url: components.url!, timeoutInterval: 12)
         request.setValue("Bearer \(ServerConfig.apiKey)", forHTTPHeaderField: "Authorization")
         request.cachePolicy = .reloadIgnoringLocalCacheData

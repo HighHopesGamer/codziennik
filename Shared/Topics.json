@@ -81,7 +81,13 @@
     "pl": "Najważniejsze wiadomości",
     "en": "Top stories",
     "de": "Top-Nachrichten"
-   }
+   },
+   "aliases": [
+    "wiadomości",
+    "news",
+    "dzisiaj",
+    "kraj"
+   ]
   },
   {
    "id": "polityka-polska",
@@ -90,7 +96,13 @@
     "pl": "Polityka polska",
     "en": "Polish politics",
     "de": "Polnische Politik"
-   }
+   },
+   "aliases": [
+    "sejm",
+    "rząd",
+    "partie",
+    "polityka"
+   ]
   },
   {
    "id": "polityka-swiatowa",
@@ -99,7 +111,13 @@
     "pl": "Polityka światowa",
     "en": "World politics",
     "de": "Weltpolitik"
-   }
+   },
+   "aliases": [
+    "świat",
+    "zagranica",
+    "dyplomacja",
+    "polityka zagraniczna"
+   ]
   },
   {
    "id": "unia-europejska",
@@ -108,7 +126,8 @@
     "pl": "Unia Europejska",
     "en": "European Union",
     "de": "Europäische Union"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "usa",
@@ -117,7 +136,12 @@
     "pl": "Stany Zjednoczone",
     "en": "United States",
     "de": "Vereinigte Staaten"
-   }
+   },
+   "aliases": [
+    "Ameryka",
+    "Trump",
+    "Waszyngton"
+   ]
   },
   {
    "id": "ukraina-rosja",
@@ -126,7 +150,12 @@
     "pl": "Ukraina i Rosja",
     "en": "Ukraine & Russia",
     "de": "Ukraine & Russland"
-   }
+   },
+   "aliases": [
+    "wojna",
+    "Putin",
+    "Zełenski"
+   ]
   },
   {
    "id": "bliski-wschod",
@@ -135,7 +164,8 @@
     "pl": "Bliski Wschód",
     "en": "Middle East",
     "de": "Naher Osten"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "azja",
@@ -144,7 +174,8 @@
     "pl": "Chiny i Azja",
     "en": "China & Asia",
     "de": "China & Asien"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "publicystyka",
@@ -153,7 +184,8 @@
     "pl": "Publicystyka i opinie",
     "en": "Opinion & commentary",
     "de": "Meinung & Kommentar"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "warszawa",
@@ -162,7 +194,11 @@
     "pl": "Warszawa",
     "en": "Warsaw",
     "de": "Warschau"
-   }
+   },
+   "aliases": [
+    "stolica",
+    "Mazowsze"
+   ]
   },
   {
    "id": "krakow",
@@ -171,7 +207,8 @@
     "pl": "Kraków i Małopolska",
     "en": "Kraków & Lesser Poland",
     "de": "Krakau & Kleinpolen"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "wroclaw",
@@ -180,7 +217,8 @@
     "pl": "Wrocław i Dolny Śląsk",
     "en": "Wrocław & Lower Silesia",
     "de": "Breslau & Niederschlesien"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "trojmiasto",
@@ -189,7 +227,12 @@
     "pl": "Trójmiasto i Pomorze",
     "en": "Tricity & Pomerania",
     "de": "Dreistadt & Pommern"
-   }
+   },
+   "aliases": [
+    "Gdańsk",
+    "Gdynia",
+    "Sopot"
+   ]
   },
   {
    "id": "slask",
@@ -198,7 +241,11 @@
     "pl": "Śląsk",
     "en": "Silesia",
     "de": "Schlesien"
-   }
+   },
+   "aliases": [
+    "Katowice",
+    "Górny Śląsk"
+   ]
   },
   {
    "id": "poznan",
@@ -207,7 +254,8 @@
     "pl": "Poznań i Wielkopolska",
     "en": "Poznań & Greater Poland",
     "de": "Posen & Großpolen"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "lodz",
@@ -216,7 +264,8 @@
     "pl": "Łódź",
     "en": "Łódź",
     "de": "Lodz"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "gospodarka",
@@ -225,7 +274,8 @@
     "pl": "Gospodarka",
     "en": "Economy",
     "de": "Wirtschaft"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "finanse-osobiste",
@@ -234,7 +284,14 @@
     "pl": "Finanse osobiste",
     "en": "Personal finance",
     "de": "Private Finanzen"
-   }
+   },
+   "aliases": [
+    "oszczędzanie",
+    "kredyt",
+    "lokaty",
+    "pieniądze",
+    "budżet domowy"
+   ]
   },
   {
    "id": "gielda",
@@ -243,7 +300,13 @@
     "pl": "Giełda",
     "en": "Stock market",
     "de": "Börse"
-   }
+   },
+   "aliases": [
+    "akcje",
+    "GPW",
+    "WIG",
+    "notowania"
+   ]
   },
   {
    "id": "waluty",
@@ -252,7 +315,16 @@
     "pl": "Waluty i stopy procentowe",
     "en": "Currencies & interest rates",
     "de": "Währungen & Zinsen"
-   }
+   },
+   "aliases": [
+    "kurs",
+    "euro",
+    "dolar",
+    "frank",
+    "NBP",
+    "stopy procentowe",
+    "RPP"
+   ]
   },
   {
    "id": "kryptowaluty",
@@ -261,7 +333,12 @@
     "pl": "Kryptowaluty",
     "en": "Crypto",
     "de": "Kryptowährungen"
-   }
+   },
+   "aliases": [
+    "bitcoin",
+    "krypto",
+    "blockchain"
+   ]
   },
   {
    "id": "inwestycje",
@@ -270,7 +347,8 @@
     "pl": "Fundusze i inwestycje",
     "en": "Funds & investing",
     "de": "Fonds & Geldanlage"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "nieruchomosci",
@@ -279,7 +357,13 @@
     "pl": "Nieruchomości",
     "en": "Real estate",
     "de": "Immobilien"
-   }
+   },
+   "aliases": [
+    "mieszkania",
+    "kredyt hipoteczny",
+    "deweloper",
+    "czynsz"
+   ]
   },
   {
    "id": "startupy",
@@ -288,7 +372,8 @@
     "pl": "Startupy",
     "en": "Startups",
     "de": "Start-ups"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "praca",
@@ -297,7 +382,14 @@
     "pl": "Praca i kariera",
     "en": "Jobs & careers",
     "de": "Arbeit & Karriere"
-   }
+   },
+   "aliases": [
+    "zarobki",
+    "pensja",
+    "rekrutacja",
+    "kariera",
+    "płaca minimalna"
+   ]
   },
   {
    "id": "podatki",
@@ -306,7 +398,13 @@
     "pl": "Podatki",
     "en": "Taxes",
     "de": "Steuern"
-   }
+   },
+   "aliases": [
+    "PIT",
+    "VAT",
+    "skarbówka",
+    "zeznanie"
+   ]
   },
   {
    "id": "energetyka",
@@ -315,7 +413,14 @@
     "pl": "Energetyka",
     "en": "Energy",
     "de": "Energie"
-   }
+   },
+   "aliases": [
+    "prąd",
+    "gaz",
+    "fotowoltaika",
+    "OZE",
+    "atom"
+   ]
   },
   {
    "id": "rolnictwo",
@@ -324,7 +429,8 @@
     "pl": "Rolnictwo",
     "en": "Agriculture",
     "de": "Landwirtschaft"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "zakupy",
@@ -333,7 +439,33 @@
     "pl": "Zakupy i konsument",
     "en": "Shopping & consumers",
     "de": "Einkauf & Verbraucher"
-   }
+   },
+   "aliases": [
+    "sklepy",
+    "handel",
+    "Biedronka",
+    "Lidl"
+   ]
+  },
+  {
+   "id": "okazje",
+   "category": "gospodarka",
+   "name": {
+    "pl": "Okazje i promocje",
+    "en": "Deals & promotions",
+    "de": "Angebote & Rabatte"
+   },
+   "aliases": [
+    "pepper",
+    "promocje",
+    "rabaty",
+    "przeceny",
+    "kupony",
+    "zniżki",
+    "wyprzedaż",
+    "deals",
+    "Black Friday"
+   ]
   },
   {
    "id": "media",
@@ -342,7 +474,8 @@
     "pl": "Media i marketing",
     "en": "Media & marketing",
     "de": "Medien & Marketing"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "technologie",
@@ -351,7 +484,12 @@
     "pl": "Technologie",
     "en": "Technology",
     "de": "Technik"
-   }
+   },
+   "aliases": [
+    "tech",
+    "gadżety",
+    "nowinki"
+   ]
   },
   {
    "id": "smartfony",
@@ -360,7 +498,14 @@
     "pl": "Smartfony",
     "en": "Smartphones",
     "de": "Smartphones"
-   }
+   },
+   "aliases": [
+    "telefon",
+    "komórka",
+    "iPhone",
+    "Samsung",
+    "Xiaomi"
+   ]
   },
   {
    "id": "apple",
@@ -369,7 +514,13 @@
     "pl": "Apple",
     "en": "Apple",
     "de": "Apple"
-   }
+   },
+   "aliases": [
+    "iPhone",
+    "iPad",
+    "Mac",
+    "iOS"
+   ]
   },
   {
    "id": "android",
@@ -378,7 +529,12 @@
     "pl": "Android i Google",
     "en": "Android & Google",
     "de": "Android & Google"
-   }
+   },
+   "aliases": [
+    "Google",
+    "Pixel",
+    "Samsung"
+   ]
   },
   {
    "id": "sztuczna-inteligencja",
@@ -387,7 +543,15 @@
     "pl": "Sztuczna inteligencja",
     "en": "Artificial intelligence",
     "de": "Künstliche Intelligenz"
-   }
+   },
+   "aliases": [
+    "AI",
+    "ChatGPT",
+    "OpenAI",
+    "Claude",
+    "Gemini",
+    "SI"
+   ]
   },
   {
    "id": "cyberbezpieczenstwo",
@@ -396,7 +560,14 @@
     "pl": "Cyberbezpieczeństwo",
     "en": "Cybersecurity",
     "de": "Cybersicherheit"
-   }
+   },
+   "aliases": [
+    "hakerzy",
+    "phishing",
+    "oszustwa",
+    "wyciek",
+    "security"
+   ]
   },
   {
    "id": "gry",
@@ -405,7 +576,15 @@
     "pl": "Gry wideo",
     "en": "Video games",
     "de": "Videospiele"
-   }
+   },
+   "aliases": [
+    "gaming",
+    "PlayStation",
+    "Xbox",
+    "Nintendo",
+    "PC",
+    "konsole"
+   ]
   },
   {
    "id": "sprzet",
@@ -414,7 +593,14 @@
     "pl": "Sprzęt komputerowy",
     "en": "PC hardware",
     "de": "PC-Hardware"
-   }
+   },
+   "aliases": [
+    "komputer",
+    "laptop",
+    "karta graficzna",
+    "procesor",
+    "PC"
+   ]
   },
   {
    "id": "internet",
@@ -423,7 +609,15 @@
     "pl": "Internet i media społecznościowe",
     "en": "Internet & social media",
     "de": "Internet & soziale Medien"
-   }
+   },
+   "aliases": [
+    "social media",
+    "Facebook",
+    "TikTok",
+    "Instagram",
+    "X",
+    "YouTube"
+   ]
   },
   {
    "id": "telekomunikacja",
@@ -432,7 +626,8 @@
     "pl": "Telekomunikacja",
     "en": "Telecoms",
     "de": "Telekommunikation"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "nauka",
@@ -441,7 +636,8 @@
     "pl": "Nauka",
     "en": "Science",
     "de": "Wissenschaft"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "kosmos",
@@ -450,7 +646,14 @@
     "pl": "Kosmos i astronomia",
     "en": "Space & astronomy",
     "de": "Raumfahrt & Astronomie"
-   }
+   },
+   "aliases": [
+    "NASA",
+    "astronomia",
+    "rakiety",
+    "SpaceX",
+    "planety"
+   ]
   },
   {
    "id": "medycyna",
@@ -459,7 +662,14 @@
     "pl": "Medycyna",
     "en": "Medicine",
     "de": "Medizin"
-   }
+   },
+   "aliases": [
+    "lekarze",
+    "szpital",
+    "NFZ",
+    "choroby",
+    "leki"
+   ]
   },
   {
    "id": "klimat",
@@ -468,7 +678,13 @@
     "pl": "Klimat i środowisko",
     "en": "Climate & environment",
     "de": "Klima & Umwelt"
-   }
+   },
+   "aliases": [
+    "ekologia",
+    "środowisko",
+    "smog",
+    "zmiany klimatu"
+   ]
   },
   {
    "id": "przyroda",
@@ -477,7 +693,12 @@
     "pl": "Przyroda i dzikie zwierzęta",
     "en": "Nature & wildlife",
     "de": "Natur & Wildtiere"
-   }
+   },
+   "aliases": [
+    "zwierzęta",
+    "natura",
+    "las"
+   ]
   },
   {
    "id": "historia",
@@ -486,7 +707,8 @@
     "pl": "Historia",
     "en": "History",
     "de": "Geschichte"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "archeologia",
@@ -495,7 +717,8 @@
     "pl": "Archeologia",
     "en": "Archaeology",
     "de": "Archäologie"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "psychologia",
@@ -504,7 +727,8 @@
     "pl": "Psychologia",
     "en": "Psychology",
     "de": "Psychologie"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "edukacja",
@@ -513,7 +737,8 @@
     "pl": "Edukacja",
     "en": "Education",
     "de": "Bildung"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "sport",
@@ -522,7 +747,8 @@
     "pl": "Sport",
     "en": "Sport",
     "de": "Sport"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "pilka-nozna",
@@ -531,7 +757,13 @@
     "pl": "Piłka nożna",
     "en": "Football",
     "de": "Fußball"
-   }
+   },
+   "aliases": [
+    "futbol",
+    "football",
+    "piłka",
+    "mecz"
+   ]
   },
   {
    "id": "reprezentacja",
@@ -540,7 +772,12 @@
     "pl": "Reprezentacja Polski w piłce",
     "en": "Poland national football team",
     "de": "Polnische Fußballnationalmannschaft"
-   }
+   },
+   "aliases": [
+    "kadra",
+    "Biało-Czerwoni",
+    "Lewandowski"
+   ]
   },
   {
    "id": "ekstraklasa",
@@ -549,7 +786,8 @@
     "pl": "Ekstraklasa",
     "en": "Ekstraklasa",
     "de": "Ekstraklasa"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "liga-mistrzow",
@@ -558,7 +796,12 @@
     "pl": "Puchary europejskie",
     "en": "European club football",
     "de": "Europapokal"
-   }
+   },
+   "aliases": [
+    "Champions League",
+    "Liga Europy",
+    "Liga Konferencji"
+   ]
   },
   {
    "id": "pilka-zagraniczna",
@@ -567,7 +810,13 @@
     "pl": "Piłka zagraniczna",
     "en": "Foreign football leagues",
     "de": "Internationaler Fußball"
-   }
+   },
+   "aliases": [
+    "Premier League",
+    "La Liga",
+    "Bundesliga",
+    "Serie A"
+   ]
   },
   {
    "id": "siatkowka",
@@ -576,7 +825,8 @@
     "pl": "Siatkówka",
     "en": "Volleyball",
     "de": "Volleyball"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "tenis",
@@ -585,7 +835,12 @@
     "pl": "Tenis",
     "en": "Tennis",
     "de": "Tennis"
-   }
+   },
+   "aliases": [
+    "Świątek",
+    "Hurkacz",
+    "Wimbledon"
+   ]
   },
   {
    "id": "skoki",
@@ -594,7 +849,11 @@
     "pl": "Skoki narciarskie",
     "en": "Ski jumping",
     "de": "Skispringen"
-   }
+   },
+   "aliases": [
+    "skoki narciarskie",
+    "Puchar Świata"
+   ]
   },
   {
    "id": "kolarstwo",
@@ -603,7 +862,8 @@
     "pl": "Kolarstwo",
     "en": "Cycling",
     "de": "Radsport"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "zuzel",
@@ -612,7 +872,8 @@
     "pl": "Żużel",
     "en": "Speedway",
     "de": "Speedway"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "koszykowka",
@@ -621,7 +882,11 @@
     "pl": "Koszykówka",
     "en": "Basketball",
     "de": "Basketball"
-   }
+   },
+   "aliases": [
+    "NBA",
+    "kosz"
+   ]
   },
   {
    "id": "pilka-reczna",
@@ -630,7 +895,8 @@
     "pl": "Piłka ręczna",
     "en": "Handball",
     "de": "Handball"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "mma",
@@ -639,7 +905,11 @@
     "pl": "MMA",
     "en": "MMA",
     "de": "MMA"
-   }
+   },
+   "aliases": [
+    "KSW",
+    "UFC"
+   ]
   },
   {
    "id": "boks",
@@ -648,7 +918,8 @@
     "pl": "Boks",
     "en": "Boxing",
     "de": "Boxen"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "motorsport",
@@ -657,7 +928,13 @@
     "pl": "Formuła 1 i motorsport",
     "en": "F1 & motorsport",
     "de": "Formel 1 & Motorsport"
-   }
+   },
+   "aliases": [
+    "F1",
+    "Formuła 1",
+    "rajdy",
+    "Kubica"
+   ]
   },
   {
    "id": "lekkoatletyka",
@@ -666,7 +943,8 @@
     "pl": "Lekkoatletyka",
     "en": "Athletics",
     "de": "Leichtathletik"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "bieganie",
@@ -675,7 +953,8 @@
     "pl": "Bieganie",
     "en": "Running",
     "de": "Laufen"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "sporty-zimowe",
@@ -684,7 +963,8 @@
     "pl": "Sporty zimowe",
     "en": "Winter sports",
     "de": "Wintersport"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "hokej",
@@ -693,7 +973,8 @@
     "pl": "Hokej",
     "en": "Ice hockey",
     "de": "Eishockey"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "plywanie",
@@ -702,7 +983,8 @@
     "pl": "Pływanie",
     "en": "Swimming",
     "de": "Schwimmen"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "szachy",
@@ -711,7 +993,8 @@
     "pl": "Szachy",
     "en": "Chess",
     "de": "Schach"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "esport",
@@ -720,7 +1003,14 @@
     "pl": "E-sport",
     "en": "Esports",
     "de": "E-Sport"
-   }
+   },
+   "aliases": [
+    "e-sport",
+    "Counter-Strike",
+    "CS2",
+    "League of Legends",
+    "gaming"
+   ]
   },
   {
    "id": "olimpiada",
@@ -729,7 +1019,8 @@
     "pl": "Igrzyska olimpijskie",
     "en": "Olympic Games",
     "de": "Olympische Spiele"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "kultura",
@@ -738,7 +1029,8 @@
     "pl": "Kultura",
     "en": "Culture",
     "de": "Kultur"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "film",
@@ -747,7 +1039,12 @@
     "pl": "Film i kino",
     "en": "Film & cinema",
     "de": "Film & Kino"
-   }
+   },
+   "aliases": [
+    "kino",
+    "premiery",
+    "filmy"
+   ]
   },
   {
    "id": "seriale",
@@ -756,7 +1053,12 @@
     "pl": "Seriale",
     "en": "TV series",
     "de": "Serien"
-   }
+   },
+   "aliases": [
+    "Netflix",
+    "HBO",
+    "serial"
+   ]
   },
   {
    "id": "muzyka",
@@ -765,7 +1067,14 @@
     "pl": "Muzyka",
     "en": "Music",
     "de": "Musik"
-   }
+   },
+   "aliases": [
+    "koncerty",
+    "płyty",
+    "rap",
+    "rock",
+    "pop"
+   ]
   },
   {
    "id": "ksiazki",
@@ -774,7 +1083,12 @@
     "pl": "Książki",
     "en": "Books",
     "de": "Bücher"
-   }
+   },
+   "aliases": [
+    "literatura",
+    "czytanie",
+    "nowości wydawnicze"
+   ]
   },
   {
    "id": "teatr",
@@ -783,7 +1097,8 @@
     "pl": "Teatr i opera",
     "en": "Theatre & opera",
     "de": "Theater & Oper"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "sztuka",
@@ -792,7 +1107,8 @@
     "pl": "Sztuka i wystawy",
     "en": "Art & exhibitions",
     "de": "Kunst & Ausstellungen"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "architektura",
@@ -801,7 +1117,8 @@
     "pl": "Architektura i design",
     "en": "Architecture & design",
     "de": "Architektur & Design"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "fotografia",
@@ -810,7 +1127,8 @@
     "pl": "Fotografia",
     "en": "Photography",
     "de": "Fotografie"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "planszowki",
@@ -819,7 +1137,8 @@
     "pl": "Gry planszowe",
     "en": "Board games",
     "de": "Brettspiele"
-   }
+   },
+   "aliases": []
   },
   {
    "id": "show-biznes",
@@ -828,7 +1147,13 @@
     "pl": "Show-biznes",
     "en": "Celebrities & showbiz",
     "de": "Promis & Showbusiness"
-   }
+   },
+   "aliases": [
+    "gwiazdy",
+    "celebryci",
+    "plotki",
+    "pudelek"
+   ]
   },
   {
    "id": "fantastyka",
@@ -837,7 +1162,16 @@
     "pl": "Fantastyka, komiks i anime",
     "en": "Sci-fi, fantasy & comics",
     "de": "Fantasy, Sci-Fi & Comics"
-   }
+   },
+   "aliases": [
+    "komiks",
+    "anime",
+    "manga",
+    "fantasy",
+    "sci-fi",
+    "Marvel",
+    "Star Wars"
+   ]
   },
   {
    "id": "zdrowie",
@@ -846,7 +1180,12 @@
     "pl": "Zdrowie",
     "en": "Health",
     "de": "Gesundheit"
-   }
+   },
+   "aliases": [
+    "profilaktyka",
+    "choroby",
+    "lekarz"
+   ]
   },
   {
    "id": "dieta-fitness",
@@ -855,7 +1194,13 @@
     "pl": "Dieta i fitness",
     "en": "Diet & fitness",
     "de": "Ernährung & Fitness"
-   }
+   },
+   "aliases": [
+    "odchudzanie",
+    "siłownia",
+    "trening",
+    "fit"
+   ]
   },
   {
    "id": "kuchnia",
@@ -864,7 +1209,13 @@
     "pl": "Kuchnia i przepisy",
     "en": "Food & recipes",
     "de": "Küche & Rezepte"
-   }
+   },
+   "aliases": [
+    "przepisy",
+    "gotowanie",
+    "jedzenie",
+    "obiad"
+   ]
   },
   {
    "id": "podroze",
@@ -873,7 +1224,14 @@
     "pl": "Podróże",
     "en": "Travel",
     "de": "Reisen"
-   }
+   },
+   "aliases": [
+    "wakacje",
+    "urlop",
+    "turystyka",
+    "loty",
+    "wycieczki"
+   ]
   },
   {
    "id": "moda-uroda",
@@ -882,7 +1240,13 @@
     "pl": "Moda i uroda",
     "en": "Fashion & beauty",
     "de": "Mode & Schönheit"
-   }
+   },
+   "aliases": [
+    "kosmetyki",
+    "ubrania",
+    "trendy",
+    "makijaż"
+   ]
   },
   {
    "id": "rodzina",
@@ -891,7 +1255,13 @@
     "pl": "Rodzina i dzieci",
     "en": "Family & kids",
     "de": "Familie & Kinder"
-   }
+   },
+   "aliases": [
+    "dzieci",
+    "rodzice",
+    "ciąża",
+    "wychowanie"
+   ]
   },
   {
    "id": "zwierzeta",
@@ -900,7 +1270,14 @@
     "pl": "Zwierzęta domowe",
     "en": "Pets",
     "de": "Haustiere"
-   }
+   },
+   "aliases": [
+    "psy",
+    "koty",
+    "pies",
+    "kot",
+    "weterynarz"
+   ]
   },
   {
    "id": "dom-ogrod",
@@ -909,7 +1286,14 @@
     "pl": "Dom i ogród",
     "en": "Home & garden",
     "de": "Haus & Garten"
-   }
+   },
+   "aliases": [
+    "remont",
+    "wnętrza",
+    "ogród",
+    "rośliny",
+    "DIY"
+   ]
   },
   {
    "id": "motoryzacja",
@@ -918,7 +1302,13 @@
     "pl": "Motoryzacja",
     "en": "Cars",
     "de": "Auto"
-   }
+   },
+   "aliases": [
+    "samochody",
+    "auta",
+    "auto",
+    "kierowcy"
+   ]
   },
   {
    "id": "elektromobilnosc",
@@ -927,7 +1317,13 @@
     "pl": "Samochody elektryczne",
     "en": "Electric cars",
     "de": "Elektroautos"
-   }
+   },
+   "aliases": [
+    "Tesla",
+    "elektryki",
+    "EV",
+    "ładowarki"
+   ]
   },
   {
    "id": "kryminalne",
@@ -936,7 +1332,13 @@
     "pl": "Kryminalne i wypadki",
     "en": "Crime & accidents",
     "de": "Kriminalität & Unfälle"
-   }
+   },
+   "aliases": [
+    "przestępstwa",
+    "policja",
+    "wypadki",
+    "kryminał"
+   ]
   },
   {
    "id": "kolej-transport",
@@ -945,7 +1347,14 @@
     "pl": "Kolej i transport publiczny",
     "en": "Rail & public transport",
     "de": "Bahn & Nahverkehr"
-   }
+   },
+   "aliases": [
+    "PKP",
+    "pociągi",
+    "komunikacja",
+    "autobusy",
+    "tramwaje"
+   ]
   },
   {
    "id": "lotnictwo",
@@ -954,7 +1363,13 @@
     "pl": "Lotnictwo",
     "en": "Aviation",
     "de": "Luftfahrt"
-   }
+   },
+   "aliases": [
+    "samoloty",
+    "lotnisko",
+    "LOT",
+    "loty"
+   ]
   },
   {
    "id": "obronnosc",
@@ -963,7 +1378,14 @@
     "pl": "Wojsko i obronność",
     "en": "Defence & military",
     "de": "Verteidigung & Militär"
-   }
+   },
+   "aliases": [
+    "armia",
+    "wojsko",
+    "NATO",
+    "MON",
+    "zbrojenia"
+   ]
   },
   {
    "id": "religia",
@@ -972,7 +1394,185 @@
     "pl": "Religia i Kościół",
     "en": "Religion & Church",
     "de": "Religion & Kirche"
-   }
+   },
+   "aliases": [
+    "papież",
+    "Watykan",
+    "Kościół katolicki"
+   ]
+  },
+  {
+   "id": "niemcy",
+   "category": "wiadomosci",
+   "name": {
+    "pl": "Niemcy",
+    "en": "Germany",
+    "de": "Deutschland"
+   },
+   "aliases": [
+    "Berlin",
+    "Bundestag",
+    "Deutschland"
+   ]
+  },
+  {
+   "id": "wielka-brytania",
+   "category": "wiadomosci",
+   "name": {
+    "pl": "Wielka Brytania",
+    "en": "United Kingdom",
+    "de": "Großbritannien"
+   },
+   "aliases": [
+    "UK",
+    "Anglia",
+    "Londyn",
+    "Brexit"
+   ]
+  },
+  {
+   "id": "wybory-sondaze",
+   "category": "wiadomosci",
+   "name": {
+    "pl": "Wybory i sondaże",
+    "en": "Elections & polls",
+    "de": "Wahlen & Umfragen"
+   },
+   "aliases": [
+    "sondaże",
+    "wybory",
+    "PKW",
+    "kampania",
+    "referendum"
+   ]
+  },
+  {
+   "id": "prawo-sady",
+   "category": "spoleczenstwo",
+   "name": {
+    "pl": "Prawo i sądy",
+    "en": "Law & courts",
+    "de": "Recht & Gerichte"
+   },
+   "aliases": [
+    "sąd",
+    "prokuratura",
+    "Trybunał",
+    "wyroki",
+    "prawnik"
+   ]
+  },
+  {
+   "id": "emerytury",
+   "category": "gospodarka",
+   "name": {
+    "pl": "Emerytury i ZUS",
+    "en": "Pensions",
+    "de": "Renten"
+   },
+   "aliases": [
+    "ZUS",
+    "renta",
+    "waloryzacja",
+    "trzynastka",
+    "seniorzy"
+   ]
+  },
+  {
+   "id": "ceny-paliw",
+   "category": "gospodarka",
+   "name": {
+    "pl": "Ceny paliw",
+    "en": "Fuel prices",
+    "de": "Spritpreise"
+   },
+   "aliases": [
+    "benzyna",
+    "diesel",
+    "LPG",
+    "stacje",
+    "Orlen",
+    "tankowanie"
+   ]
+  },
+  {
+   "id": "pogoda-ostrzezenia",
+   "category": "spoleczenstwo",
+   "name": {
+    "pl": "Pogoda i ostrzeżenia",
+    "en": "Weather & warnings",
+    "de": "Wetter & Unwetter"
+   },
+   "aliases": [
+    "IMGW",
+    "prognoza",
+    "śnieg",
+    "burze",
+    "upał",
+    "alerty"
+   ]
+  },
+  {
+   "id": "lublin",
+   "category": "regiony",
+   "name": {
+    "pl": "Lublin i Lubelskie",
+    "en": "Lublin region",
+    "de": "Lublin"
+   },
+   "aliases": [
+    "Lubelszczyzna",
+    "lubelskie"
+   ]
+  },
+  {
+   "id": "gory",
+   "category": "styl",
+   "name": {
+    "pl": "Góry i Tatry",
+    "en": "Mountains & Tatras",
+    "de": "Berge & Tatra"
+   },
+   "aliases": [
+    "Tatry",
+    "Zakopane",
+    "szlaki",
+    "TOPR",
+    "turystyka górska",
+    "Himalaje"
+   ]
+  },
+  {
+   "id": "microsoft",
+   "category": "technologie",
+   "name": {
+    "pl": "Microsoft i Windows",
+    "en": "Microsoft & Windows",
+    "de": "Microsoft & Windows"
+   },
+   "aliases": [
+    "Windows",
+    "Xbox",
+    "Office",
+    "Copilot"
+   ]
+  },
+  {
+   "id": "streaming",
+   "category": "kultura",
+   "name": {
+    "pl": "Netflix i streaming",
+    "en": "Netflix & streaming",
+    "de": "Netflix & Streaming"
+   },
+   "aliases": [
+    "Netflix",
+    "HBO Max",
+    "Disney+",
+    "Prime Video",
+    "VOD",
+    "SkyShowtime"
+   ]
   }
  ]
 }

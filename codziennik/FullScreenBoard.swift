@@ -13,22 +13,17 @@ struct FullScreenBoard: View {
             style.paper.ignoresSafeArea()
             TimelineView(.everyMinute) { context in
                 BoardView(snapshot: model.snapshot, date: context.date, topics: model.topics, style: style,
-                          liveClock: false)
+                          liveClock: false, offset: model.storyOffset)
             }
             .contentShape(.rect)
             .onTapGesture { withAnimation { showChrome.toggle() } }
 
             if showChrome {
-                Button { dismiss() } label: {
-                    Image(systemName: "xmark")
-                        .font(.title3.weight(.semibold))
-                        .frame(width: 44, height: 44)
-                        .background(style.paper.opacity(0.9), in: .circle)
-                        .overlay(Circle().strokeBorder(style.ink.opacity(0.4), lineWidth: 1))
+                HStack(spacing: 12) {
+                    chromeButton("arrow.clockwise", label: L10n.tr("refresh.next")) { model.showOtherStories() }
+                    chromeButton("xmark", label: L10n.tr("fullscreen.close")) { dismiss() }
                 }
-                .buttonStyle(.plain)
                 .padding(12)
-                .accessibilityLabel(L10n.tr("fullscreen.close"))
                 .transition(.opacity)
             }
         }
@@ -50,5 +45,17 @@ struct FullScreenBoard: View {
                 await model.refresh()
             }
         }
+    }
+
+    private func chromeButton(_ symbol: String, label: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.title3.weight(.semibold))
+                .frame(width: 44, height: 44)
+                .background(style.paper.opacity(0.9), in: .circle)
+                .overlay(Circle().strokeBorder(style.ink.opacity(0.4), lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
     }
 }

@@ -10,6 +10,8 @@ final class AppModel {
     var useCurrentLocation: Bool = BoardSettings.useCurrentLocation
     var manualPlace: WeatherPlace? = BoardSettings.manualPlace
     var isRefreshing = false
+    var storyOffset: Int = BoardSettings.storyOffset
+    var needsOnboarding: Bool = !BoardSettings.onboarded
     var locationStatus: CLAuthorizationStatus = .notDetermined
 
     @ObservationIgnored let location = LocationProvider()
@@ -39,6 +41,23 @@ final class AppModel {
         topics = BoardSettings.normalized(list)
         BoardSettings.topics = topics
         settingsChanged()
+    }
+
+    /// Pierwsze uruchomienie: użytkownik wybrał trzy tematy.
+    func finishOnboarding(with ids: [String]) {
+        topics = BoardSettings.normalized(ids)
+        BoardSettings.topics = topics
+        BoardSettings.onboarded = true
+        needsOnboarding = false
+        settingsChanged()
+    }
+
+    /// Przycisk ↻: w każdym temacie następna wiadomość z puli, plus świeże dane z serwera.
+    func showOtherStories() {
+        storyOffset += 1
+        BoardSettings.storyOffset = storyOffset
+        SnapshotStore.reloadWidgets()
+        Task { await refresh(force: true) }
     }
 
     func useCurrent() {

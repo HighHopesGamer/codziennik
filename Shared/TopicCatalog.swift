@@ -18,6 +18,8 @@ nonisolated struct Topic: Codable, Hashable, Identifiable, Sendable {
     let id: String
     let category: String
     let name: LocalizedName
+    /// Synonimy dla wyszukiwarki (np. „pepper” → Okazje i promocje).
+    var aliases: [String]? = nil
 
     var title: String { name.value(for: L10n.code) }
 }
@@ -54,7 +56,7 @@ nonisolated struct TopicCatalog: Codable, Sendable {
         let q = Self.fold(query)
         guard !q.isEmpty else { return topics }
         return topics.filter { t in
-            [t.name.pl, t.name.en, t.name.de].contains { Self.fold($0).contains(q) }
+            ([t.name.pl, t.name.en, t.name.de] + (t.aliases ?? [])).contains { Self.fold($0).contains(q) }
         }
     }
 

@@ -70,11 +70,34 @@ class TopicMatcher:
         return 0
 
 
+_DEAL_HEAD = re.compile(r"^\s*<strong>(.*?)</strong>", re.S | re.I)
+_DEAL_HEAT = re.compile(r"^-?\d+°\s*[-–]\s*")
+_PRICE = re.compile(r"(\d)\s*zł", re.I)
+
+
+def deal_summary(raw: str) -> str:
+    """Pepper: opis zaczyna się od <strong>cena - sklep</strong>; robimy z tego „cena · sklep · pierwsze zdanie”."""
+    head = ""
+    m = _DEAL_HEAD.match(raw or "")
+    if m:
+        head = clean(m.group(1))
+        raw = raw[m.end():]
+        parts = [p.strip() for p in head.split(" - ", 1)]
+        parts[0] = _PRICE.sub(r"\1 zł", parts[0])
+        head = " · ".join(p for p in parts if p)
+    rest = first_sentence(clean(raw), limit=120)
+    if head and rest:
+        return f"{head} · {rest}"
+    return head or rest
+
+
 def parse_feed(feed_id: str, body: bytes, now: float) -> list[Item]:
     parsed = feedparser.parse(body)
     items: list[Item] = []
     for e in parsed.entries:
         title = clean_title(e.get("title"))
+        if feed_id.startswith("pepper"):
+            title = clean_title(_DEAL_HEAT.sub("", title))
         url = e.get("link") or ""
         if not title or not url:
             continue
@@ -87,7 +110,7 @@ def parse_feed(feed_id: str, body: bytes, now: float) -> list[Item]:
         raw = e.get("summary") or ""
         if not raw and e.get("content"):
             raw = e["content"][0].get("value", "")
-        summary = first_sentence(clean(raw))
+        summary = deal_summary(raw) if feed_id.startswith("pepper") else first_sentence(clean(raw))
         if is_redundant(summary, title):
             summary = ""
         items.append(Item(title=title, summary=summary, source=source_name(url) or source_name(FEEDS[feed_id]),

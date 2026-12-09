@@ -6,9 +6,9 @@ import Testing
 struct TopicCatalogTests {
     let catalog = TopicCatalog.shared
 
-    @Test func hasExactlyHundredUniqueTopics() {
-        #expect(catalog.topics.count == 100)
-        #expect(Set(catalog.topics.map(\.id)).count == 100)
+    @Test func hasAtLeastHundredUniqueTopics() {
+        #expect(catalog.topics.count >= 100)
+        #expect(Set(catalog.topics.map(\.id)).count == catalog.topics.count)
     }
 
     @Test func everyTopicHasValidCategoryAndNames() {
@@ -20,7 +20,7 @@ struct TopicCatalogTests {
     }
 
     @Test func specificTopicsRequestedByUserExist() {
-        for id in ["polityka-polska", "polityka-swiatowa", "fotografia", "sport", "kolarstwo"] {
+        for id in ["polityka-polska", "polityka-swiatowa", "fotografia", "sport", "kolarstwo", "okazje"] {
             #expect(catalog.topic(id) != nil, "\(id)")
         }
     }
@@ -30,7 +30,16 @@ struct TopicCatalogTests {
         #expect(catalog.search("KOLARSTWO").contains { $0.id == "kolarstwo" })
         #expect(catalog.search("photography").contains { $0.id == "fotografia" })
         #expect(catalog.search("zzzz").isEmpty)
-        #expect(catalog.search("  ").count == 100)
+        #expect(catalog.search("  ").count == catalog.topics.count)
+        #expect(catalog.search("promocje").contains { $0.id == "okazje" })
+    }
+
+    @Test func searchUsesAliases() {
+        #expect(catalog.search("pepper").first?.id == "okazje")
+        #expect(catalog.search("f1").contains { $0.id == "motorsport" })
+        #expect(catalog.search("zus").contains { $0.id == "emerytury" })
+        #expect(catalog.search("chatgpt").contains { $0.id == "sztuczna-inteligencja" })
+        #expect(catalog.search("swiatek").contains { $0.id == "tenis" })
     }
 }
 
@@ -84,6 +93,21 @@ struct RotationTests {
         let shown = (0..<8).map { BoardSnapshot.rotatedItem(list, at: date(hour: 1000 + $0))!.title }
         #expect(Set(shown) == ["T0", "T1", "T2", "T3"])
         for i in 1..<shown.count { #expect(shown[i] != shown[i - 1]) }
+    }
+
+    @Test func offsetShowsOtherStoryAndCyclesWholePool() {
+        let list = items(8)
+        let at = date(hour: 500)
+        let base = BoardSnapshot.rotatedItem(list, at: at)!.title
+        let shown = (0..<8).map { BoardSnapshot.rotatedItem(list, at: at, offset: $0)!.title }
+        #expect(shown[0] == base)
+        #expect(shown[1] != base)
+        #expect(Set(shown).count == 8)  // ↻ przechodzi przez całą pulę, także poza okno 4
+        #expect(BoardSnapshot.rotatedItem(list, at: at, offset: 8)!.title == base)
+    }
+
+    @Test func offsetWithSingleItemKeepsIt() {
+        #expect(BoardSnapshot.rotatedItem(items(1), at: date(hour: 3), offset: 5)?.title == "T0")
     }
 
     @Test func sameHourGivesSameItem() {
@@ -154,7 +178,7 @@ struct WeatherTests {
 struct NetworkingTests {
     @Test func newsRequestHasAuthAndTopics() {
         let r = NewsClient.request(topics: ["a", "b", "c"], base: URL(string: "https://example.com/v1/")!)
-        #expect(r.url?.absoluteString == "https://example.com/v1/news?topics=a,b,c&limit=6")
+        #expect(r.url?.absoluteString == "https://example.com/v1/news?topics=a,b,c&limit=8")
         #expect(r.value(forHTTPHeaderField: "Authorization")?.hasPrefix("Bearer ") == true)
     }
 

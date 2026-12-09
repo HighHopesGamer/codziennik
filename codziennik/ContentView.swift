@@ -80,6 +80,9 @@ struct ContentView: View {
         .sheet(isPresented: $showLocation) {
             LocationPickerView(model: model, style: style)
         }
+        .fullScreenCover(isPresented: Binding(get: { model.needsOnboarding }, set: { _ in })) {
+            OnboardingView(style: style) { ids in model.finishOnboarding(with: ids) }
+        }
         .fullScreenCover(isPresented: $showFullScreen) {
             FullScreenBoard(model: model, style: style)
         }
@@ -93,6 +96,14 @@ struct ContentView: View {
                 .font(style.type.font(size: 28, weight: .semibold))
                 .accessibilityAddTraits(.isHeader)
             Spacer()
+            Button { model.showOtherStories() } label: {
+                Image(systemName: "arrow.clockwise")
+                    .font(.title3)
+                    .rotationEffect(.degrees(Double(model.storyOffset) * 360))
+                    .animation(.easeInOut(duration: 0.5), value: model.storyOffset)
+                    .frame(width: 44, height: 44)
+            }
+            .accessibilityLabel(L10n.tr("refresh.next"))
             Button { showFullScreen = true } label: {
                 Image(systemName: "arrow.up.left.and.arrow.down.right")
                     .font(.title3)
@@ -122,7 +133,7 @@ struct ContentView: View {
     private var preview: some View {
         TimelineView(.everyMinute) { context in
             BoardView(snapshot: model.snapshot, date: context.date, topics: model.topics, style: style,
-                      liveClock: false)
+                      liveClock: false, offset: model.storyOffset)
         }
         .background(style.paper)
         .clipShape(.rect(cornerRadius: 22))

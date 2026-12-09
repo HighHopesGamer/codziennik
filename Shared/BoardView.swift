@@ -14,6 +14,8 @@ struct BoardView: View {
     var link: (NewsItem) -> URL? = { URL(string: $0.url) }
     /// Zegar sam się aktualizuje (widget) – inaczej pokazujemy `date`.
     var liveClock = true
+    /// Przesunięcie rotacji (przycisk ↻ w aplikacji), wspólne z widgetem.
+    var offset: Int = BoardSettings.storyOffset
 
     private var languageCode: String { L10n.code }
     private var locale: Locale { L10n.locale }
@@ -192,7 +194,7 @@ struct BoardView: View {
     private func newsBlock(topic: String, width: CGFloat, height: CGFloat) -> some View {
         let label = TopicCatalog.shared.topic(topic)?.name.value(for: languageCode) ?? topic
         let base = max(10, min(height * 0.17, width * 0.042, 26))
-        let item = snapshot.item(for: topic, at: date)
+        let item = snapshot.item(for: topic, at: date, offset: offset)
         let content = VStack(alignment: .leading, spacing: base * 0.22) {
             HStack(alignment: .firstTextBaseline) {
                 Text(label.uppercased(with: locale))
@@ -219,7 +221,7 @@ struct BoardView: View {
                         .minimumScaleFactor(0.85)
                 }
             } else {
-                Text(L10n.tr("news.empty"))
+                Text(L10n.tr(snapshot.news[topic] == nil ? "loading" : "news.empty"))
                     .font(style.type.font(size: base * 0.9))
                     .opacity(0.7)
             }

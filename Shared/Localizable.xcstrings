@@ -122,19 +122,19 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wähle drei von 100 Themen. Die Meldungen polnischer Nachrichtenseiten wechseln stündlich."
+            "value": "Wähle drei aus über 100 Themen. Die Meldungen polnischer Nachrichtenseiten wechseln stündlich; der Aktualisieren-Pfeil oben zeigt sofort andere."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pick three of 100 topics. Headlines from Polish news sites change every hour."
+            "value": "Pick three of more than 100 topics. Headlines from Polish news sites change every hour; the refresh arrow at the top shows others right away."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wybierz trzy ze 100 tematów. Wiadomości z polskich serwisów zmieniają się co godzinę."
+            "value": "Wybierz trzy spośród ponad 100 tematów. Wiadomości z polskich serwisów zmieniają się co godzinę, a strzałka odświeżania u góry od razu pokazuje inne."
           }
         }
       }
@@ -645,6 +645,98 @@
         }
       }
     },
+    "onboarding.progress": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld von 3 ausgewählt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of 3 selected"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybrano %lld z 3"
+          }
+        }
+      }
+    },
+    "onboarding.start": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los geht's"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's go"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaczynamy"
+          }
+        }
+      }
+    },
+    "onboarding.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tafel und Widget zeigen die neuesten Meldungen zu diesen Themen. Du kannst sie jederzeit ändern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your board and widget will show the latest stories on these topics. You can change them any time."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablica i widget pokażą najświeższe wiadomości z tych tematów. Zmienisz je w każdej chwili."
+          }
+        }
+      }
+    },
+    "onboarding.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle drei Themen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose three topics"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz trzy tematy"
+          }
+        }
+      }
+    },
     "palette": {
       "extractionState": "manual",
       "localizations": {
@@ -825,6 +917,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Polityka prywatności"
+          }
+        }
+      }
+    },
+    "refresh.next": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere Meldungen zeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show other stories"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż inne wiadomości"
           }
         }
       }

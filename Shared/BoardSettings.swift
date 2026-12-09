@@ -22,6 +22,20 @@ nonisolated enum BoardSettings {
     static let lastLocationKey = "lastLocation"
 
     static let slotCount = 3
+    static let storyOffsetKey = "storyOffset"
+    static let onboardedKey = "onboarded"
+
+    /// Przesunięcie rotacji wiadomości (przycisk ↻ „Pokaż inne wiadomości”).
+    static var storyOffset: Int {
+        get { AppGroup.defaults.integer(forKey: storyOffsetKey) }
+        set { AppGroup.defaults.set(newValue, forKey: storyOffsetKey) }
+    }
+
+    /// Czy użytkownik wybrał już tematy przy pierwszym uruchomieniu.
+    static var onboarded: Bool {
+        get { AppGroup.defaults.bool(forKey: onboardedKey) }
+        set { AppGroup.defaults.set(newValue, forKey: onboardedKey) }
+    }
     static let defaultTopics = ["najwazniejsze", "technologie", "sport"]
 
     /// Trzy wybrane tematy (zawsze dokładnie 3, poprawne identyfikatory, bez powtórzeń).
