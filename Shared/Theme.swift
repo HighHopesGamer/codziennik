@@ -29,9 +29,27 @@ nonisolated enum InkPalette: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
+/// Styl wizualny: maszynopis na papierze albo minimalistyczna Helvetica na czystym tle.
+nonisolated enum VisualStyle: String, CaseIterable, Identifiable, Sendable {
+    case paper, minimal
+
+    static let storageKey = "visualStyle"
+    static var current: VisualStyle { VisualStyle(rawValue: AppGroup.defaults.string(forKey: storageKey) ?? "") ?? .paper }
+
+    var id: String { rawValue }
+    var title: String { L10n.tr("style.\(rawValue)") }
+    var symbol: String { self == .paper ? "doc.plaintext" : "textformat.alt" }
+
+    /// Czyste, lekko ciepłe tło stylu minimalistycznego.
+    func background(dark: Bool) -> Color { dark ? Color(hex: 0x131314) : Color(hex: 0xFBFBFA) }
+}
+
 /// Krój pisma tablicy.
 nonisolated enum TypeStyle: String, CaseIterable, Identifiable, Sendable {
-    case typewriter, mono, serif
+    case typewriter, mono, serif, helvetica
+
+    /// Kroje do wyboru w stylu „papier” (Helvetica należy do stylu minimalistycznego).
+    static let paperCases: [TypeStyle] = [.typewriter, .mono, .serif]
 
     static let storageKey = "typeStyle"
     static var current: TypeStyle { TypeStyle(rawValue: AppGroup.defaults.string(forKey: storageKey) ?? "") ?? .typewriter }
@@ -48,6 +66,16 @@ nonisolated enum TypeStyle: String, CaseIterable, Identifiable, Sendable {
             return .system(size: size, weight: weight, design: .monospaced)
         case .serif:
             return .system(size: size, weight: weight, design: .serif)
+        case .helvetica:
+            let name = switch weight {
+            case .ultraLight: "HelveticaNeue-UltraLight"
+            case .thin: "HelveticaNeue-Thin"
+            case .light: "HelveticaNeue-Light"
+            case .regular: "HelveticaNeue"
+            case .bold, .heavy, .black: "HelveticaNeue-Bold"
+            default: "HelveticaNeue-Medium"
+            }
+            return .custom(name, fixedSize: size)
         }
     }
 }
@@ -57,13 +85,24 @@ nonisolated struct BoardStyle: Sendable {
     var paper: Color
     var ink: Color
     var type: TypeStyle
+    var visual: VisualStyle
 
-    init(palette: InkPalette, type: TypeStyle, dark: Bool) {
+    init(palette: InkPalette, type: TypeStyle, visual: VisualStyle = .paper, dark: Bool) {
         let c = palette.colors(dark: dark)
-        paper = c.paper
+        self.visual = visual
         ink = c.ink
-        self.type = type
+        switch visual {
+        case .paper:
+            paper = c.paper
+            self.type = type == .helvetica ? .typewriter : type
+        case .minimal:
+            paper = visual.background(dark: dark)
+            self.type = .helvetica
+        }
     }
+
+    /// Waga cyfr zegara: cienka w stylu minimalistycznym.
+    var clockWeight: Font.Weight { visual == .minimal ? .thin : .regular }
 }
 
 extension Color {

@@ -23,6 +23,7 @@ extension AppearanceMode {
 /// Mały, półprzezroczysty pop-up pod zębatką: wygląd, język, paleta, krój pisma, polityka prywatności.
 struct SettingsPopover: View {
     @Binding var mode: AppearanceMode
+    @Binding var visual: VisualStyle
     @Binding var language: AppLanguage
     @Binding var palette: InkPalette
     @Binding var type: TypeStyle
@@ -31,24 +32,12 @@ struct SettingsPopover: View {
         VStack(alignment: .leading, spacing: 4) {
             sectionHeader(L10n.tr("appearance"))
             ForEach(AppearanceMode.allCases) { option in
-                Button {
-                    withAnimation(.easeInOut(duration: 0.25)) { mode = option }
-                } label: {
-                    HStack(spacing: 12) {
-                        Image(systemName: option.symbol).frame(width: 22)
-                        Text(option.title)
-                        Spacer(minLength: 16)
-                        if option == mode {
-                            Image(systemName: "checkmark").font(.footnote.weight(.bold))
-                        }
-                    }
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 9)
-                    .contentShape(.rect)
-                    .background(option == mode ? Color.primary.opacity(0.08) : .clear, in: .rect(cornerRadius: 10))
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(option == mode ? .isSelected : [])
+                optionRow(symbol: option.symbol, title: option.title, selected: option == mode) { mode = option }
+            }
+
+            sectionHeader(L10n.tr("style")).padding(.top, 6)
+            ForEach(VisualStyle.allCases) { option in
+                optionRow(symbol: option.symbol, title: option.title, selected: option == visual) { visual = option }
             }
 
             sectionHeader(L10n.tr("language")).padding(.top, 6)
@@ -65,11 +54,13 @@ struct SettingsPopover: View {
                 } label: { Text(L10n.tr("palette")) }
             }
 
-            sectionHeader(L10n.tr("type")).padding(.top, 6)
-            menuRow(symbol: "textformat") {
-                Picker(selection: $type) {
-                    ForEach(TypeStyle.allCases) { Text($0.title).tag($0) }
-                } label: { Text(L10n.tr("type")) }
+            if visual == .paper {
+                sectionHeader(L10n.tr("type")).padding(.top, 6)
+                menuRow(symbol: "textformat") {
+                    Picker(selection: $type) {
+                        ForEach(TypeStyle.paperCases) { Text($0.title).tag($0) }
+                    } label: { Text(L10n.tr("type")) }
+                }
             }
 
             Divider().padding(.vertical, 6)
@@ -91,6 +82,27 @@ struct SettingsPopover: View {
         }
         .padding(8)
         .frame(width: 300)
+    }
+
+    private func optionRow(symbol: String, title: String, selected: Bool, action: @escaping () -> Void) -> some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.25)) { action() }
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: symbol).frame(width: 22)
+                Text(title)
+                Spacer(minLength: 16)
+                if selected {
+                    Image(systemName: "checkmark").font(.footnote.weight(.bold))
+                }
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 9)
+            .contentShape(.rect)
+            .background(selected ? Color.primary.opacity(0.08) : .clear, in: .rect(cornerRadius: 10))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private func menuRow<P: View>(symbol: String, @ViewBuilder picker: () -> P) -> some View {

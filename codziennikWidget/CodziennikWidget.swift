@@ -47,7 +47,7 @@ struct CodziennikWidgetView: View {
 
     var body: some View {
         let dark = AppearanceMode.current.isDark(systemIsDark: colorScheme == .dark)
-        let style = BoardStyle(palette: .current, type: .current, dark: dark)
+        let style = BoardStyle(palette: .current, type: .current, visual: .current, dark: dark)
         BoardView(snapshot: entry.snapshot, date: entry.date, topics: entry.topics, style: style,
                   density: family == .systemMedium ? .compact : .full,
                   link: { DeepLink.article($0) })

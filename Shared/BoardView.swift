@@ -74,7 +74,7 @@ struct BoardView: View {
                     Text(date.formatted(.dateTime.hour().minute().locale(locale)))
                 }
             }
-            .font(style.type.font(size: size, weight: .regular))
+            .font(style.type.font(size: size, weight: style.clockWeight))
             .monospacedDigit()
             .minimumScaleFactor(0.4)
             .lineLimit(1)

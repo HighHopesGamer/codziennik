@@ -7,6 +7,7 @@ struct ContentView: View {
     @AppStorage(AppLanguage.storageKey, store: AppGroup.defaults) private var language: AppLanguage = .automatic
     @AppStorage(InkPalette.storageKey, store: AppGroup.defaults) private var palette: InkPalette = .graphite
     @AppStorage(TypeStyle.storageKey, store: AppGroup.defaults) private var type: TypeStyle = .typewriter
+    @AppStorage(VisualStyle.storageKey, store: AppGroup.defaults) private var visual: VisualStyle = .paper
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.scenePhase) private var scenePhase
@@ -20,7 +21,7 @@ struct ContentView: View {
     struct PickerSlot: Identifiable { let id: Int }
 
     private var style: BoardStyle {
-        BoardStyle(palette: palette, type: type, dark: mode.isDark(systemIsDark: colorScheme == .dark))
+        BoardStyle(palette: palette, type: type, visual: visual, dark: mode.isDark(systemIsDark: colorScheme == .dark))
     }
 
     var body: some View {
@@ -72,6 +73,7 @@ struct ContentView: View {
         .onChange(of: language) { _, _ in Task { await model.refresh(force: true) } }
         .onChange(of: palette) { _, _ in SnapshotStore.reloadWidgets() }
         .onChange(of: type) { _, _ in SnapshotStore.reloadWidgets() }
+        .onChange(of: visual) { _, _ in SnapshotStore.reloadWidgets() }
         .sheet(item: $pickingSlot) { slot in
             TopicPickerView(selected: model.topics, slot: slot.id, style: style) { id in
                 model.setTopic(id, at: slot.id)
@@ -117,7 +119,7 @@ struct ContentView: View {
             }
             .accessibilityLabel(L10n.tr("settings"))
             .popover(isPresented: $showSettings) {
-                SettingsPopover(mode: $mode, language: $language, palette: $palette, type: $type)
+                SettingsPopover(mode: $mode, visual: $visual, language: $language, palette: $palette, type: $type)
                     .presentationCompactAdaptation(.popover)
                     .presentationBackground(.ultraThinMaterial)
             }
