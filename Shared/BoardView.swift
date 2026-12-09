@@ -1,0 +1,259 @@
+import SwiftUI
+
+/// Przerywana linia jak w maszynopisie.
+nonisolated struct DashedRule: Shape {
+    var vertical = false
+
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        if vertical {
+            p.move(to: CGPoint(x: rect.midX, y: rect.minY))
+            p.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
+        } else {
+            p.move(to: CGPoint(x: rect.minX, y: rect.midY))
+            p.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
+        }
+        return p
+    }
+}
+
+/// Tablica: 25% zegar, 25% pogoda, 50% trzy bloki wiadomości. Na szerokim polu (iPad,
+/// widget „bardzo duży”, poziomo) te same proporcje układają się w kolumny.
+struct BoardView: View {
+    enum Density { case full, compact }
+
+    let snapshot: BoardSnapshot
+    let date: Date
+    let topics: [String]
+    let style: BoardStyle
+    var density: Density = .full
+    /// Dokąd prowadzi stuknięcie w wiadomość (widget: deep link do aplikacji).
+    var link: (NewsItem) -> URL? = { URL(string: $0.url) }
+    /// Zegar sam się aktualizuje (widget) – inaczej pokazujemy `date`.
+    var liveClock = true
+
+    private var languageCode: String { L10n.code }
+    private var locale: Locale { L10n.locale }
+
+    var body: some View {
+        GeometryReader { geo in
+            let wide = geo.size.width > geo.size.height * 1.3
+            let pad = max(10, min(geo.size.width, geo.size.height) * 0.04)
+            Group {
+                if wide {
+                    HStack(spacing: 0) {
+                        clock(width: geo.size.width * 0.25 - pad, height: geo.size.height - pad * 2)
+                            .frame(width: geo.size.width * 0.25 - pad)
+                        rule(vertical: true)
+                        weather(width: geo.size.width * 0.25 - pad, height: geo.size.height - pad * 2)
+                            .frame(width: geo.size.width * 0.25 - pad)
+                        rule(vertical: true)
+                        news(width: geo.size.width * 0.5 - pad, height: geo.size.height - pad * 2)
+                    }
+                } else {
+                    let h = geo.size.height - pad * 2
+                    VStack(spacing: 0) {
+                        clock(width: geo.size.width - pad * 2, height: h * 0.25)
+                            .frame(height: h * 0.25)
+                        rule(vertical: false)
+                        weather(width: geo.size.width - pad * 2, height: h * 0.25)
+                            .frame(height: h * 0.25)
+                        rule(vertical: false)
+                        news(width: geo.size.width - pad * 2, height: h * 0.5)
+                            .frame(height: h * 0.5)
+                    }
+                }
+            }
+            .padding(pad)
+        }
+        .foregroundStyle(style.ink)
+        .environment(\.locale, locale)
+    }
+
+    private func rule(vertical: Bool) -> some View {
+        DashedRule(vertical: vertical)
+            .stroke(style.ink.opacity(0.45), style: StrokeStyle(lineWidth: 1, dash: [3, 4]))
+            .frame(width: vertical ? 14 : nil, height: vertical ? nil : 9)
+            .accessibilityHidden(true)
+    }
+
+    // MARK: Zegar
+
+    private func clock(width: CGFloat, height: CGFloat) -> some View {
+        let size = max(18, min(height * 0.58, width * (density == .compact ? 0.3 : 0.26)))
+        return VStack(spacing: height * 0.04) {
+            Group {
+                if liveClock {
+                    Text(date, style: .time)
+                } else {
+                    Text(date.formatted(.dateTime.hour().minute().locale(locale)))
+                }
+            }
+            .font(style.type.font(size: size, weight: .regular))
+            .monospacedDigit()
+            .minimumScaleFactor(0.4)
+            .lineLimit(1)
+            .contentTransition(.numericText())
+
+            Text(date.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(locale)))
+                .font(style.type.font(size: max(10, size * 0.2)))
+                .textCase(.lowercase)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .accessibilityElement(children: .combine)
+    }
+
+    // MARK: Pogoda
+
+    @ViewBuilder
+    private func weather(width: CGFloat, height: CGFloat) -> some View {
+        if let w = snapshot.weather {
+            let big = max(16, min(height * 0.42, width * 0.2))
+            let small = max(9, min(big * 0.3, 17))
+            let narrow = width < height * 1.6
+            Group {
+                if narrow {
+                    VStack(spacing: small * 0.5) {
+                        HStack(spacing: big * 0.2) {
+                            Image(systemName: w.condition.symbol(isDay: w.isDay))
+                                .font(.system(size: big * 0.7, weight: .light))
+                            temperatureText(w.temperature, size: big)
+                        }
+                        weatherDetails(w, size: small, centered: true)
+                    }
+                } else {
+                    HStack(spacing: big * 0.35) {
+                        Image(systemName: w.condition.symbol(isDay: w.isDay))
+                            .font(.system(size: big * 0.85, weight: .light))
+                        temperatureText(w.temperature, size: big)
+                        weatherDetails(w, size: small, centered: false)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .accessibilityElement(children: .combine)
+        } else {
+            placeholder(L10n.tr("weather.loading"), size: 13)
+        }
+    }
+
+    private func temperatureText(_ value: Double, size: CGFloat) -> some View {
+        Text(Self.degrees(value))
+            .font(style.type.font(size: size))
+            .monospacedDigit()
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
+    }
+
+    private func weatherDetails(_ w: WeatherSnapshot, size: CGFloat, centered: Bool) -> some View {
+        VStack(alignment: centered ? .center : .leading, spacing: size * 0.25) {
+            Text(w.condition.title + (w.placeName.isEmpty ? "" : " · \(w.placeName)"))
+                .font(style.type.font(size: size * 1.05, weight: .semibold))
+            Text(L10n.tr("weather.highLow", Self.degrees(w.high), Self.degrees(w.low)))
+                .font(style.type.font(size: size))
+            if density == .full {
+                Text(L10n.tr("weather.details", Self.windText(w.windSpeed), w.precipitationChance))
+                    .font(style.type.font(size: size * 0.9))
+                    .opacity(0.8)
+            }
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
+        .multilineTextAlignment(centered ? .center : .leading)
+    }
+
+    static func degrees(_ value: Double) -> String {
+        let rounded = Int(value.rounded())
+        return "\(rounded == 0 ? 0 : rounded)°"
+    }
+
+    static func windText(_ kmh: Double) -> String { "\(Int(kmh.rounded())) km/h" }
+
+    // MARK: Wiadomości
+
+    private func news(width: CGFloat, height: CGFloat) -> some View {
+        let shown: [String] = density == .compact
+            ? [topics[Int(floor(date.timeIntervalSince1970 / 3600)) % max(topics.count, 1)]]
+            : topics
+        let blockHeight = (height - CGFloat(shown.count - 1) * 9) / CGFloat(max(shown.count, 1))
+        return VStack(spacing: 0) {
+            ForEach(Array(shown.enumerated()), id: \.offset) { index, topic in
+                if index > 0 { rule(vertical: false) }
+                newsBlock(topic: topic, width: width, height: blockHeight)
+                    .frame(height: blockHeight)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func newsBlock(topic: String, width: CGFloat, height: CGFloat) -> some View {
+        let label = TopicCatalog.shared.topic(topic)?.name.value(for: languageCode) ?? topic
+        let base = max(10, min(height * 0.17, width * 0.042, 26))
+        let item = snapshot.item(for: topic, at: date)
+        let content = VStack(alignment: .leading, spacing: base * 0.22) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(label.uppercased(with: locale))
+                    .font(style.type.font(size: base * 0.72, weight: .semibold))
+                    .tracking(base * 0.08)
+                    .lineLimit(1)
+                Spacer(minLength: 6)
+                if let item {
+                    Text(Self.footer(item, now: date, locale: locale))
+                        .font(style.type.font(size: base * 0.66))
+                        .opacity(0.75)
+                        .lineLimit(1)
+                }
+            }
+            if let item {
+                Text(item.title)
+                    .font(style.type.font(size: base * 1.08, weight: .semibold))
+                    .lineLimit(height > base * 6 ? 3 : 2)
+                    .minimumScaleFactor(0.85)
+                    .fixedSize(horizontal: false, vertical: true)
+                if !item.summary.isEmpty, height > base * 4.4 {
+                    Text(item.summary)
+                        .font(style.type.font(size: base * 0.86))
+                        .lineLimit(height > base * 7.5 ? 3 : 2)
+                        .opacity(0.85)
+                        .minimumScaleFactor(0.85)
+                }
+            } else {
+                Text(L10n.tr("news.empty"))
+                    .font(style.type.font(size: base * 0.9))
+                    .opacity(0.7)
+            }
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .padding(.top, base * 0.35)
+        .contentShape(.rect)
+        .accessibilityElement(children: .combine)
+
+        if let item, let url = link(item) {
+            Link(destination: url) { content }
+                .buttonStyle(.plain)
+        } else {
+            content
+        }
+    }
+
+    static func footer(_ item: NewsItem, now: Date, locale: Locale) -> String {
+        let formatter = RelativeDateTimeFormatter()
+        formatter.locale = locale
+        formatter.unitsStyle = .abbreviated
+        let when = item.publishedDate > now.addingTimeInterval(-60)
+            ? L10n.tr("time.now")
+            : formatter.localizedString(for: item.publishedDate, relativeTo: now)
+        return "\(item.source) · \(when)"
+    }
+
+    private func placeholder(_ text: String, size: CGFloat) -> some View {
+        Text(text)
+            .font(style.type.font(size: size))
+            .opacity(0.7)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}

@@ -1,0 +1,978 @@
+{
+ "categories": [
+  {
+   "id": "wiadomosci",
+   "name": {
+    "pl": "Wiadomości",
+    "en": "News",
+    "de": "Nachrichten"
+   }
+  },
+  {
+   "id": "regiony",
+   "name": {
+    "pl": "Regiony",
+    "en": "Regions",
+    "de": "Regionen"
+   }
+  },
+  {
+   "id": "gospodarka",
+   "name": {
+    "pl": "Gospodarka i finanse",
+    "en": "Business & finance",
+    "de": "Wirtschaft & Finanzen"
+   }
+  },
+  {
+   "id": "technologie",
+   "name": {
+    "pl": "Technologie",
+    "en": "Technology",
+    "de": "Technik"
+   }
+  },
+  {
+   "id": "nauka",
+   "name": {
+    "pl": "Nauka",
+    "en": "Science",
+    "de": "Wissenschaft"
+   }
+  },
+  {
+   "id": "sport",
+   "name": {
+    "pl": "Sport",
+    "en": "Sport",
+    "de": "Sport"
+   }
+  },
+  {
+   "id": "kultura",
+   "name": {
+    "pl": "Kultura",
+    "en": "Culture",
+    "de": "Kultur"
+   }
+  },
+  {
+   "id": "styl",
+   "name": {
+    "pl": "Styl życia",
+    "en": "Lifestyle",
+    "de": "Lebensstil"
+   }
+  },
+  {
+   "id": "spoleczenstwo",
+   "name": {
+    "pl": "Społeczeństwo",
+    "en": "Society",
+    "de": "Gesellschaft"
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "najwazniejsze",
+   "category": "wiadomosci",
+   "name": {
+    "pl": "Najważniejsze wiadomości",
+    "en": "Top stories",
+    "de": "Top-Nachrichten"
+   }
+  },
+  {
+   "id": "polityka-polska",
+   "category": "wiadomosci",
+   "name": {
+    "pl": "Polityka polska",
+    "en": "Polish politics",
+    "de": "Polnische Politik"
+   }
+  },
+  {
+   "id": "polityka-swiatowa",
+   "category": "wiadomosci",
+   "name": {
+    "pl": "Polityka światowa",
+    "en": "World politics",
+    "de": "Weltpolitik"
+   }
+  },
+  {
+   "id": "unia-europejska",
+   "category": "wiadomosci",
+   "name": {
+    "pl": "Unia Europejska",
+    "en": "European Union",
+    "de": "Europäische Union"
+   }
+  },
+  {
+   "id": "usa",
+   "category": "wiadomosci",
+   "name": {
+    "pl": "Stany Zjednoczone",
+    "en": "United States",
+    "de": "Vereinigte Staaten"
+   }
+  },
+  {
+   "id": "ukraina-rosja",
+   "category": "wiadomosci",
+   "name": {
+    "pl": "Ukraina i Rosja",
+    "en": "Ukraine & Russia",
+    "de": "Ukraine & Russland"
+   }
+  },
+  {
+   "id": "bliski-wschod",
+   "category": "wiadomosci",
+   "name": {
+    "pl": "Bliski Wschód",
+    "en": "Middle East",
+    "de": "Naher Osten"
+   }
+  },
+  {
+   "id": "azja",
+   "category": "wiadomosci",
+   "name": {
+    "pl": "Chiny i Azja",
+    "en": "China & Asia",
+    "de": "China & Asien"
+   }
+  },
+  {
+   "id": "publicystyka",
+   "category": "wiadomosci",
+   "name": {
+    "pl": "Publicystyka i opinie",
+    "en": "Opinion & commentary",
+    "de": "Meinung & Kommentar"
+   }
+  },
+  {
+   "id": "warszawa",
+   "category": "regiony",
+   "name": {
+    "pl": "Warszawa",
+    "en": "Warsaw",
+    "de": "Warschau"
+   }
+  },
+  {
+   "id": "krakow",
+   "category": "regiony",
+   "name": {
+    "pl": "Kraków i Małopolska",
+    "en": "Kraków & Lesser Poland",
+    "de": "Krakau & Kleinpolen"
+   }
+  },
+  {
+   "id": "wroclaw",
+   "category": "regiony",
+   "name": {
+    "pl": "Wrocław i Dolny Śląsk",
+    "en": "Wrocław & Lower Silesia",
+    "de": "Breslau & Niederschlesien"
+   }
+  },
+  {
+   "id": "trojmiasto",
+   "category": "regiony",
+   "name": {
+    "pl": "Trójmiasto i Pomorze",
+    "en": "Tricity & Pomerania",
+    "de": "Dreistadt & Pommern"
+   }
+  },
+  {
+   "id": "slask",
+   "category": "regiony",
+   "name": {
+    "pl": "Śląsk",
+    "en": "Silesia",
+    "de": "Schlesien"
+   }
+  },
+  {
+   "id": "poznan",
+   "category": "regiony",
+   "name": {
+    "pl": "Poznań i Wielkopolska",
+    "en": "Poznań & Greater Poland",
+    "de": "Posen & Großpolen"
+   }
+  },
+  {
+   "id": "lodz",
+   "category": "regiony",
+   "name": {
+    "pl": "Łódź",
+    "en": "Łódź",
+    "de": "Lodz"
+   }
+  },
+  {
+   "id": "gospodarka",
+   "category": "gospodarka",
+   "name": {
+    "pl": "Gospodarka",
+    "en": "Economy",
+    "de": "Wirtschaft"
+   }
+  },
+  {
+   "id": "finanse-osobiste",
+   "category": "gospodarka",
+   "name": {
+    "pl": "Finanse osobiste",
+    "en": "Personal finance",
+    "de": "Private Finanzen"
+   }
+  },
+  {
+   "id": "gielda",
+   "category": "gospodarka",
+   "name": {
+    "pl": "Giełda",
+    "en": "Stock market",
+    "de": "Börse"
+   }
+  },
+  {
+   "id": "waluty",
+   "category": "gospodarka",
+   "name": {
+    "pl": "Waluty i stopy procentowe",
+    "en": "Currencies & interest rates",
+    "de": "Währungen & Zinsen"
+   }
+  },
+  {
+   "id": "kryptowaluty",
+   "category": "gospodarka",
+   "name": {
+    "pl": "Kryptowaluty",
+    "en": "Crypto",
+    "de": "Kryptowährungen"
+   }
+  },
+  {
+   "id": "inwestycje",
+   "category": "gospodarka",
+   "name": {
+    "pl": "Fundusze i inwestycje",
+    "en": "Funds & investing",
+    "de": "Fonds & Geldanlage"
+   }
+  },
+  {
+   "id": "nieruchomosci",
+   "category": "gospodarka",
+   "name": {
+    "pl": "Nieruchomości",
+    "en": "Real estate",
+    "de": "Immobilien"
+   }
+  },
+  {
+   "id": "startupy",
+   "category": "gospodarka",
+   "name": {
+    "pl": "Startupy",
+    "en": "Startups",
+    "de": "Start-ups"
+   }
+  },
+  {
+   "id": "praca",
+   "category": "gospodarka",
+   "name": {
+    "pl": "Praca i kariera",
+    "en": "Jobs & careers",
+    "de": "Arbeit & Karriere"
+   }
+  },
+  {
+   "id": "podatki",
+   "category": "gospodarka",
+   "name": {
+    "pl": "Podatki",
+    "en": "Taxes",
+    "de": "Steuern"
+   }
+  },
+  {
+   "id": "energetyka",
+   "category": "gospodarka",
+   "name": {
+    "pl": "Energetyka",
+    "en": "Energy",
+    "de": "Energie"
+   }
+  },
+  {
+   "id": "rolnictwo",
+   "category": "gospodarka",
+   "name": {
+    "pl": "Rolnictwo",
+    "en": "Agriculture",
+    "de": "Landwirtschaft"
+   }
+  },
+  {
+   "id": "zakupy",
+   "category": "gospodarka",
+   "name": {
+    "pl": "Zakupy i konsument",
+    "en": "Shopping & consumers",
+    "de": "Einkauf & Verbraucher"
+   }
+  },
+  {
+   "id": "media",
+   "category": "gospodarka",
+   "name": {
+    "pl": "Media i marketing",
+    "en": "Media & marketing",
+    "de": "Medien & Marketing"
+   }
+  },
+  {
+   "id": "technologie",
+   "category": "technologie",
+   "name": {
+    "pl": "Technologie",
+    "en": "Technology",
+    "de": "Technik"
+   }
+  },
+  {
+   "id": "smartfony",
+   "category": "technologie",
+   "name": {
+    "pl": "Smartfony",
+    "en": "Smartphones",
+    "de": "Smartphones"
+   }
+  },
+  {
+   "id": "apple",
+   "category": "technologie",
+   "name": {
+    "pl": "Apple",
+    "en": "Apple",
+    "de": "Apple"
+   }
+  },
+  {
+   "id": "android",
+   "category": "technologie",
+   "name": {
+    "pl": "Android i Google",
+    "en": "Android & Google",
+    "de": "Android & Google"
+   }
+  },
+  {
+   "id": "sztuczna-inteligencja",
+   "category": "technologie",
+   "name": {
+    "pl": "Sztuczna inteligencja",
+    "en": "Artificial intelligence",
+    "de": "Künstliche Intelligenz"
+   }
+  },
+  {
+   "id": "cyberbezpieczenstwo",
+   "category": "technologie",
+   "name": {
+    "pl": "Cyberbezpieczeństwo",
+    "en": "Cybersecurity",
+    "de": "Cybersicherheit"
+   }
+  },
+  {
+   "id": "gry",
+   "category": "technologie",
+   "name": {
+    "pl": "Gry wideo",
+    "en": "Video games",
+    "de": "Videospiele"
+   }
+  },
+  {
+   "id": "sprzet",
+   "category": "technologie",
+   "name": {
+    "pl": "Sprzęt komputerowy",
+    "en": "PC hardware",
+    "de": "PC-Hardware"
+   }
+  },
+  {
+   "id": "internet",
+   "category": "technologie",
+   "name": {
+    "pl": "Internet i media społecznościowe",
+    "en": "Internet & social media",
+    "de": "Internet & soziale Medien"
+   }
+  },
+  {
+   "id": "telekomunikacja",
+   "category": "technologie",
+   "name": {
+    "pl": "Telekomunikacja",
+    "en": "Telecoms",
+    "de": "Telekommunikation"
+   }
+  },
+  {
+   "id": "nauka",
+   "category": "nauka",
+   "name": {
+    "pl": "Nauka",
+    "en": "Science",
+    "de": "Wissenschaft"
+   }
+  },
+  {
+   "id": "kosmos",
+   "category": "nauka",
+   "name": {
+    "pl": "Kosmos i astronomia",
+    "en": "Space & astronomy",
+    "de": "Raumfahrt & Astronomie"
+   }
+  },
+  {
+   "id": "medycyna",
+   "category": "nauka",
+   "name": {
+    "pl": "Medycyna",
+    "en": "Medicine",
+    "de": "Medizin"
+   }
+  },
+  {
+   "id": "klimat",
+   "category": "nauka",
+   "name": {
+    "pl": "Klimat i środowisko",
+    "en": "Climate & environment",
+    "de": "Klima & Umwelt"
+   }
+  },
+  {
+   "id": "przyroda",
+   "category": "nauka",
+   "name": {
+    "pl": "Przyroda i dzikie zwierzęta",
+    "en": "Nature & wildlife",
+    "de": "Natur & Wildtiere"
+   }
+  },
+  {
+   "id": "historia",
+   "category": "nauka",
+   "name": {
+    "pl": "Historia",
+    "en": "History",
+    "de": "Geschichte"
+   }
+  },
+  {
+   "id": "archeologia",
+   "category": "nauka",
+   "name": {
+    "pl": "Archeologia",
+    "en": "Archaeology",
+    "de": "Archäologie"
+   }
+  },
+  {
+   "id": "psychologia",
+   "category": "nauka",
+   "name": {
+    "pl": "Psychologia",
+    "en": "Psychology",
+    "de": "Psychologie"
+   }
+  },
+  {
+   "id": "edukacja",
+   "category": "spoleczenstwo",
+   "name": {
+    "pl": "Edukacja",
+    "en": "Education",
+    "de": "Bildung"
+   }
+  },
+  {
+   "id": "sport",
+   "category": "sport",
+   "name": {
+    "pl": "Sport",
+    "en": "Sport",
+    "de": "Sport"
+   }
+  },
+  {
+   "id": "pilka-nozna",
+   "category": "sport",
+   "name": {
+    "pl": "Piłka nożna",
+    "en": "Football",
+    "de": "Fußball"
+   }
+  },
+  {
+   "id": "reprezentacja",
+   "category": "sport",
+   "name": {
+    "pl": "Reprezentacja Polski w piłce",
+    "en": "Poland national football team",
+    "de": "Polnische Fußballnationalmannschaft"
+   }
+  },
+  {
+   "id": "ekstraklasa",
+   "category": "sport",
+   "name": {
+    "pl": "Ekstraklasa",
+    "en": "Ekstraklasa",
+    "de": "Ekstraklasa"
+   }
+  },
+  {
+   "id": "liga-mistrzow",
+   "category": "sport",
+   "name": {
+    "pl": "Puchary europejskie",
+    "en": "European club football",
+    "de": "Europapokal"
+   }
+  },
+  {
+   "id": "pilka-zagraniczna",
+   "category": "sport",
+   "name": {
+    "pl": "Piłka zagraniczna",
+    "en": "Foreign football leagues",
+    "de": "Internationaler Fußball"
+   }
+  },
+  {
+   "id": "siatkowka",
+   "category": "sport",
+   "name": {
+    "pl": "Siatkówka",
+    "en": "Volleyball",
+    "de": "Volleyball"
+   }
+  },
+  {
+   "id": "tenis",
+   "category": "sport",
+   "name": {
+    "pl": "Tenis",
+    "en": "Tennis",
+    "de": "Tennis"
+   }
+  },
+  {
+   "id": "skoki",
+   "category": "sport",
+   "name": {
+    "pl": "Skoki narciarskie",
+    "en": "Ski jumping",
+    "de": "Skispringen"
+   }
+  },
+  {
+   "id": "kolarstwo",
+   "category": "sport",
+   "name": {
+    "pl": "Kolarstwo",
+    "en": "Cycling",
+    "de": "Radsport"
+   }
+  },
+  {
+   "id": "zuzel",
+   "category": "sport",
+   "name": {
+    "pl": "Żużel",
+    "en": "Speedway",
+    "de": "Speedway"
+   }
+  },
+  {
+   "id": "koszykowka",
+   "category": "sport",
+   "name": {
+    "pl": "Koszykówka",
+    "en": "Basketball",
+    "de": "Basketball"
+   }
+  },
+  {
+   "id": "pilka-reczna",
+   "category": "sport",
+   "name": {
+    "pl": "Piłka ręczna",
+    "en": "Handball",
+    "de": "Handball"
+   }
+  },
+  {
+   "id": "mma",
+   "category": "sport",
+   "name": {
+    "pl": "MMA",
+    "en": "MMA",
+    "de": "MMA"
+   }
+  },
+  {
+   "id": "boks",
+   "category": "sport",
+   "name": {
+    "pl": "Boks",
+    "en": "Boxing",
+    "de": "Boxen"
+   }
+  },
+  {
+   "id": "motorsport",
+   "category": "sport",
+   "name": {
+    "pl": "Formuła 1 i motorsport",
+    "en": "F1 & motorsport",
+    "de": "Formel 1 & Motorsport"
+   }
+  },
+  {
+   "id": "lekkoatletyka",
+   "category": "sport",
+   "name": {
+    "pl": "Lekkoatletyka",
+    "en": "Athletics",
+    "de": "Leichtathletik"
+   }
+  },
+  {
+   "id": "bieganie",
+   "category": "sport",
+   "name": {
+    "pl": "Bieganie",
+    "en": "Running",
+    "de": "Laufen"
+   }
+  },
+  {
+   "id": "sporty-zimowe",
+   "category": "sport",
+   "name": {
+    "pl": "Sporty zimowe",
+    "en": "Winter sports",
+    "de": "Wintersport"
+   }
+  },
+  {
+   "id": "hokej",
+   "category": "sport",
+   "name": {
+    "pl": "Hokej",
+    "en": "Ice hockey",
+    "de": "Eishockey"
+   }
+  },
+  {
+   "id": "plywanie",
+   "category": "sport",
+   "name": {
+    "pl": "Pływanie",
+    "en": "Swimming",
+    "de": "Schwimmen"
+   }
+  },
+  {
+   "id": "szachy",
+   "category": "sport",
+   "name": {
+    "pl": "Szachy",
+    "en": "Chess",
+    "de": "Schach"
+   }
+  },
+  {
+   "id": "esport",
+   "category": "sport",
+   "name": {
+    "pl": "E-sport",
+    "en": "Esports",
+    "de": "E-Sport"
+   }
+  },
+  {
+   "id": "olimpiada",
+   "category": "sport",
+   "name": {
+    "pl": "Igrzyska olimpijskie",
+    "en": "Olympic Games",
+    "de": "Olympische Spiele"
+   }
+  },
+  {
+   "id": "kultura",
+   "category": "kultura",
+   "name": {
+    "pl": "Kultura",
+    "en": "Culture",
+    "de": "Kultur"
+   }
+  },
+  {
+   "id": "film",
+   "category": "kultura",
+   "name": {
+    "pl": "Film i kino",
+    "en": "Film & cinema",
+    "de": "Film & Kino"
+   }
+  },
+  {
+   "id": "seriale",
+   "category": "kultura",
+   "name": {
+    "pl": "Seriale",
+    "en": "TV series",
+    "de": "Serien"
+   }
+  },
+  {
+   "id": "muzyka",
+   "category": "kultura",
+   "name": {
+    "pl": "Muzyka",
+    "en": "Music",
+    "de": "Musik"
+   }
+  },
+  {
+   "id": "ksiazki",
+   "category": "kultura",
+   "name": {
+    "pl": "Książki",
+    "en": "Books",
+    "de": "Bücher"
+   }
+  },
+  {
+   "id": "teatr",
+   "category": "kultura",
+   "name": {
+    "pl": "Teatr i opera",
+    "en": "Theatre & opera",
+    "de": "Theater & Oper"
+   }
+  },
+  {
+   "id": "sztuka",
+   "category": "kultura",
+   "name": {
+    "pl": "Sztuka i wystawy",
+    "en": "Art & exhibitions",
+    "de": "Kunst & Ausstellungen"
+   }
+  },
+  {
+   "id": "architektura",
+   "category": "kultura",
+   "name": {
+    "pl": "Architektura i design",
+    "en": "Architecture & design",
+    "de": "Architektur & Design"
+   }
+  },
+  {
+   "id": "fotografia",
+   "category": "kultura",
+   "name": {
+    "pl": "Fotografia",
+    "en": "Photography",
+    "de": "Fotografie"
+   }
+  },
+  {
+   "id": "planszowki",
+   "category": "kultura",
+   "name": {
+    "pl": "Gry planszowe",
+    "en": "Board games",
+    "de": "Brettspiele"
+   }
+  },
+  {
+   "id": "show-biznes",
+   "category": "kultura",
+   "name": {
+    "pl": "Show-biznes",
+    "en": "Celebrities & showbiz",
+    "de": "Promis & Showbusiness"
+   }
+  },
+  {
+   "id": "fantastyka",
+   "category": "kultura",
+   "name": {
+    "pl": "Fantastyka, komiks i anime",
+    "en": "Sci-fi, fantasy & comics",
+    "de": "Fantasy, Sci-Fi & Comics"
+   }
+  },
+  {
+   "id": "zdrowie",
+   "category": "styl",
+   "name": {
+    "pl": "Zdrowie",
+    "en": "Health",
+    "de": "Gesundheit"
+   }
+  },
+  {
+   "id": "dieta-fitness",
+   "category": "styl",
+   "name": {
+    "pl": "Dieta i fitness",
+    "en": "Diet & fitness",
+    "de": "Ernährung & Fitness"
+   }
+  },
+  {
+   "id": "kuchnia",
+   "category": "styl",
+   "name": {
+    "pl": "Kuchnia i przepisy",
+    "en": "Food & recipes",
+    "de": "Küche & Rezepte"
+   }
+  },
+  {
+   "id": "podroze",
+   "category": "styl",
+   "name": {
+    "pl": "Podróże",
+    "en": "Travel",
+    "de": "Reisen"
+   }
+  },
+  {
+   "id": "moda-uroda",
+   "category": "styl",
+   "name": {
+    "pl": "Moda i uroda",
+    "en": "Fashion & beauty",
+    "de": "Mode & Schönheit"
+   }
+  },
+  {
+   "id": "rodzina",
+   "category": "styl",
+   "name": {
+    "pl": "Rodzina i dzieci",
+    "en": "Family & kids",
+    "de": "Familie & Kinder"
+   }
+  },
+  {
+   "id": "zwierzeta",
+   "category": "styl",
+   "name": {
+    "pl": "Zwierzęta domowe",
+    "en": "Pets",
+    "de": "Haustiere"
+   }
+  },
+  {
+   "id": "dom-ogrod",
+   "category": "styl",
+   "name": {
+    "pl": "Dom i ogród",
+    "en": "Home & garden",
+    "de": "Haus & Garten"
+   }
+  },
+  {
+   "id": "motoryzacja",
+   "category": "styl",
+   "name": {
+    "pl": "Motoryzacja",
+    "en": "Cars",
+    "de": "Auto"
+   }
+  },
+  {
+   "id": "elektromobilnosc",
+   "category": "styl",
+   "name": {
+    "pl": "Samochody elektryczne",
+    "en": "Electric cars",
+    "de": "Elektroautos"
+   }
+  },
+  {
+   "id": "kryminalne",
+   "category": "spoleczenstwo",
+   "name": {
+    "pl": "Kryminalne i wypadki",
+    "en": "Crime & accidents",
+    "de": "Kriminalität & Unfälle"
+   }
+  },
+  {
+   "id": "kolej-transport",
+   "category": "spoleczenstwo",
+   "name": {
+    "pl": "Kolej i transport publiczny",
+    "en": "Rail & public transport",
+    "de": "Bahn & Nahverkehr"
+   }
+  },
+  {
+   "id": "lotnictwo",
+   "category": "spoleczenstwo",
+   "name": {
+    "pl": "Lotnictwo",
+    "en": "Aviation",
+    "de": "Luftfahrt"
+   }
+  },
+  {
+   "id": "obronnosc",
+   "category": "spoleczenstwo",
+   "name": {
+    "pl": "Wojsko i obronność",
+    "en": "Defence & military",
+    "de": "Verteidigung & Militär"
+   }
+  },
+  {
+   "id": "religia",
+   "category": "spoleczenstwo",
+   "name": {
+    "pl": "Religia i Kościół",
+    "en": "Religion & Church",
+    "de": "Religion & Kirche"
+   }
+  }
+ ]
+}

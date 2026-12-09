@@ -1,0 +1,9 @@
+build/
+xcuserdata/
+.DS_Store
+*.xcuserstate
+# Sekrety – nigdy w repozytorium
+Shared/Secrets.swift
+.env
+server/.env
+__pycache__/

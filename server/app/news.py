@@ -1,0 +1,193 @@
+"""Pobieranie kanałów RSS i dobieranie wiadomości do tematów."""
+from __future__ import annotations
+
+import asyncio
+import calendar
+import json
+import logging
+import re
+import time
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from urllib.parse import urlparse
+
+import feedparser
+import httpx
+
+from .catalog import FEEDS, TOPICS, source_name
+from .text import clean, clean_title, first_sentence, is_redundant, normalize_title
+
+log = logging.getLogger("codziennik.news")
+
+FRESH_H = 72            # preferowany wiek wpisów
+MAX_AGE_H = 24 * 7      # starsze wpisy pomijamy całkowicie
+MAX_PER_SOURCE = 2      # różnorodność: najwyżej tyle wpisów z jednego serwisu na temat
+ITEMS_PER_TOPIC = 8     # ile wpisów trzymamy na temat
+USER_AGENT = "Mozilla/5.0 (compatible; CodziennikBot/1.0; czytnik RSS)"
+
+
+@dataclass
+class Item:
+    title: str
+    summary: str
+    source: str
+    url: str
+    published: float  # unix
+    feed: str
+
+
+def _compile(keyword: str) -> re.Pattern:
+    if keyword.startswith("="):
+        return re.compile(r"(?<!\w)" + re.escape(keyword[1:]) + r"(?!\w)")
+    if keyword.startswith("~"):
+        return re.compile(r"(?<!\w)" + re.escape(keyword[1:]) + r"(?!\w)", re.I)
+    words = keyword.split()
+    body = r"\s+".join(re.escape(w) + r"\w*" for w in words)
+    return re.compile(r"(?<!\w)" + body, re.I)
+
+
+class TopicMatcher:
+    def __init__(self, topic: dict):
+        self.id = topic["id"]
+        self.feeds = set(topic["feeds"])
+        self.patterns = [_compile(k) for k in topic["keywords"]]
+        self.scope = set(topic["scope"]) if topic.get("scope") else None
+
+    def score(self, item: Item) -> int:
+        """2 = kanał dedykowany lub słowo w tytule, 1 = słowo tylko w opisie, 0 = brak."""
+        if item.feed in self.feeds:
+            return 2
+        if self.scope is not None and item.feed not in self.scope:
+            return 0
+        if any(p.search(item.title) for p in self.patterns):
+            return 2
+        if any(p.search(item.summary) for p in self.patterns):
+            return 1
+        return 0
+
+
+def parse_feed(feed_id: str, body: bytes, now: float) -> list[Item]:
+    parsed = feedparser.parse(body)
+    items: list[Item] = []
+    for e in parsed.entries:
+        title = clean_title(e.get("title"))
+        url = e.get("link") or ""
+        if not title or not url:
+            continue
+        ts = e.get("published_parsed") or e.get("updated_parsed")
+        published = calendar.timegm(ts) if ts else now
+        if published > now + 3600:
+            published = now
+        if now - published > MAX_AGE_H * 3600:
+            continue
+        raw = e.get("summary") or ""
+        if not raw and e.get("content"):
+            raw = e["content"][0].get("value", "")
+        summary = first_sentence(clean(raw))
+        if is_redundant(summary, title):
+            summary = ""
+        items.append(Item(title=title, summary=summary, source=source_name(url) or source_name(FEEDS[feed_id]),
+                          url=url, published=published, feed=feed_id))
+    return items
+
+
+class NewsStore:
+    def __init__(self, data_dir: Path):
+        self.data_dir = data_dir
+        self.items: dict[str, list[Item]] = {}       # feed_id -> wpisy
+        self.topics: dict[str, list[dict]] = {}      # topic_id -> gotowe wpisy
+        self.feed_status: dict[str, dict] = {}
+        self.updated_at: float = 0
+        self._etags: dict[str, dict] = {}
+        self._matchers = [TopicMatcher(t) for t in TOPICS]
+        self._load()
+
+    # ---- trwałość między restartami
+    def _load(self):
+        path = self.data_dir / "snapshot.json"
+        if not path.exists():
+            return
+        try:
+            data = json.loads(path.read_text("utf-8"))
+            self.items = {k: [Item(**i) for i in v] for k, v in data["items"].items() if k in FEEDS}
+            self.updated_at = data.get("updated_at", 0)
+            self._rebuild(time.time())
+            log.info("Wczytano snapshot z %s", time.ctime(self.updated_at))
+        except Exception:
+            log.exception("Nie udało się wczytać snapshotu")
+
+    def _save(self):
+        self.data_dir.mkdir(parents=True, exist_ok=True)
+        tmp = self.data_dir / "snapshot.json.tmp"
+        tmp.write_text(json.dumps({"updated_at": self.updated_at,
+                                   "items": {k: [asdict(i) for i in v] for k, v in self.items.items()}},
+                                  ensure_ascii=False), "utf-8")
+        tmp.replace(self.data_dir / "snapshot.json")
+
+    # ---- pobieranie
+    async def _fetch_one(self, client: httpx.AsyncClient, feed_id: str, url: str, now: float):
+        headers = {}
+        cache = self._etags.get(feed_id, {})
+        if cache.get("etag"):
+            headers["If-None-Match"] = cache["etag"]
+        if cache.get("modified"):
+            headers["If-Modified-Since"] = cache["modified"]
+        try:
+            r = await client.get(url, headers=headers)
+            if r.status_code == 304:
+                self.feed_status[feed_id] = {"ok": True, "status": 304, "items": len(self.items.get(feed_id, []))}
+                return
+            r.raise_for_status()
+            items = parse_feed(feed_id, r.content, now)
+            self.items[feed_id] = items
+            self._etags[feed_id] = {"etag": r.headers.get("etag"), "modified": r.headers.get("last-modified")}
+            self.feed_status[feed_id] = {"ok": True, "status": r.status_code, "items": len(items)}
+        except Exception as exc:  # kanał chwilowo niedostępny: zostawiamy poprzednie wpisy
+            self.feed_status[feed_id] = {"ok": False, "error": str(exc)[:120]}
+            log.warning("Kanał %s: %s", feed_id, exc)
+
+    async def refresh(self):
+        now = time.time()
+        limits = httpx.Limits(max_connections=12)
+        async with httpx.AsyncClient(timeout=20, follow_redirects=True, limits=limits,
+                                     headers={"User-Agent": USER_AGENT}) as client:
+            await asyncio.gather(*(self._fetch_one(client, fid, url, now) for fid, url in FEEDS.items()))
+        self.updated_at = now
+        self._rebuild(now)
+        self._save()
+        ok = sum(1 for s in self.feed_status.values() if s.get("ok"))
+        log.info("Odświeżono %d/%d kanałów", ok, len(FEEDS))
+
+    def _rebuild(self, now: float):
+        pool = [i for items in self.items.values() for i in items if now - i.published <= MAX_AGE_H * 3600]
+        pool.sort(key=lambda i: i.published, reverse=True)
+        self.topics = {m.id: self._select(m, pool, now) for m in self._matchers}
+
+    @staticmethod
+    def _select(m: TopicMatcher, pool: list[Item], now: float) -> list[dict]:
+        scored = [(m.score(i), i) for i in pool]
+        fresh = [(s, i) for s, i in scored if s and now - i.published <= FRESH_H * 3600]
+        strong = [i for s, i in fresh if s == 2]
+        if len(strong) >= 3:
+            chosen = strong
+        else:
+            chosen = strong + [i for s, i in fresh if s == 1]
+            if len(chosen) < 3:  # spokojny temat: sięgamy do starszych wpisów
+                chosen += [i for s, i in scored if s == 2 and now - i.published > FRESH_H * 3600]
+        # najpierw z limitem na serwis (różnorodność), potem dopełniamy resztą
+        seen, per_source, out = set(), {}, []
+        for capped in (True, False):
+            for item in chosen:
+                key = normalize_title(item.title)[:70]
+                if key in seen or (capped and per_source.get(item.source, 0) >= MAX_PER_SOURCE):
+                    continue
+                seen.add(key)
+                per_source[item.source] = per_source.get(item.source, 0) + 1
+                out.append(item)
+                if len(out) >= ITEMS_PER_TOPIC:
+                    break
+            if len(out) >= ITEMS_PER_TOPIC:
+                break
+        out.sort(key=lambda i: i.published, reverse=True)
+        return [{"title": i.title, "summary": i.summary, "source": i.source, "url": i.url,
+                 "published": int(i.published)} for i in out]

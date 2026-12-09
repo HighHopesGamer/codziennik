@@ -1,0 +1,25 @@
+{
+	# Certyfikat Let's Encrypt dla samego adresu IP (profil krótkoterminowy, odnawiany automatycznie)
+	acme_ca https://acme-v02.api.letsencrypt.org/directory
+	# Klienci łączący się po samym IP nie wysyłają SNI – podajemy wtedy certyfikat dla IP.
+	default_sni 78.9.239.191
+}
+
+78.9.239.191 {
+	tls {
+		issuer acme {
+			profile shortlived
+		}
+	}
+	encode zstd gzip
+
+	# Codziennik — tylko API z kluczem; nic poza /v1/ nie jest wystawione
+	handle /codziennik/v1/* {
+		uri strip_prefix /codziennik
+		reverse_proxy codziennik-api:8000
+	}
+	handle {
+		respond 404
+	}
+	header -Server
+}
