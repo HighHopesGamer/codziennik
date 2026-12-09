@@ -22,7 +22,7 @@ widget,wiadomości,pogoda,zegar,tablica,e-ink,newsy,sport,polityka,RSS,iPad,mini
 
 Pierwsza wersja.
 
-### desc (1266/4000)
+### desc (1316/4000)
 
 codziennik to spokojna tablica na iPhone'a i iPada, inspirowana papierem e-ink i maszyną do pisania. Dwa kolory, dużo powietrza, zero krzykliwych powiadomień.
 
@@ -40,7 +40,7 @@ Tablica na cały ekran
 Postaw iPada na stojaku i włącz tablicę pełnoekranową – ekran nie wygaśnie, a treść odświeża się sama.
 
 Twój styl
-Tryb jasny i ciemny, kilka stonowanych palet i trzy kroje pisma. Aplikacja działa po polsku, angielsku i niemiecku.
+Tryb jasny i ciemny, dwa style – papier z maszynopisem albo minimalistyczna Helvetica – i kilka stonowanych palet. Aplikacja działa po polsku, angielsku i niemiecku.
 
 Prywatność
 Bez reklam, bez konta i bez śledzenia. Lokalizacja służy tylko do pobrania pogody i nie trafia na nasz serwer.
@@ -69,7 +69,7 @@ widget,news,weather,clock,board,e-ink,headlines,Poland,Polish,sport,politics,RSS
 
 First release.
 
-### desc (1201/4000)
+### desc (1241/4000)
 
 codziennik is a calm board for iPhone and iPad, inspired by e-ink paper and typewriters. Two colours, plenty of space and nothing shouting at you.
 
@@ -87,7 +87,7 @@ Full-screen board
 Put your iPad on a stand and open the full-screen board – the display stays on and the content refreshes itself.
 
 Your style
-Light and dark mode, several muted palettes and three typefaces. The app speaks Polish, English and German. News content is in Polish.
+Light and dark mode, two styles – typewriter on paper or minimal Helvetica – and several muted palettes. The app speaks Polish, English and German. News content is in Polish.
 
 Privacy
 No ads, no account, no tracking. Your location is used only to fetch the weather and never reaches our server.
@@ -116,7 +116,7 @@ Widget,Nachrichten,Wetter,Uhr,Tafel,E-Ink,Schlagzeilen,Polen,polnisch,Sport,Poli
 
 Erste Version.
 
-### desc (1311/4000)
+### desc (1369/4000)
 
 codziennik ist eine ruhige Tafel für iPhone und iPad, inspiriert von E-Ink-Papier und Schreibmaschinen. Zwei Farben, viel Luft und nichts, was dich anschreit.
 
@@ -134,7 +134,7 @@ Tafel im Vollbild
 Stell dein iPad auf einen Ständer und öffne die Vollbild-Tafel – der Bildschirm bleibt an und der Inhalt aktualisiert sich selbst.
 
 Dein Stil
-Heller und dunkler Modus, mehrere gedeckte Farbpaletten und drei Schriften. Die App spricht Polnisch, Englisch und Deutsch. Die Nachrichten sind auf Polnisch.
+Heller und dunkler Modus, zwei Stile – Schreibmaschine auf Papier oder minimalistische Helvetica – und mehrere gedeckte Farbpaletten. Die App spricht Polnisch, Englisch und Deutsch. Die Nachrichten sind auf Polnisch.
 
 Datenschutz
 Keine Werbung, kein Konto, kein Tracking. Dein Standort dient nur zum Abruf des Wetters und erreicht nie unseren Server.
