@@ -49,9 +49,9 @@ Dane pogodowe: Open-Meteo.com (CC BY 4.0).
 
 ## en
 
-### name (10/30)
+### name (22/30)
 
-codziennik
+codziennik daily board
 
 ### subtitle (23/30)
 
@@ -96,9 +96,9 @@ Weather data: Open-Meteo.com (CC BY 4.0).
 
 ## de
 
-### name (10/30)
+### name (21/30)
 
-codziennik
+codziennik Tagestafel
 
 ### subtitle (27/30)
 
