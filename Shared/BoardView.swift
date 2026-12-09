@@ -171,6 +171,23 @@ struct BoardView: View {
         }
     }
 
+    private func articleText(_ item: NewsItem, base: CGFloat, height: CGFloat, summaryLines: Int) -> some View {
+        VStack(alignment: .leading, spacing: base * 0.22) {
+            Text(item.title)
+                .font(style.type.font(size: base * 1.08, weight: .semibold))
+                .lineLimit(height > base * 6 ? 3 : 2)
+                .minimumScaleFactor(0.85)
+                .fixedSize(horizontal: false, vertical: true)
+            if summaryLines > 0, !item.summary.isEmpty {
+                Text(item.summary)
+                    .font(style.type.font(size: base * 0.86))
+                    .lineLimit(summaryLines)
+                    .opacity(0.85)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
     @ViewBuilder
     private func newsBlock(topic: String, width: CGFloat, height: CGFloat) -> some View {
         let label = TopicCatalog.shared.topic(topic)?.name.value(for: languageCode) ?? topic
@@ -191,16 +208,14 @@ struct BoardView: View {
                 }
             }
             if let item {
-                Text(item.title)
-                    .font(style.type.font(size: base * 1.08, weight: .semibold))
-                    .lineLimit(height > base * 6 ? 3 : 2)
-                    .minimumScaleFactor(0.85)
-                    .fixedSize(horizontal: false, vertical: true)
-                if !item.summary.isEmpty, height > base * 4.4 {
-                    Text(item.summary)
-                        .font(style.type.font(size: base * 0.86))
-                        .lineLimit(height > base * 7.5 ? 3 : 2)
-                        .opacity(0.85)
+                // Streszczenie tylko wtedy, gdy zmieści się w całości w bloku.
+                ViewThatFits(in: .vertical) {
+                    articleText(item, base: base, height: height, summaryLines: height > base * 7.5 ? 3 : 2)
+                    articleText(item, base: base, height: height, summaryLines: 1)
+                    articleText(item, base: base, height: height, summaryLines: 0)
+                    Text(item.title)
+                        .font(style.type.font(size: base * 1.08, weight: .semibold))
+                        .lineLimit(1)
                         .minimumScaleFactor(0.85)
                 }
             } else {
@@ -212,6 +227,7 @@ struct BoardView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(.top, base * 0.35)
+        .clipped()
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
 
