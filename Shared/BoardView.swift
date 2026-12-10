@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Tablica: 25% zegar, 25% pogoda, 50% trzy bloki wiadomości. Na szerokim polu (iPad,
+/// Tablica: ok. 20% zegar, 20% pogoda, 60% trzy bloki wiadomości. Na szerokim polu (iPad,
 /// widget „bardzo duży”, poziomo) te same proporcje układają się w kolumny.
 struct BoardView: View {
     enum Density { case full, compact }
@@ -16,6 +16,9 @@ struct BoardView: View {
     var liveClock = true
     /// Przesunięcie rotacji (przycisk ↻ w aplikacji), wspólne z widgetem.
     var offset: Int = BoardSettings.storyOffset
+
+    /// Udziały wysokości w układzie pionowym: zegar, pogoda, wiadomości.
+    static let verticalShares: (clock: CGFloat, weather: CGFloat, news: CGFloat) = (0.2, 0.2, 0.6)
 
     private var languageCode: String { L10n.code }
     private var locale: Locale { L10n.locale }
@@ -36,17 +39,19 @@ struct BoardView: View {
                         news(width: geo.size.width * 0.5 - pad, height: geo.size.height - pad * 2)
                     }
                 } else {
-                    let h = geo.size.height - pad * 2
+                    // Dodatkowy margines na dole, żeby ostatnia wiadomość nie dotykała krawędzi.
+                    let h = geo.size.height - pad * 2.6
+                    let share = Self.verticalShares
                     VStack(spacing: 0) {
-                        clock(width: geo.size.width - pad * 2, height: h * 0.25)
-                            .frame(height: h * 0.25)
+                        clock(width: geo.size.width - pad * 2, height: h * share.clock)
+                            .frame(height: h * share.clock)
+                        weather(width: geo.size.width - pad * 2, height: h * share.weather)
+                            .frame(height: h * share.weather)
                         rule(vertical: false)
-                        weather(width: geo.size.width - pad * 2, height: h * 0.25)
-                            .frame(height: h * 0.25)
-                        rule(vertical: false)
-                        news(width: geo.size.width - pad * 2, height: h * 0.5)
-                            .frame(height: h * 0.5)
+                        news(width: geo.size.width - pad * 2, height: h * share.news - 9)
+                            .frame(height: h * share.news - 9)
                     }
+                    .padding(.bottom, pad * 0.6)
                 }
             }
             .padding(pad)
@@ -65,8 +70,8 @@ struct BoardView: View {
     // MARK: Zegar
 
     private func clock(width: CGFloat, height: CGFloat) -> some View {
-        let size = max(18, min(height * 0.58, width * (density == .compact ? 0.3 : 0.26)))
-        return VStack(spacing: height * 0.04) {
+        let size = max(18, min(height * 0.66, width * (density == .compact ? 0.3 : 0.26)))
+        return VStack(spacing: height * 0.02) {
             Group {
                 if liveClock {
                     Text(date, style: .time)
@@ -95,7 +100,7 @@ struct BoardView: View {
     @ViewBuilder
     private func weather(width: CGFloat, height: CGFloat) -> some View {
         if let w = snapshot.weather {
-            let big = max(16, min(height * 0.42, width * 0.2))
+            let big = max(16, min(height * 0.5, width * 0.2))
             let small = max(9, min(big * 0.3, 17))
             let narrow = width < height * 1.6
             Group {

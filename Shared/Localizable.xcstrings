@@ -1843,6 +1843,52 @@
         }
       }
     },
+    "widget.clear": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transparenter Widget"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transparent widget"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przezroczysty widget"
+          }
+        }
+      }
+    },
+    "widget.clear.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte den Home-Bildschirm gedrückt, tippe auf Bearbeiten → Anpassen und wähle Klar. Das Widget wird gläsern und dein Hintergrundbild scheint durch."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touch and hold the Home Screen, tap Edit → Customize and choose Clear. The widget turns to glass and your wallpaper shows through."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przytrzymaj palec na ekranie głównym, stuknij Edytuj → Dostosuj i wybierz Bezbarwny. Widget stanie się szklany, a tapeta będzie przez niego prześwitywać."
+          }
+        }
+      }
+    },
     "widget.description": {
       "extractionState": "manual",
       "localizations": {

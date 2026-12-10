@@ -26,3 +26,17 @@ struct StyleTests {
         #expect(L10n.tr("style.minimal", lang: "pl") == "Minimalistyczny")
     }
 }
+
+struct LayoutAndWidgetTests {
+    @Test func newsGetsMostOfTheBoard() {
+        let s = BoardView.verticalShares
+        #expect(abs(s.clock + s.weather + s.news - 1) < 0.0001)
+        #expect(s.news > 0.5)
+    }
+
+    @Test func clearWidgetHintIsTranslated() {
+        for lang in ["pl", "en", "de"] {
+            #expect(L10n.tr("widget.clear.hint", lang: lang) != "widget.clear.hint")
+        }
+    }
+}

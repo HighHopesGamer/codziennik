@@ -5,6 +5,7 @@ import asyncio
 import calendar
 import json
 import logging
+import unicodedata
 import re
 import time
 from dataclasses import asdict, dataclass
@@ -75,6 +76,18 @@ _DEAL_HEAT = re.compile(r"^-?\d+°\s*[-–]\s*")
 _PRICE = re.compile(r"(\d)\s*zł", re.I)
 
 
+def _bullets_to_commas(text: str) -> str:
+    """Zamienia punktory i symbole emoji (✔️, ⭐️, •) na przecinki, bez podwójnych separatorów."""
+    mark = "\x00"
+    out = "".join(mark if ((unicodedata.category(ch) == "So" and ord(ch) >= 0x2000) or ch in "•▪●\ufe0f\u200d") else ch
+                  for ch in text)
+    out = re.sub(r"<[a-zA-Z/][^>]*(>|$)", "", out)      # resztki znaczników HTML (także urwane)
+    out = re.sub(r"\s*\x00[\s\x00]*", mark, out)      # ciąg punktorów = jeden separator
+    out = re.sub(r"([:,;.!?])\x00", r"\1 ", out)       # po dwukropku/przecinku bez dodatkowego przecinka
+    out = out.replace(mark, ", ")
+    return out.strip(" ,;-–·")
+
+
 def deal_summary(raw: str) -> str:
     """Pepper: opis zaczyna się od <strong>cena - sklep</strong>; robimy z tego „cena · sklep · pierwsze zdanie”."""
     head = ""
@@ -85,7 +98,10 @@ def deal_summary(raw: str) -> str:
         parts = [p.strip() for p in head.split(" - ", 1)]
         parts[0] = _PRICE.sub(r"\1 zł", parts[0])
         head = " · ".join(p for p in parts if p)
-    rest = first_sentence(clean(raw), limit=120)
+    # Opisy Pepper bywają listami punktowanymi: „• Woda perfumowana • Zapach …”.
+    body = _bullets_to_commas(clean(raw))
+    rest = first_sentence(body, limit=120)
+    head = head.strip(" ·-–")
     if head and rest:
         return f"{head} · {rest}"
     return head or rest

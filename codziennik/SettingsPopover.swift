@@ -29,6 +29,8 @@ struct SettingsPopover: View {
     @Binding var type: TypeStyle
 
     var body: some View {
+        // Przewijanie tylko gdy treść się nie mieści (np. mały iPhone w poziomie).
+        ScrollView {
         VStack(alignment: .leading, spacing: 4) {
             sectionHeader(L10n.tr("appearance"))
             ForEach(AppearanceMode.allCases) { option in
@@ -63,6 +65,18 @@ struct SettingsPopover: View {
                 }
             }
 
+            sectionHeader(L10n.tr("widget.clear")).padding(.top, 6)
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: "square.on.square.dashed")
+                    .frame(width: 24)
+                Text(L10n.tr("widget.clear.hint"))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 4)
+
             Divider().padding(.vertical, 6)
 
             Link(destination: AppLinks.privacyPolicy) {
@@ -81,6 +95,8 @@ struct SettingsPopover: View {
             .buttonStyle(.plain)
         }
         .padding(8)
+        }
+        .scrollBounceBehavior(.basedOnSize)
         .frame(width: 300)
     }
 
