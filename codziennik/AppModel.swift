@@ -88,5 +88,6 @@ final class AppModel {
         snapshot = await SnapshotStore.refresh(force: force, location: location)
         isRefreshing = false
         SnapshotStore.reloadWidgets()
+        await TopicCatalog.checkForUpdate()
     }
 }

@@ -56,12 +56,15 @@ nonisolated enum SnapshotStore {
             now.timeIntervalSince($0.fetchedAt) > weatherMaxAge || $0.placeName != place.name
         } ?? true
 
-        async let newsTask: NewsResponse? = needsNews ? try? NewsClient.fetch(topics: topics) : nil
+        async let newsTask: [String: [NewsItem]]? = needsNews ? NewsEngine.fetch(topics: topics, now: now) : nil
         async let weatherTask: WeatherSnapshot? = needsWeather ? try? WeatherClient.fetch(place: place) : nil
         let (news, weather) = await (newsTask, weatherTask)
 
         if let news {
-            for (topic, items) in news.topics { snapshot.news[topic] = items }
+            // Temat bez wyników (np. chwilowo niedostępny kanał) zachowuje poprzednie wiadomości.
+            for (topic, items) in news where !items.isEmpty || snapshot.news[topic] == nil {
+                snapshot.news[topic] = items
+            }
             // Nie trzymamy w pamięci tematów, których już nie wybrano.
             snapshot.news = snapshot.news.filter { topics.contains($0.key) }
             snapshot.newsFetchedAt = now

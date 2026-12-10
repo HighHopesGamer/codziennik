@@ -174,23 +174,8 @@ struct WeatherTests {
     }
 }
 
-@Suite("Serwer i linki")
+@Suite("Linki")
 struct NetworkingTests {
-    @Test func newsRequestHasAuthAndTopics() {
-        let r = NewsClient.request(topics: ["a", "b", "c"], base: URL(string: "https://example.com/v1/")!)
-        #expect(r.url?.absoluteString == "https://example.com/v1/news?topics=a,b,c&limit=8")
-        #expect(r.value(forHTTPHeaderField: "Authorization")?.hasPrefix("Bearer ") == true)
-    }
-
-    @Test func decodesServerResponse() throws {
-        let json = """
-        {"updated_at":1796853082,"generated_at":1796853107,"topics":{"kolarstwo":[{"title":"Tytuł",
-        "summary":"Zdanie.","source":"Naszosie.pl","url":"https://naszosie.pl/a","published":1796846764}]}}
-        """
-        let r = try JSONDecoder().decode(NewsResponse.self, from: Data(json.utf8))
-        #expect(r.topics["kolarstwo"]?.first?.source == "Naszosie.pl")
-    }
-
     @Test func deepLinkRoundTrip() throws {
         let item = NewsItem(title: "t", summary: "", source: "s", url: "https://www.rmf24.pl/a?b=1&c=ą", published: 0)
         let link = try #require(DeepLink.article(item))

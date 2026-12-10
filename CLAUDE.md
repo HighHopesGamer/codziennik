@@ -6,17 +6,18 @@ Ogólne zasady (wygląd, języki, wydania, ASC) są w `~/.claude/CLAUDE.md`. Tu 
 - Xcode 27, format `project.xcproj` z folderami synchronizowanymi. Targety: `codziennik`, `codziennikWidgetExtension`, `codziennikTests`. iOS 26+.
 - `Shared/` należy do aplikacji i widgetu. Typy wspólne są `nonisolated` (aplikacja ma `SWIFT_DEFAULT_ACTOR_ISOLATION=MainActor`).
 - App Group `group.com.bartoszholecko.codziennik`: ustawienia (`BoardSettings`) i cache `board-snapshot.json` (`SnapshotStore`).
-- `Shared/Secrets.swift` jest w `.gitignore` (klucz API). Szablon: `Secrets.swift.example`. Repo jest publiczne – nigdy nie commituj klucza.
+- Wiadomości: aplikacja i widget pobierają RSS same (`Shared/NewsEngine.swift`, `NewsText.swift`, `FeedParser.swift` – port `server/app/news.py` i `text.py`), tylko kanały trzech wybranych tematów. Bez serwera i bez klucza API.
+- Katalog tematów + kanałów: `Shared/Topics.json` (w aplikacji) i `docs/catalog.json` (GitHub Pages, aplikacja sprawdza raz na dobę i bierze nowszy `version`). Repo jest publiczne – żadnych sekretów.
 - Widok tablicy: `Shared/BoardView.swift` (układ 25/25/50, w poziomie kolumny). Bez linii między segmentami – życzenie użytkownika.
 - Wybór tematów tylko w aplikacji; widget pokazuje tylko tablicę (zegar, pogoda, 3 tematy).
 - Pogoda domyślnie dla bieżącej lokalizacji; współrzędne zaokrąglane do 0,01°.
 
-## Serwer
-- `server/` → `ubuntuserver:~/apps/codziennik` (rsync bez `.env` i `caddy/`, potem `docker compose up -d --build`).
-- `server/caddy/` → `ubuntuserver:~/apps/caddy`. Po zmianie Caddyfile: `docker restart caddy` (rsync zmienia inode pliku).
-- Publicznie tylko `https://78.9.239.191/codziennik/v1/*` (certyfikat Let's Encrypt na IP, profil shortlived). Reszta 404.
-- Katalog 100 tematów: `server/app/catalog.py`; po zmianie `python3 -m app.catalog ../Shared/Topics.json` (w `server/`).
-- API bez logów dostępu (`--no-access-log`) – polityka prywatności to obiecuje.
+## Katalog kanałów (dawniej serwer)
+- Źródło prawdy: `server/app/catalog.py` (kanały, tematy, słowa kluczowe). Po zmianie w `server/`:
+  `python3 -m app.app_catalog SNAPSHOT.json ../Shared/Topics.json ../docs/catalog.json`
+  (SNAPSHOT = zrzut wpisów do wyboru kanałów słów kluczowych; `-` zostawia poprzednie). Zmiana w `docs/catalog.json` dociera do aplikacji bez aktualizacji w App Store.
+- Kanały muszą być https bez przekierowań na http (ATS) – sprawdź `curl -sIL`.
+- Stary serwer (`server/` → `ubuntuserver:~/apps/codziennik`, Caddy `https://78.9.239.191/codziennik/v1/*`) obsługuje tylko buildy 1–5; do wyłączenia, gdy nikt ich nie używa.
 
 ## Strony
 - `docs/privacy.html` i `docs/support.html` – adresy wpisane w ASC, nie zmieniaj nazw.

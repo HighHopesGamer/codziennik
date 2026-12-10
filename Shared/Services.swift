@@ -4,38 +4,6 @@ nonisolated enum ServiceError: Error {
     case badResponse(Int)
 }
 
-/// Klient API Codziennika.
-nonisolated enum NewsClient {
-    static func fetch(topics: [String], session: URLSession = .shared) async throws -> NewsResponse {
-        var lastError: Error = ServiceError.badResponse(0)
-        for base in [ServerConfig.baseURL, ServerConfig.lanURL].compactMap({ $0 }) {
-            do {
-                return try await fetch(topics: topics, base: base, session: session)
-            } catch {
-                lastError = error
-            }
-        }
-        throw lastError
-    }
-
-    static func request(topics: [String], base: URL) -> URLRequest {
-        var components = URLComponents(url: base.appendingPathComponent("news"), resolvingAgainstBaseURL: false)!
-        components.queryItems = [URLQueryItem(name: "topics", value: topics.joined(separator: ",")),
-                                 URLQueryItem(name: "limit", value: "8")]
-        var request = URLRequest(url: components.url!, timeoutInterval: 12)
-        request.setValue("Bearer \(ServerConfig.apiKey)", forHTTPHeaderField: "Authorization")
-        request.cachePolicy = .reloadIgnoringLocalCacheData
-        return request
-    }
-
-    private static func fetch(topics: [String], base: URL, session: URLSession) async throws -> NewsResponse {
-        let (data, response) = try await session.data(for: request(topics: topics, base: base))
-        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-        guard status == 200 else { throw ServiceError.badResponse(status) }
-        return try JSONDecoder().decode(NewsResponse.self, from: data)
-    }
-}
-
 /// Pogoda z Open-Meteo (bez klucza, dane CC BY 4.0). Wysyłamy tylko zaokrąglone współrzędne.
 nonisolated enum WeatherClient {
     static func url(for place: WeatherPlace) -> URL {

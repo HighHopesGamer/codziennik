@@ -10,16 +10,6 @@ nonisolated struct NewsItem: Codable, Hashable, Sendable {
     var publishedDate: Date { Date(timeIntervalSince1970: published) }
 }
 
-nonisolated struct NewsResponse: Codable, Sendable {
-    let updatedAt: TimeInterval
-    let topics: [String: [NewsItem]]
-
-    enum CodingKeys: String, CodingKey {
-        case updatedAt = "updated_at"
-        case topics
-    }
-}
-
 nonisolated struct WeatherSnapshot: Codable, Hashable, Sendable {
     var placeName: String
     var temperature: Double

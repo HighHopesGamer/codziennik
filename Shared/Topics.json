@@ -1,4 +1,5 @@
 {
+ "version": 20261210,
  "categories": [
   {
    "id": "wiadomosci",
@@ -73,6 +74,248 @@
    }
   }
  ],
+ "feeds": {
+  "analizy": "https://www.analizy.pl/rss",
+  "androidpl": "https://android.com.pl/feed/",
+  "antyweb": "https://antyweb.pl/feed",
+  "astronet": "https://news.astronet.pl/feed/",
+  "autoswiat": "https://www.auto-swiat.pl/.feed",
+  "bankier": "https://www.bankier.pl/rss/wiadomosci.xml",
+  "bankier_finanse": "https://www.bankier.pl/rss/finanse.xml",
+  "bankier_gielda": "https://www.bankier.pl/rss/gielda.xml",
+  "bankier_waluty": "https://www.bankier.pl/rss/waluty.xml",
+  "benchmark": "https://www.benchmark.pl/rss/aktualnosci-pliki.xml",
+  "bi": "https://businessinsider.com.pl/.feed",
+  "bieganie": "https://bieganie.pl/feed/",
+  "bitcoinpl": "https://bitcoin.pl/feed/",
+  "boardtime": "https://boardtime.pl/feed/",
+  "chip": "https://www.chip.pl/feed",
+  "computerworld": "https://www.computerworld.pl/rss",
+  "crazynauka": "https://www.crazynauka.pl/feed/",
+  "cyberdefence24": "https://cyberdefence24.pl/rss",
+  "defence24": "https://defence24.pl/rss",
+  "dorzeczy": "https://www.dorzeczy.pl/feed",
+  "dziecisawazne": "https://www.dziecisawazne.pl/feed/",
+  "elektrowoz": "https://elektrowoz.pl/feed/",
+  "elle": "https://www.elle.pl/rss",
+  "energetyka24": "https://energetyka24.com/rss",
+  "filmweb": "https://www.filmweb.pl/feed/news/latest",
+  "fly4free": "https://www.fly4free.pl/feed/",
+  "focus": "https://www.focus.pl/rss",
+  "fotopolis": "https://www.fotopolis.pl/rss",
+  "gazeta_sport": "https://rss.gazeta.pl/pub/rss/sport.xml",
+  "gazetawroclawska": "https://gazetawroclawska.pl/rss",
+  "glamour": "https://www.glamour.pl/rss",
+  "goal": "https://www.goal.pl/feed/",
+  "gryonline": "https://www.gry-online.pl/rss/news.xml",
+  "historia": "https://ciekawostkihistoryczne.pl/feed/",
+  "imagazine": "https://imagazine.pl/feed/",
+  "infosecurity24": "https://www.infosecurity24.pl/rss",
+  "int_biznes": "https://biznes.interia.pl/feed",
+  "int_fakty": "https://fakty.interia.pl/feed",
+  "int_film": "https://film.interia.pl/feed",
+  "int_geekweek": "https://geekweek.interia.pl/feed",
+  "int_gry": "https://gry.interia.pl/feed",
+  "int_kobieta": "https://kobieta.interia.pl/feed",
+  "int_moto": "https://motoryzacja.interia.pl/feed",
+  "int_muzyka": "https://muzyka.interia.pl/feed",
+  "int_nt": "https://nt.interia.pl/feed",
+  "int_sport": "https://sport.interia.pl/feed",
+  "int_wydarzenia": "https://wydarzenia.interia.pl/feed",
+  "int_zdrowie": "https://zdrowie.interia.pl/feed",
+  "int_zielona": "https://zielona.interia.pl/feed",
+  "ithardware": "https://www.ithardware.pl/rss.xml",
+  "komputerswiat": "https://www.komputerswiat.pl/.feed",
+  "kopalnia": "https://kopalniawiedzy.pl/wiadomosci.rss",
+  "kosmonauta": "https://kosmonauta.net/feed/",
+  "krytyka": "https://krytykapolityczna.pl/feed/",
+  "kwestiasmaku": "https://www.kwestiasmaku.com/rss.xml",
+  "lowking": "https://www.lowking.pl/feed/",
+  "mamstartup": "https://mamstartup.pl/feed/",
+  "medonet": "https://www.medonet.pl/.feed",
+  "mojegotowanie": "https://www.mojegotowanie.pl/rss",
+  "money": "https://www.money.pl/rss/",
+  "naszosie": "https://www.naszosie.pl/feed/",
+  "natgeo": "https://www.national-geographic.pl/rss",
+  "naukaoklimacie": "https://naukaoklimacie.pl/feed/",
+  "naukawpolsce": "https://naukawpolsce.pl/rss.xml",
+  "newsweek": "https://www.newsweek.pl/.feed",
+  "niebezpiecznik": "https://feeds.feedburner.com/niebezpiecznik/",
+  "oko": "https://oko.press/feed",
+  "onet": "https://wiadomosci.onet.pl/.feed",
+  "optyczne": "https://www.optyczne.pl/rss.xml",
+  "osw": "https://www.osw.waw.pl/pl/rss.xml",
+  "parkiet": "https://www.parkiet.com/rss_main",
+  "pb": "https://www.pb.pl/rss/najnowsze.xml",
+  "pepper_hot": "https://www.pepper.pl/rss/gor%C4%85ce",
+  "polsat_all": "https://www.polsatnews.pl/rss/wszystkie.xml",
+  "polsat_biznes": "https://www.polsatnews.pl/rss/biznes.xml",
+  "polsat_kultura": "https://www.polsatnews.pl/rss/kultura.xml",
+  "polsat_moto": "https://www.polsatnews.pl/rss/moto.xml",
+  "polsat_nauka": "https://www.polsatnews.pl/rss/nauka.xml",
+  "polsat_polska": "https://www.polsatnews.pl/rss/polska.xml",
+  "polsat_sport": "https://www.polsatnews.pl/rss/sport.xml",
+  "polsat_swiat": "https://www.polsatnews.pl/rss/swiat.xml",
+  "polsat_tech": "https://www.polsatnews.pl/rss/technologie.xml",
+  "press": "https://www.press.pl/rss",
+  "przeglad": "https://www.przegladsportowy.pl/.feed",
+  "ps_all": "https://www.polsatsport.pl/rss/wszystkie.xml",
+  "ps_moto": "https://www.polsatsport.pl/rss/moto.xml",
+  "ps_pilka": "https://www.polsatsport.pl/rss/pilkanozna.xml",
+  "ps_siatkowka": "https://www.polsatsport.pl/rss/siatkowka.xml",
+  "ps_tenis": "https://www.polsatsport.pl/rss/tenis.xml",
+  "ps_walki": "https://www.polsatsport.pl/rss/sportywalki.xml",
+  "psy": "https://www.psy.pl/feed/",
+  "purepc": "https://www.purepc.pl/rss_all.xml",
+  "rmf_all": "https://www.rmf24.pl/feed",
+  "rmf_ekonomia": "https://www.rmf24.pl/ekonomia/feed",
+  "rmf_krakow": "https://www.rmf24.pl/regiony/krakow/feed",
+  "rmf_kultura": "https://www.rmf24.pl/kultura/feed",
+  "rmf_nauka": "https://www.rmf24.pl/nauka/feed",
+  "rmf_polska": "https://www.rmf24.pl/fakty/polska/feed",
+  "rmf_sport": "https://www.rmf24.pl/sport/feed",
+  "rmf_swiat": "https://www.rmf24.pl/fakty/swiat/feed",
+  "rmf_zdrowie": "https://www.rmf24.pl/zdrowie/feed",
+  "rp": "https://www.rp.pl/rss_main",
+  "sekurak": "https://sekurak.pl/feed/",
+  "serialowa": "https://www.serialowa.pl/feed/",
+  "sf": "https://sportowefakty.wp.pl/rss.xml",
+  "sf_biegi": "https://sportowefakty.wp.pl/biegi-narciarskie/rss.xml",
+  "sf_boks": "https://sportowefakty.wp.pl/boks/rss.xml",
+  "sf_esport": "https://sportowefakty.wp.pl/esport/rss.xml",
+  "sf_hokej": "https://sportowefakty.wp.pl/hokej/rss.xml",
+  "sf_kolarstwo": "https://sportowefakty.wp.pl/kolarstwo/rss.xml",
+  "sf_kosz": "https://sportowefakty.wp.pl/koszykowka/rss.xml",
+  "sf_la": "https://sportowefakty.wp.pl/lekkoatletyka/rss.xml",
+  "sf_mma": "https://sportowefakty.wp.pl/mma/rss.xml",
+  "sf_moto": "https://sportowefakty.wp.pl/moto/rss.xml",
+  "sf_pilka": "https://sportowefakty.wp.pl/pilka-nozna/rss.xml",
+  "sf_plywanie": "https://sportowefakty.wp.pl/plywanie/rss.xml",
+  "sf_reczna": "https://sportowefakty.wp.pl/pilka-reczna/rss.xml",
+  "sf_siatkowka": "https://sportowefakty.wp.pl/siatkowka/rss.xml",
+  "sf_skoki": "https://sportowefakty.wp.pl/skoki-narciarskie/rss.xml",
+  "sf_szachy": "https://sportowefakty.wp.pl/szachy/rss.xml",
+  "sf_tenis": "https://sportowefakty.wp.pl/tenis/rss.xml",
+  "sf_zuzel": "https://sportowefakty.wp.pl/zuzel/rss.xml",
+  "skijumping": "https://www.skijumping.pl/rss",
+  "smoglab": "https://smoglab.pl/feed/",
+  "space24": "https://www.space24.pl/rss",
+  "spidersweb": "https://spidersweb.pl/feed",
+  "strefainwestorow": "https://www.strefainwestorow.pl/rss.xml",
+  "swiatkwiatow": "https://www.swiatkwiatow.pl/rss",
+  "telepolis": "https://www.telepolis.pl/rss",
+  "tenisklub": "https://www.tenisklub.pl/rss",
+  "terazmuzyka": "https://www.terazmuzyka.pl/rss",
+  "tvn_biznes": "https://tvn24.pl/biznes.xml",
+  "tvn_najnowsze": "https://tvn24.pl/najnowsze.xml",
+  "tvn_swiat": "https://tvn24.pl/swiat.xml",
+  "tvn_warszawa": "https://tvn24.pl/tvnwarszawa.xml",
+  "tygodnik": "https://www.tygodnikpowszechny.pl/rss",
+  "urania": "https://www.urania.edu.pl/rss.xml",
+  "weszlo": "https://www.weszlo.com/feed/",
+  "wirtualnemedia": "https://www.wirtualnemedia.pl/rss/aktualnosci",
+  "wp_film": "https://film.wp.pl/rss.xml",
+  "wp_gry": "https://gry.wp.pl/rss.xml",
+  "wp_moto": "https://moto.wp.pl/rss.xml",
+  "wp_tech": "https://tech.wp.pl/rss/aktualnosci",
+  "wp_wiadomosci": "https://wiadomosci.wp.pl/rss.xml",
+  "wprost": "https://www.wprost.pl/rss",
+  "wyborcza": "https://rss.gazeta.pl/pub/rss/najnowsze_wyborcza.xml",
+  "wysokienapiecie": "https://www.wysokienapiecie.pl/feed/",
+  "z3s": "https://zaufanatrzeciastrona.pl/feed/",
+  "zbiam": "https://zbiam.pl/feed/"
+ },
+ "sources": {
+  "pepper.pl": "Pepper",
+  "tvn24.pl": "TVN24",
+  "polsatnews.pl": "Polsat News",
+  "rmf24.pl": "RMF24",
+  "interia.pl": "Interia",
+  "onet.pl": "Onet",
+  "wp.pl": "WP",
+  "money.pl": "Money.pl",
+  "gazeta.pl": "Gazeta.pl",
+  "rp.pl": "Rzeczpospolita",
+  "newsweek.pl": "Newsweek",
+  "wprost.pl": "Wprost",
+  "dorzeczy.pl": "Do Rzeczy",
+  "oko.press": "OKO.press",
+  "tygodnikpowszechny.pl": "Tygodnik Powszechny",
+  "krytykapolityczna.pl": "Krytyka Polityczna",
+  "osw.waw.pl": "OSW",
+  "gazetawroclawska.pl": "Gazeta Wrocławska",
+  "bankier.pl": "Bankier.pl",
+  "businessinsider.com.pl": "Business Insider",
+  "parkiet.com": "Parkiet",
+  "pb.pl": "Puls Biznesu",
+  "strefainwestorow.pl": "Strefa Inwestorów",
+  "analizy.pl": "Analizy.pl",
+  "bitcoin.pl": "Bitcoin.pl",
+  "mamstartup.pl": "MamStartup",
+  "wirtualnemedia.pl": "Wirtualne Media",
+  "press.pl": "Press",
+  "wysokienapiecie.pl": "WysokieNapiecie.pl",
+  "energetyka24.com": "Energetyka24",
+  "spidersweb.pl": "Spider's Web",
+  "antyweb.pl": "Antyweb",
+  "komputerswiat.pl": "Komputer Świat",
+  "benchmark.pl": "Benchmark",
+  "android.com.pl": "Android.com.pl",
+  "imagazine.pl": "iMagazine",
+  "niebezpiecznik.pl": "Niebezpiecznik",
+  "sekurak.pl": "Sekurak",
+  "zaufanatrzeciastrona.pl": "Zaufana Trzecia Strona",
+  "chip.pl": "Chip",
+  "purepc.pl": "PurePC",
+  "ithardware.pl": "ITHardware",
+  "gry-online.pl": "GRY-OnLine",
+  "telepolis.pl": "Telepolis",
+  "instalki.pl": "Instalki",
+  "computerworld.pl": "Computerworld",
+  "cyberdefence24.pl": "CyberDefence24",
+  "infosecurity24.pl": "InfoSecurity24",
+  "fotopolis.pl": "Fotopolis",
+  "optyczne.pl": "Optyczne.pl",
+  "naukawpolsce.pl": "Nauka w Polsce",
+  "kopalniawiedzy.pl": "Kopalnia Wiedzy",
+  "crazynauka.pl": "Crazy Nauka",
+  "focus.pl": "Focus",
+  "national-geographic.pl": "National Geographic",
+  "urania.edu.pl": "Urania",
+  "astronet.pl": "Astronet",
+  "kosmonauta.net": "Kosmonauta.net",
+  "space24.pl": "Space24",
+  "naukaoklimacie.pl": "Nauka o klimacie",
+  "smoglab.pl": "SmogLab",
+  "ciekawostkihistoryczne.pl": "Ciekawostki historyczne",
+  "defence24.pl": "Defence24",
+  "zbiam.pl": "ZBiAM",
+  "sportowefakty.wp.pl": "WP SportoweFakty",
+  "polsatsport.pl": "Polsat Sport",
+  "przegladsportowy.pl": "Przegląd Sportowy",
+  "weszlo.com": "Weszło",
+  "goal.pl": "Goal.pl",
+  "naszosie.pl": "Naszosie.pl",
+  "lowking.pl": "Lowking",
+  "bieganie.pl": "Bieganie.pl",
+  "tenisklub.pl": "TenisKlub",
+  "skijumping.pl": "Skijumping.pl",
+  "filmweb.pl": "Filmweb",
+  "serialowa.pl": "Serialowa",
+  "terazmuzyka.pl": "Teraz Muzyka",
+  "boardtime.pl": "Boardtime",
+  "medonet.pl": "Medonet",
+  "fly4free.pl": "Fly4free",
+  "kwestiasmaku.com": "Kwestia Smaku",
+  "mojegotowanie.pl": "Moje Gotowanie",
+  "dziecisawazne.pl": "Dzieci są ważne",
+  "psy.pl": "Psy.pl",
+  "swiatkwiatow.pl": "Świat Kwiatów",
+  "elle.pl": "Elle",
+  "glamour.pl": "Glamour",
+  "auto-swiat.pl": "Auto Świat",
+  "elektrowoz.pl": "Elektrowoz"
+ },
  "topics": [
   {
    "id": "najwazniejsze",
@@ -87,7 +330,14 @@
     "news",
     "dzisiaj",
     "kraj"
-   ]
+   ],
+   "feeds": [
+    "tvn_najnowsze",
+    "rmf_all",
+    "polsat_all"
+   ],
+   "keywords": [],
+   "keywordFeeds": []
   },
   {
    "id": "polityka-polska",
@@ -102,6 +352,65 @@
     "rząd",
     "partie",
     "polityka"
+   ],
+   "feeds": [],
+   "keywords": [
+    "Sejm",
+    "Senat",
+    "rząd Tuska",
+    "rządu Tuska",
+    "~premier",
+    "premierem",
+    "prezydent Nawrock",
+    "prezydenta Nawrockiego",
+    "Pałac Prezydencki",
+    "Kancelari Prezydenta",
+    "posł",
+    "posel",
+    "=PiS",
+    "=KO",
+    "Koalicj Obywatelsk",
+    "koalicj rządząc",
+    "Konfederacj",
+    "Lewic",
+    "=PSL",
+    "Polska 2050",
+    "wybor",
+    "Tusk",
+    "Nawrock",
+    "Kaczyńsk",
+    "Hołowni",
+    "Czarzast",
+    "Mentzen",
+    "Bosak",
+    "Kosiniak",
+    "Sikorsk",
+    "Morawieck",
+    "Trybunał Konstytucyjn",
+    "=KRS",
+    "ustaw",
+    "minister",
+    "ministr",
+    "wicepremier"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -117,7 +426,14 @@
     "zagranica",
     "dyplomacja",
     "polityka zagraniczna"
-   ]
+   ],
+   "feeds": [
+    "polsat_swiat",
+    "rmf_swiat",
+    "tvn_swiat"
+   ],
+   "keywords": [],
+   "keywordFeeds": []
   },
   {
    "id": "unia-europejska",
@@ -127,7 +443,46 @@
     "en": "European Union",
     "de": "Europäische Union"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [],
+   "keywords": [
+    "Unia Europejsk",
+    "Unii Europejsk",
+    "Komisj Europejsk",
+    "Komisja Europejska",
+    "Komisji Europejskiej",
+    "Parlament Europejsk",
+    "Parlamencie Europejskim",
+    "Bruksel",
+    "=UE",
+    "eurodeput",
+    "unijn"
+   ],
+   "keywordFeeds": [
+    "defence24",
+    "dorzeczy",
+    "energetyka24",
+    "int_biznes",
+    "int_fakty",
+    "int_wydarzenia",
+    "ithardware",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "pb",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_biznes",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "usa",
@@ -141,6 +496,45 @@
     "Ameryka",
     "Trump",
     "Waszyngton"
+   ],
+   "feeds": [],
+   "keywords": [
+    "=USA",
+    "Stany Zjednoczone",
+    "Stanów Zjednoczonych",
+    "Stanach Zjednoczonych",
+    "Biały Dom",
+    "Białego Domu",
+    "Białym Domu",
+    "Waszyngton",
+    "Kongres",
+    "Trump",
+    "amerykańsk",
+    "=Pentagon"
+   ],
+   "keywordFeeds": [
+    "defence24",
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "mamstartup",
+    "newsweek",
+    "oko",
+    "onet",
+    "pb",
+    "polsat_all",
+    "polsat_polska",
+    "polsat_swiat",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_biznes",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -155,6 +549,43 @@
     "wojna",
     "Putin",
     "Zełenski"
+   ],
+   "feeds": [
+    "osw"
+   ],
+   "keywords": [
+    "Ukrain",
+    "Rosj",
+    "rosyjsk",
+    "Kreml",
+    "Putin",
+    "Zełensk",
+    "Kijów",
+    "Kijowie",
+    "Moskw",
+    "Białoru"
+   ],
+   "keywordFeeds": [
+    "defence24",
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "polsat_swiat",
+    "rmf_all",
+    "rmf_polska",
+    "rmf_swiat",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -165,7 +596,50 @@
     "en": "Middle East",
     "de": "Naher Osten"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [],
+   "keywords": [
+    "Izrael",
+    "Strefie Gazy",
+    "Strefy Gazy",
+    "Strefa Gazy",
+    "Iran",
+    "Syri",
+    "Liban",
+    "Hamas",
+    "Hezbollah",
+    "Bliski Wschód",
+    "Bliskim Wschodzie",
+    "Bliskiego Wschodu",
+    "Jemen",
+    "Arabi",
+    "~Katar",
+    "~Kataru",
+    "~Katarze",
+    "Turcj"
+   ],
+   "keywordFeeds": [
+    "defence24",
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "ps_walki",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tvn_swiat",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "azja",
@@ -175,7 +649,50 @@
     "en": "China & Asia",
     "de": "China & Asien"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [],
+   "keywords": [
+    "Chin",
+    "chińsk",
+    "Pekin",
+    "Tajwan",
+    "Japoni",
+    "japońsk",
+    "~Korea",
+    "~Korei",
+    "koreańsk",
+    "~Indie",
+    "~Indiach",
+    "~Indii",
+    "indyjsk",
+    "Azj"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "fotopolis",
+    "int_biznes",
+    "int_fakty",
+    "int_geekweek",
+    "int_nt",
+    "int_wydarzenia",
+    "ithardware",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "polsat_swiat",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_biznes",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "publicystyka",
@@ -185,7 +702,17 @@
     "en": "Opinion & commentary",
     "de": "Meinung & Kommentar"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "krytyka",
+    "tygodnik",
+    "newsweek",
+    "wprost",
+    "dorzeczy",
+    "oko"
+   ],
+   "keywords": [],
+   "keywordFeeds": []
   },
   {
    "id": "warszawa",
@@ -198,6 +725,40 @@
    "aliases": [
     "stolica",
     "Mazowsze"
+   ],
+   "feeds": [
+    "tvn_warszawa"
+   ],
+   "keywords": [
+    "Warszaw",
+    "stołeczn",
+    "Mazowsz",
+    "mazowieck"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "fotopolis",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "mamstartup",
+    "newsweek",
+    "oko",
+    "onet",
+    "pb",
+    "polsat_all",
+    "polsat_polska",
+    "ps_siatkowka",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sf_siatkowka",
+    "spidersweb",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -208,7 +769,45 @@
     "en": "Kraków & Lesser Poland",
     "de": "Krakau & Kleinpolen"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "rmf_krakow"
+   ],
+   "keywords": [
+    "Kraków",
+    "Krakowie",
+    "Krakowa",
+    "krakowsk",
+    "Małopols",
+    "małopolsk",
+    "Zakopan",
+    "Tatr"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "fly4free",
+    "fotopolis",
+    "infosecurity24",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "mamstartup",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sf_kosz",
+    "tvn_najnowsze",
+    "tvn_warszawa",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "wroclaw",
@@ -218,7 +817,44 @@
     "en": "Wrocław & Lower Silesia",
     "de": "Breslau & Niederschlesien"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "gazetawroclawska"
+   ],
+   "keywords": [
+    "Wrocław",
+    "wrocławsk",
+    "Dolny Śląsk",
+    "Dolnym Śląsku",
+    "Dolnego Śląska",
+    "dolnośląsk"
+   ],
+   "keywordFeeds": [
+    "bankier",
+    "dorzeczy",
+    "fotopolis",
+    "int_fakty",
+    "int_muzyka",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "ps_pilka",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sf_kosz",
+    "sf_zuzel",
+    "tvn_najnowsze",
+    "tvn_warszawa",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "trojmiasto",
@@ -232,6 +868,41 @@
     "Gdańsk",
     "Gdynia",
     "Sopot"
+   ],
+   "feeds": [],
+   "keywords": [
+    "Gdańsk",
+    "Gdyni",
+    "Gdynia",
+    "Sopot",
+    "Trójmiast",
+    "Pomorz",
+    "pomorsk",
+    "Bałtyk"
+   ],
+   "keywordFeeds": [
+    "defence24",
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "ps_siatkowka",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sf_kosz",
+    "spidersweb",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_tech",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -245,6 +916,49 @@
    "aliases": [
     "Katowice",
     "Górny Śląsk"
+   ],
+   "feeds": [],
+   "keywords": [
+    "Katowic",
+    "Górny Śląsk",
+    "Górnym Śląsku",
+    "Górnego Śląska",
+    "śląsk",
+    "Gliwic",
+    "Zabrz",
+    "Bytom",
+    "Sosnowc",
+    "~Tychy",
+    "~Tychach",
+    "Rybnik",
+    "Bielsk"
+   ],
+   "keywordFeeds": [
+    "bankier",
+    "dorzeczy",
+    "fotopolis",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "polsat_sport",
+    "ps_all",
+    "ps_pilka",
+    "ps_siatkowka",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sf_kosz",
+    "sf_reczna",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -255,7 +969,43 @@
     "en": "Poznań & Greater Poland",
     "de": "Posen & Großpolen"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [],
+   "keywords": [
+    "Poznań",
+    "Poznani",
+    "Poznaniu",
+    "poznańsk",
+    "Wielkopol",
+    "wielkopolsk"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "fotopolis",
+    "int_fakty",
+    "int_muzyka",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "polsat_sport",
+    "ps_all",
+    "ps_pilka",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sf",
+    "sf_la",
+    "tvn_najnowsze",
+    "tygodnik",
+    "weszlo",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "lodz",
@@ -265,7 +1015,38 @@
     "en": "Łódź",
     "de": "Lodz"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [],
+   "keywords": [
+    "Łódź",
+    "Łodzi",
+    "łódzk"
+   ],
+   "keywordFeeds": [
+    "autoswiat",
+    "dorzeczy",
+    "int_biznes",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "mamstartup",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "ps_pilka",
+    "ps_siatkowka",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sf_siatkowka",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "gospodarka",
@@ -275,7 +1056,17 @@
     "en": "Economy",
     "de": "Wirtschaft"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "rmf_ekonomia",
+    "polsat_biznes",
+    "int_biznes",
+    "tvn_biznes",
+    "bi",
+    "pb"
+   ],
+   "keywords": [],
+   "keywordFeeds": []
   },
   {
    "id": "finanse-osobiste",
@@ -291,6 +1082,48 @@
     "lokaty",
     "pieniądze",
     "budżet domowy"
+   ],
+   "feeds": [
+    "bankier_finanse"
+   ],
+   "keywords": [
+    "kredyt",
+    "lokat",
+    "oszczędn",
+    "emerytur",
+    "=ZUS",
+    "800 plus",
+    "800+",
+    "=BLIK",
+    "konto osobiste",
+    "rachunek bankow",
+    "hipote"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_biznes",
+    "int_fakty",
+    "int_kobieta",
+    "int_wydarzenia",
+    "krytyka",
+    "money",
+    "natgeo",
+    "newsweek",
+    "oko",
+    "onet",
+    "pb",
+    "polsat_all",
+    "polsat_biznes",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_ekonomia",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -306,6 +1139,47 @@
     "GPW",
     "WIG",
     "notowania"
+   ],
+   "feeds": [
+    "bankier_gielda",
+    "parkiet",
+    "strefainwestorow"
+   ],
+   "keywords": [
+    "=GPW",
+    "=WIG",
+    "=WIG20",
+    "giełd",
+    "notowa",
+    "Wall Street",
+    "akcj spółk",
+    "akcje"
+   ],
+   "keywordFeeds": [
+    "analizy",
+    "bankier",
+    "bi",
+    "bitcoinpl",
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "pb",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sf_tenis",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza",
+    "wysokienapiecie"
    ]
   },
   {
@@ -324,6 +1198,51 @@
     "NBP",
     "stopy procentowe",
     "RPP"
+   ],
+   "feeds": [
+    "bankier_waluty"
+   ],
+   "keywords": [
+    "kurs złot",
+    "kurs euro",
+    "kurs dolar",
+    "kurs frank",
+    "złoty",
+    "złotego",
+    "=NBP",
+    "=RPP",
+    "stopy procentow",
+    "stóp procentowych",
+    "inflacj",
+    "=EBC",
+    "=Fed"
+   ],
+   "keywordFeeds": [
+    "analizy",
+    "antyweb",
+    "dorzeczy",
+    "elle",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "money",
+    "newsweek",
+    "oko",
+    "onet",
+    "parkiet",
+    "pb",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sf_zuzel",
+    "tvn_biznes",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -338,6 +1257,42 @@
     "bitcoin",
     "krypto",
     "blockchain"
+   ],
+   "feeds": [
+    "bitcoinpl"
+   ],
+   "keywords": [
+    "bitcoin",
+    "kryptowalut",
+    "ethereum",
+    "blockchain",
+    "stablecoin"
+   ],
+   "keywordFeeds": [
+    "analizy",
+    "cyberdefence24",
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "ithardware",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "parkiet",
+    "polsat_all",
+    "polsat_biznes",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_ekonomia",
+    "rmf_polska",
+    "rp",
+    "tvn_biznes",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -348,7 +1303,46 @@
     "en": "Funds & investing",
     "de": "Fonds & Geldanlage"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "analizy"
+   ],
+   "keywords": [
+    "obligacj",
+    "=ETF",
+    "=IKE",
+    "=IKZE",
+    "=PPK",
+    "fundusz inwestycyjn",
+    "funduszy inwestycyjnych",
+    "inwestor"
+   ],
+   "keywordFeeds": [
+    "bi",
+    "bitcoinpl",
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "mamstartup",
+    "newsweek",
+    "oko",
+    "onet",
+    "parkiet",
+    "pb",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "strefainwestorow",
+    "tvn_biznes",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "nieruchomosci",
@@ -363,6 +1357,49 @@
     "kredyt hipoteczny",
     "deweloper",
     "czynsz"
+   ],
+   "feeds": [],
+   "keywords": [
+    "~mieszkań",
+    "mieszkania",
+    "mieszkanie",
+    "mieszkaniow",
+    "nieruchomoś",
+    "deweloper",
+    "czynsz",
+    "~najem",
+    "~najmu",
+    "najemc",
+    "budownictw",
+    "kredyt hipote",
+    "ceny mieszkań"
+   ],
+   "keywordFeeds": [
+    "bankier",
+    "dorzeczy",
+    "glamour",
+    "int_fakty",
+    "int_kobieta",
+    "int_wydarzenia",
+    "int_zielona",
+    "ithardware",
+    "krytyka",
+    "mamstartup",
+    "newsweek",
+    "oko",
+    "onet",
+    "pb",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_ekonomia",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -373,7 +1410,39 @@
     "en": "Startups",
     "de": "Start-ups"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "mamstartup"
+   ],
+   "keywords": [
+    "startup",
+    "start-up",
+    "venture capital",
+    "unicorn",
+    "jednorożc"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "fotopolis",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "pb",
+    "polsat_all",
+    "polsat_polska",
+    "purepc",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "praca",
@@ -389,6 +1458,47 @@
     "rekrutacja",
     "kariera",
     "płaca minimalna"
+   ],
+   "feeds": [],
+   "keywords": [
+    "pracownik",
+    "pracownic",
+    "pracodaw",
+    "wynagrodz",
+    "płaca minimaln",
+    "płacy minimalnej",
+    "bezroboc",
+    "rynek pracy",
+    "rynku pracy",
+    "rekrutac",
+    "zatrudni",
+    "Kodeks pracy",
+    "urlop"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "infosecurity24",
+    "int_biznes",
+    "int_fakty",
+    "int_moto",
+    "int_wydarzenia",
+    "ithardware",
+    "krytyka",
+    "mamstartup",
+    "newsweek",
+    "oko",
+    "onet",
+    "pb",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -404,6 +1514,45 @@
     "VAT",
     "skarbówka",
     "zeznanie"
+   ],
+   "feeds": [],
+   "keywords": [
+    "podat",
+    "=PIT",
+    "=VAT",
+    "=CIT",
+    "=KSeF",
+    "fiskus",
+    "urząd skarbow",
+    "urzędu skarbowego",
+    "skarbówk",
+    "akcyz",
+    "ulga",
+    "ulgi"
+   ],
+   "keywordFeeds": [
+    "cyberdefence24",
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "money",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "polsat_tech",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sekurak",
+    "tvn_biznes",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -420,6 +1569,49 @@
     "fotowoltaika",
     "OZE",
     "atom"
+   ],
+   "feeds": [
+    "wysokienapiecie",
+    "energetyka24"
+   ],
+   "keywords": [
+    "energetyk",
+    "prąd",
+    "prądu",
+    "elektrowni",
+    "fotowolta",
+    "=OZE",
+    "wiatrak",
+    "farm wiatrow",
+    "farmy wiatrowe",
+    "atomow",
+    "elektrowni jądrow",
+    "taryf",
+    "ceny energii"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_geekweek",
+    "int_nt",
+    "int_wydarzenia",
+    "ithardware",
+    "krytyka",
+    "natgeo",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_biznes",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -430,7 +1622,47 @@
     "en": "Agriculture",
     "de": "Landwirtschaft"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [],
+   "keywords": [
+    "rolni",
+    "rolnict",
+    "~upraw",
+    "~uprawy",
+    "uprawie",
+    "zboż",
+    "hodowl",
+    "=ARiMR",
+    "=KRUS",
+    "nawoz",
+    "plon",
+    "susz"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "focus",
+    "int_biznes",
+    "int_fakty",
+    "int_kobieta",
+    "int_wydarzenia",
+    "krytyka",
+    "kwestiasmaku",
+    "newsweek",
+    "oko",
+    "onet",
+    "pb",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wirtualnemedia",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "zakupy",
@@ -445,6 +1677,51 @@
     "handel",
     "Biedronka",
     "Lidl"
+   ],
+   "feeds": [],
+   "keywords": [
+    "sklep",
+    "Biedronk",
+    "Lidl",
+    "Żabk",
+    "konsument",
+    "=UOKiK",
+    "handel",
+    "handlow",
+    "zakup",
+    "promocj",
+    "ceny żywności",
+    "drożej",
+    "tanieje",
+    "drożeje",
+    "zwrot towaru"
+   ],
+   "keywordFeeds": [
+    "antyweb",
+    "dorzeczy",
+    "fotopolis",
+    "int_biznes",
+    "int_fakty",
+    "int_kobieta",
+    "int_wydarzenia",
+    "ithardware",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "optyczne",
+    "pb",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "telepolis",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -465,7 +1742,12 @@
     "wyprzedaż",
     "deals",
     "Black Friday"
-   ]
+   ],
+   "feeds": [
+    "pepper_hot"
+   ],
+   "keywords": [],
+   "keywordFeeds": []
   },
   {
    "id": "media",
@@ -475,7 +1757,13 @@
     "en": "Media & marketing",
     "de": "Medien & Marketing"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "wirtualnemedia",
+    "press"
+   ],
+   "keywords": [],
+   "keywordFeeds": []
   },
   {
    "id": "technologie",
@@ -489,7 +1777,18 @@
     "tech",
     "gadżety",
     "nowinki"
-   ]
+   ],
+   "feeds": [
+    "polsat_tech",
+    "int_nt",
+    "wp_tech",
+    "spidersweb",
+    "antyweb",
+    "komputerswiat",
+    "chip"
+   ],
+   "keywords": [],
+   "keywordFeeds": []
   },
   {
    "id": "smartfony",
@@ -505,6 +1804,44 @@
     "iPhone",
     "Samsung",
     "Xiaomi"
+   ],
+   "feeds": [],
+   "keywords": [
+    "smartfon",
+    "iPhone",
+    "Galaxy",
+    "Pixel",
+    "Xiaomi",
+    "OnePlus",
+    "Motorola",
+    "telefon komórkow"
+   ],
+   "keywordFeeds": [
+    "androidpl",
+    "antyweb",
+    "chip",
+    "dorzeczy",
+    "fotopolis",
+    "int_fakty",
+    "int_wydarzenia",
+    "ithardware",
+    "komputerswiat",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "spidersweb",
+    "telepolis",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -520,6 +1857,48 @@
     "iPad",
     "Mac",
     "iOS"
+   ],
+   "feeds": [
+    "imagazine"
+   ],
+   "keywords": [
+    "=Apple",
+    "iPhone",
+    "iPad",
+    "macOS",
+    "=iOS",
+    "MacBook",
+    "=Mac",
+    "AirPods",
+    "Apple Watch",
+    "Vision Pro"
+   ],
+   "keywordFeeds": [
+    "antyweb",
+    "chip",
+    "computerworld",
+    "dorzeczy",
+    "fotopolis",
+    "int_fakty",
+    "int_wydarzenia",
+    "ithardware",
+    "krytyka",
+    "mamstartup",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "spidersweb",
+    "telepolis",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -534,6 +1913,42 @@
     "Google",
     "Pixel",
     "Samsung"
+   ],
+   "feeds": [
+    "androidpl"
+   ],
+   "keywords": [
+    "Android",
+    "=Google",
+    "=Pixel",
+    "Gemini"
+   ],
+   "keywordFeeds": [
+    "antyweb",
+    "chip",
+    "dorzeczy",
+    "imagazine",
+    "int_fakty",
+    "int_geekweek",
+    "int_nt",
+    "int_wydarzenia",
+    "ithardware",
+    "komputerswiat",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "spidersweb",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -551,6 +1966,57 @@
     "Claude",
     "Gemini",
     "SI"
+   ],
+   "feeds": [],
+   "keywords": [
+    "sztuczn inteligencj",
+    "sztuczna inteligencja",
+    "sztucznej inteligencji",
+    "sztuczną inteligencją",
+    "=AI",
+    "=SI",
+    "ChatGPT",
+    "OpenAI",
+    "Anthropic",
+    "=Claude",
+    "Gemini",
+    "=LLM",
+    "chatbot",
+    "czatbot",
+    "model językow",
+    "modele językowe",
+    "modelu językowego",
+    "agent AI",
+    "Copilot",
+    "DeepSeek",
+    "Mistral"
+   ],
+   "keywordFeeds": [
+    "antyweb",
+    "cyberdefence24",
+    "dorzeczy",
+    "fotopolis",
+    "int_fakty",
+    "int_geekweek",
+    "int_wydarzenia",
+    "ithardware",
+    "krytyka",
+    "mamstartup",
+    "newsweek",
+    "oko",
+    "onet",
+    "pb",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "spidersweb",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -567,6 +2033,49 @@
     "oszustwa",
     "wyciek",
     "security"
+   ],
+   "feeds": [
+    "niebezpiecznik",
+    "sekurak",
+    "z3s",
+    "cyberdefence24",
+    "infosecurity24"
+   ],
+   "keywords": [
+    "haker",
+    "hakerz",
+    "phishing",
+    "cyberatak",
+    "ransomware",
+    "wyciek danych",
+    "oszuści",
+    "oszust",
+    "złośliw oprogramow",
+    "=CERT"
+   ],
+   "keywordFeeds": [
+    "bitcoinpl",
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "ithardware",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "pb",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "spidersweb",
+    "tvn_biznes",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -584,6 +2093,48 @@
     "Nintendo",
     "PC",
     "konsole"
+   ],
+   "feeds": [
+    "gryonline",
+    "int_gry",
+    "wp_gry"
+   ],
+   "keywords": [
+    "PlayStation",
+    "Xbox",
+    "Nintendo",
+    "=Steam",
+    "gra wideo",
+    "gier wideo",
+    "gry wideo",
+    "=GTA"
+   ],
+   "keywordFeeds": [
+    "androidpl",
+    "antyweb",
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "ithardware",
+    "komputerswiat",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "pepper_hot",
+    "polsat_all",
+    "polsat_polska",
+    "purepc",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "spidersweb",
+    "terazmuzyka",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -600,6 +2151,50 @@
     "karta graficzna",
     "procesor",
     "PC"
+   ],
+   "feeds": [
+    "purepc",
+    "benchmark",
+    "ithardware"
+   ],
+   "keywords": [
+    "procesor",
+    "karta graficzn",
+    "karty graficzne",
+    "GeForce",
+    "Radeon",
+    "=Intel",
+    "=AMD",
+    "Nvidia",
+    "laptop",
+    "=SSD"
+   ],
+   "keywordFeeds": [
+    "antyweb",
+    "dorzeczy",
+    "fotopolis",
+    "imagazine",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "mamstartup",
+    "newsweek",
+    "oko",
+    "onet",
+    "pb",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "spidersweb",
+    "telepolis",
+    "tvn_biznes",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -617,6 +2212,50 @@
     "Instagram",
     "X",
     "YouTube"
+   ],
+   "feeds": [],
+   "keywords": [
+    "Facebook",
+    "Instagram",
+    "TikTok",
+    "YouTube",
+    "Twitter",
+    "=Meta",
+    "Zuckerberg",
+    "Musk",
+    "influencer",
+    "media społecznościow",
+    "mediach społecznościowych",
+    "internaut",
+    "Threads",
+    "Bluesky"
+   ],
+   "keywordFeeds": [
+    "cyberdefence24",
+    "dorzeczy",
+    "imagazine",
+    "int_biznes",
+    "int_fakty",
+    "int_wydarzenia",
+    "ithardware",
+    "komputerswiat",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "optyczne",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "spidersweb",
+    "tvn_biznes",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -627,7 +2266,48 @@
     "en": "Telecoms",
     "de": "Telekommunikation"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "telepolis"
+   ],
+   "keywords": [
+    "=Orange",
+    "T-Mobile",
+    "operator",
+    "=5G",
+    "światłowod",
+    "=UKE",
+    "abonament",
+    "internet mobiln",
+    "roaming"
+   ],
+   "keywordFeeds": [
+    "antyweb",
+    "bankier",
+    "chip",
+    "dorzeczy",
+    "focus",
+    "int_fakty",
+    "int_wydarzenia",
+    "ithardware",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "pb",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "spidersweb",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wirtualnemedia",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "nauka",
@@ -637,7 +2317,17 @@
     "en": "Science",
     "de": "Wissenschaft"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "naukawpolsce",
+    "kopalnia",
+    "crazynauka",
+    "polsat_nauka",
+    "rmf_nauka",
+    "focus"
+   ],
+   "keywords": [],
+   "keywordFeeds": []
   },
   {
    "id": "kosmos",
@@ -653,6 +2343,59 @@
     "rakiety",
     "SpaceX",
     "planety"
+   ],
+   "feeds": [
+    "urania",
+    "astronet",
+    "kosmonauta",
+    "space24"
+   ],
+   "keywords": [
+    "=NASA",
+    "=ESA",
+    "=SpaceX",
+    "rakiet",
+    "kosmos",
+    "kosmicz",
+    "astronom",
+    "astronaut",
+    "planet",
+    "galaktyk",
+    "Księżyc",
+    "~Mars",
+    "~Marsa",
+    "~Marsie",
+    "teleskop",
+    "zorz",
+    "meteor",
+    "kometa"
+   ],
+   "keywordFeeds": [
+    "antyweb",
+    "benchmark",
+    "chip",
+    "defence24",
+    "dorzeczy",
+    "int_fakty",
+    "int_geekweek",
+    "int_nt",
+    "int_wydarzenia",
+    "krytyka",
+    "natgeo",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_nauka",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -669,6 +2412,46 @@
     "NFZ",
     "choroby",
     "leki"
+   ],
+   "feeds": [],
+   "keywords": [
+    "lekarz",
+    "szpital",
+    "nowotw",
+    "chorob",
+    "leczeni",
+    "=NFZ",
+    "pacjent",
+    "szczepion",
+    "terapi",
+    "onkolog",
+    "kardiolog",
+    "przeszczep",
+    "wirus",
+    "epidemi"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "int_zdrowie",
+    "krytyka",
+    "medonet",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_krakow",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tvn_warszawa",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -684,6 +2467,48 @@
     "środowisko",
     "smog",
     "zmiany klimatu"
+   ],
+   "feeds": [
+    "naukaoklimacie",
+    "smoglab",
+    "int_zielona"
+   ],
+   "keywords": [
+    "klimat",
+    "ocieplen",
+    "smog",
+    "emisj",
+    "=CO2",
+    "środowisk",
+    "ekolog",
+    "zanieczyszcz",
+    "recykling"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "energetyka24",
+    "fotopolis",
+    "glamour",
+    "int_biznes",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "natgeo",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "press",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_biznes",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -698,6 +2523,50 @@
     "zwierzęta",
     "natura",
     "las"
+   ],
+   "feeds": [
+    "natgeo"
+   ],
+   "keywords": [
+    "przyrod",
+    "gatun",
+    "dzikie zwierz",
+    "dzikich zwierząt",
+    "ptak",
+    "ptaków",
+    "wilk",
+    "wilki",
+    "niedźwied",
+    "żubr",
+    "park narodow",
+    "parku narodowego",
+    "rezerwat",
+    "puszcz"
+   ],
+   "keywordFeeds": [
+    "bankier",
+    "dorzeczy",
+    "fotopolis",
+    "int_fakty",
+    "int_muzyka",
+    "int_wydarzenia",
+    "int_zielona",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "spidersweb",
+    "tvn_najnowsze",
+    "tvn_warszawa",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -708,7 +2577,47 @@
     "en": "History",
     "de": "Geschichte"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "historia"
+   ],
+   "keywords": [
+    "histor",
+    "II wojn",
+    "wojny światowej",
+    "wojna światowa",
+    "rocznic",
+    "średniow",
+    "powstani",
+    "=PRL"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "elle",
+    "focus",
+    "fotopolis",
+    "glamour",
+    "int_fakty",
+    "int_muzyka",
+    "int_sport",
+    "int_wydarzenia",
+    "ithardware",
+    "krytyka",
+    "natgeo",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "archeologia",
@@ -718,7 +2627,47 @@
     "en": "Archaeology",
     "de": "Archäologie"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [],
+   "keywords": [
+    "archeolog",
+    "wykopalisk",
+    "starożytn",
+    "grobowc",
+    "grobowiec",
+    "mumi",
+    "neolit",
+    "piramid",
+    "skamieniało",
+    "dinozaur",
+    "paleontolog"
+   ],
+   "keywordFeeds": [
+    "bankier",
+    "boardtime",
+    "dorzeczy",
+    "focus",
+    "glamour",
+    "int_fakty",
+    "int_geekweek",
+    "int_wydarzenia",
+    "int_zielona",
+    "krytyka",
+    "natgeo",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "psychologia",
@@ -728,7 +2677,48 @@
     "en": "Psychology",
     "de": "Psychologie"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [],
+   "keywords": [
+    "psycholog",
+    "psychiatr",
+    "depresj",
+    "stres",
+    "zdrowie psychiczn",
+    "zdrowia psychicznego",
+    "emocj",
+    "lęk",
+    "samotnoś",
+    "wypaleni",
+    "mózg"
+   ],
+   "keywordFeeds": [
+    "antyweb",
+    "dorzeczy",
+    "int_fakty",
+    "int_kobieta",
+    "int_muzyka",
+    "int_sport",
+    "int_wydarzenia",
+    "int_zdrowie",
+    "krytyka",
+    "natgeo",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "ps_siatkowka",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sf_siatkowka",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "edukacja",
@@ -738,7 +2728,44 @@
     "en": "Education",
     "de": "Bildung"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [],
+   "keywords": [
+    "szkoł",
+    "szkol",
+    "uczni",
+    "nauczyciel",
+    "matur",
+    "egzamin ósmoklas",
+    "egzaminu ósmoklasisty",
+    "=MEN",
+    "Ministerstwo Edukacji",
+    "Ministerstwa Edukacji",
+    "studen",
+    "uczelni",
+    "uniwersytet",
+    "Nowacka"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "infosecurity24",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "sport",
@@ -748,7 +2775,16 @@
     "en": "Sport",
     "de": "Sport"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "sf",
+    "int_sport",
+    "polsat_sport",
+    "rmf_sport",
+    "przeglad"
+   ],
+   "keywords": [],
+   "keywordFeeds": []
   },
   {
    "id": "pilka-nozna",
@@ -763,7 +2799,15 @@
     "football",
     "piłka",
     "mecz"
-   ]
+   ],
+   "feeds": [
+    "sf_pilka",
+    "ps_pilka",
+    "weszlo",
+    "goal"
+   ],
+   "keywords": [],
+   "keywordFeeds": []
   },
   {
    "id": "reprezentacja",
@@ -777,6 +2821,46 @@
     "kadra",
     "Biało-Czerwoni",
     "Lewandowski"
+   ],
+   "feeds": [],
+   "keywords": [
+    "reprezentacj Polski",
+    "reprezentacja Polski",
+    "reprezentacji Polski",
+    "kadr narodow",
+    "kadry narodowej",
+    "kadra narodowa",
+    "biało-czerwon",
+    "Lewandowsk",
+    "=PZPN",
+    "selekcjoner"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_sport",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "polsat_sport",
+    "przeglad",
+    "ps_all",
+    "ps_pilka",
+    "ps_siatkowka",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sf_reczna",
+    "tenisklub",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -787,7 +2871,53 @@
     "en": "Ekstraklasa",
     "de": "Ekstraklasa"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [],
+   "keywords": [
+    "Ekstraklas",
+    "Legia",
+    "Legii",
+    "Lech Poznań",
+    "Lecha",
+    "Raków",
+    "Rakowa",
+    "Jagiellon",
+    "Pogoń",
+    "Pogoni",
+    "Widzew",
+    "Górnik Zabrze",
+    "Cracovi",
+    "Wisła Kraków",
+    "Wisły Kraków",
+    "Motor Lublin"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "gazeta_sport",
+    "int_fakty",
+    "int_sport",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "polsat_sport",
+    "ps_all",
+    "ps_pilka",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sf",
+    "sf_la",
+    "sf_pilka",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "liga-mistrzow",
@@ -801,6 +2931,46 @@
     "Champions League",
     "Liga Europy",
     "Liga Konferencji"
+   ],
+   "feeds": [],
+   "keywords": [
+    "Liga Mistrzów",
+    "Lidze Mistrzów",
+    "Ligi Mistrzów",
+    "Champions League",
+    "Liga Europy",
+    "Lidze Europy",
+    "Ligi Europy",
+    "Liga Konferencji",
+    "Lidze Konferencji",
+    "Ligi Konferencji"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_sport",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "polsat_sport",
+    "ps_all",
+    "ps_pilka",
+    "ps_siatkowka",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sf",
+    "sf_la",
+    "sf_pilka",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -816,6 +2986,51 @@
     "La Liga",
     "Bundesliga",
     "Serie A"
+   ],
+   "feeds": [],
+   "keywords": [
+    "Premier League",
+    "LaLiga",
+    "La Liga",
+    "Bundeslig",
+    "Serie A",
+    "Ligue 1",
+    "Barcelon",
+    "Real Madryt",
+    "Realu Madryt",
+    "Bayern",
+    "Manchester",
+    "Liverpool",
+    "Arsenal",
+    "Juventus",
+    "=PSG"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "gazeta_sport",
+    "goal",
+    "int_fakty",
+    "int_sport",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "ps_pilka",
+    "rmf_all",
+    "rmf_polska",
+    "rmf_sport",
+    "rp",
+    "sf",
+    "sf_la",
+    "sf_pilka",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -826,7 +3041,13 @@
     "en": "Volleyball",
     "de": "Volleyball"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "sf_siatkowka",
+    "ps_siatkowka"
+   ],
+   "keywords": [],
+   "keywordFeeds": []
   },
   {
    "id": "tenis",
@@ -840,6 +3061,44 @@
     "Świątek",
     "Hurkacz",
     "Wimbledon"
+   ],
+   "feeds": [
+    "sf_tenis",
+    "ps_tenis",
+    "tenisklub"
+   ],
+   "keywords": [
+    "Świątek",
+    "Hurkacz",
+    "=WTA",
+    "=ATP",
+    "Wimbledon",
+    "Roland Garros",
+    "=US Open",
+    "Australian Open"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "focus",
+    "int_fakty",
+    "int_sport",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "przeglad",
+    "rmf_all",
+    "rmf_polska",
+    "rmf_sport",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -853,6 +3112,37 @@
    "aliases": [
     "skoki narciarskie",
     "Puchar Świata"
+   ],
+   "feeds": [
+    "sf_skoki",
+    "skijumping"
+   ],
+   "keywords": [
+    "skoczk",
+    "skoki narciarskie",
+    "skoków narciarskich",
+    "Turniej Czterech Skoczni"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_sport",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rmf_sport",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -863,7 +3153,42 @@
     "en": "Cycling",
     "de": "Radsport"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "sf_kolarstwo",
+    "naszosie"
+   ],
+   "keywords": [
+    "kolarz",
+    "kolarsk",
+    "kolarstw",
+    "Tour de France",
+    "Giro d",
+    "Vuelta",
+    "Tour de Pologne",
+    "peleton"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "gazeta_sport",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "przeglad",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "zuzel",
@@ -873,7 +3198,35 @@
     "en": "Speedway",
     "de": "Speedway"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "sf_zuzel"
+   ],
+   "keywords": [
+    "żużl",
+    "PGE Ekstralig",
+    "Grand Prix na żużlu"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rmf_sport",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "koszykowka",
@@ -886,6 +3239,36 @@
    "aliases": [
     "NBA",
     "kosz"
+   ],
+   "feeds": [
+    "sf_kosz"
+   ],
+   "keywords": [
+    "koszykar",
+    "koszyków",
+    "=NBA"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "fotopolis",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "polsat_sport",
+    "ps_all",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -896,7 +3279,41 @@
     "en": "Handball",
     "de": "Handball"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "sf_reczna"
+   ],
+   "keywords": [
+    "piłk ręczn",
+    "piłce ręcznej",
+    "szczypiorn"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "gazeta_sport",
+    "int_fakty",
+    "int_sport",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "polsat_sport",
+    "ps_all",
+    "rmf_all",
+    "rmf_polska",
+    "rmf_sport",
+    "rp",
+    "sf",
+    "sf_la",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "mma",
@@ -909,6 +3326,39 @@
    "aliases": [
     "KSW",
     "UFC"
+   ],
+   "feeds": [
+    "sf_mma",
+    "lowking"
+   ],
+   "keywords": [
+    "=MMA",
+    "=KSW",
+    "=UFC",
+    "=FAME"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "polsat_sport",
+    "ps_all",
+    "ps_walki",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sf_boks",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -919,7 +3369,39 @@
     "en": "Boxing",
     "de": "Boxen"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "sf_boks"
+   ],
+   "keywords": [
+    "bokser",
+    "boks",
+    "pięściar",
+    "na ringu"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "gazeta_sport",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "przeglad",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sf",
+    "sf_la",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "motorsport",
@@ -934,6 +3416,48 @@
     "Formuła 1",
     "rajdy",
     "Kubica"
+   ],
+   "feeds": [
+    "sf_moto",
+    "ps_moto"
+   ],
+   "keywords": [
+    "Formuła 1",
+    "Formuły 1",
+    "Formule 1",
+    "=F1",
+    "Verstappen",
+    "rajd",
+    "Kubica",
+    "=WRC",
+    "=MotoGP",
+    "Dakar"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "fotopolis",
+    "imagazine",
+    "int_fakty",
+    "int_sport",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rmf_sport",
+    "rp",
+    "sf",
+    "sf_la",
+    "tvn_najnowsze",
+    "tvn_warszawa",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -944,7 +3468,40 @@
     "en": "Athletics",
     "de": "Leichtathletik"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "sf_la"
+   ],
+   "keywords": [
+    "lekkoatlet",
+    "sprinter",
+    "rzut młotem",
+    "skok wzwyż",
+    "skok o tyczce"
+   ],
+   "keywordFeeds": [
+    "bieganie",
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "polsat_sport",
+    "ps_all",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "weszlo",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "bieganie",
@@ -954,7 +3511,39 @@
     "en": "Running",
     "de": "Laufen"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "bieganie"
+   ],
+   "keywords": [
+    "maraton",
+    "półmaraton",
+    "biegacz",
+    "ultramaraton",
+    "bieg uliczn"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "focus",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sf_biegi",
+    "sf_kosz",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "sporty-zimowe",
@@ -964,7 +3553,47 @@
     "en": "Winter sports",
     "de": "Wintersport"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "sf_biegi"
+   ],
+   "keywords": [
+    "narciarst",
+    "narciar",
+    "biathlon",
+    "snowboard",
+    "łyżwiar",
+    "short track",
+    "saneczk",
+    "alpejsk"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "medonet",
+    "natgeo",
+    "newsweek",
+    "oko",
+    "onet",
+    "pepper_hot",
+    "polsat_all",
+    "polsat_polska",
+    "przeglad",
+    "ps_all",
+    "rmf_all",
+    "rmf_polska",
+    "rmf_sport",
+    "rp",
+    "sf_skoki",
+    "skijumping",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "hokej",
@@ -974,7 +3603,33 @@
     "en": "Ice hockey",
     "de": "Eishockey"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "sf_hokej"
+   ],
+   "keywords": [
+    "hokej",
+    "=NHL"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "plywanie",
@@ -984,7 +3639,35 @@
     "en": "Swimming",
     "de": "Schwimmen"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "sf_plywanie"
+   ],
+   "keywords": [
+    "pływa",
+    "pływak",
+    "pływaczk"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "int_zdrowie",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "szachy",
@@ -994,7 +3677,36 @@
     "en": "Chess",
     "de": "Schach"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "sf_szachy"
+   ],
+   "keywords": [
+    "szachi",
+    "szachow",
+    "szachy",
+    "arcymistrz"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "mamstartup",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "esport",
@@ -1010,6 +3722,38 @@
     "CS2",
     "League of Legends",
     "gaming"
+   ],
+   "feeds": [
+    "sf_esport"
+   ],
+   "keywords": [
+    "e-sport",
+    "esport",
+    "Counter-Strike",
+    "=CS2",
+    "League of Legends",
+    "Valorant",
+    "=IEM"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "ithardware",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1020,7 +3764,37 @@
     "en": "Olympic Games",
     "de": "Olympische Spiele"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [],
+   "keywords": [
+    "olimpij",
+    "igrzysk",
+    "=MKOl",
+    "=PKOl",
+    "olimpijczy",
+    "paraolimp",
+    "paralimp"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sf_plywanie",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "kultura",
@@ -1030,7 +3804,13 @@
     "en": "Culture",
     "de": "Kultur"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "rmf_kultura",
+    "polsat_kultura"
+   ],
+   "keywords": [],
+   "keywordFeeds": []
   },
   {
    "id": "film",
@@ -1044,7 +3824,14 @@
     "kino",
     "premiery",
     "filmy"
-   ]
+   ],
+   "feeds": [
+    "filmweb",
+    "int_film",
+    "wp_film"
+   ],
+   "keywords": [],
+   "keywordFeeds": []
   },
   {
    "id": "seriale",
@@ -1058,6 +3845,45 @@
     "Netflix",
     "HBO",
     "serial"
+   ],
+   "feeds": [
+    "serialowa"
+   ],
+   "keywords": [
+    "serial",
+    "Netflix",
+    "=HBO",
+    "Disney+",
+    "=Max",
+    "Prime Video",
+    "Apple TV",
+    "SkyShowtime"
+   ],
+   "keywordFeeds": [
+    "antyweb",
+    "dorzeczy",
+    "elle",
+    "filmweb",
+    "fotopolis",
+    "glamour",
+    "int_fakty",
+    "int_film",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "telepolis",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1074,7 +3900,13 @@
     "rap",
     "rock",
     "pop"
-   ]
+   ],
+   "feeds": [
+    "int_muzyka",
+    "terazmuzyka"
+   ],
+   "keywords": [],
+   "keywordFeeds": []
   },
   {
    "id": "ksiazki",
@@ -1088,6 +3920,49 @@
     "literatura",
     "czytanie",
     "nowości wydawnicze"
+   ],
+   "feeds": [],
+   "keywords": [
+    "książk",
+    "książek",
+    "pisarz",
+    "pisark",
+    "literat",
+    "literack",
+    "powieś",
+    "Nobla",
+    "Noblist",
+    "wydawnict",
+    "Booker",
+    "Nagroda Nike",
+    "Nagrody Nike",
+    "Nagrodę Nike",
+    "poet",
+    "poezj"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "dziecisawazne",
+    "elle",
+    "fotopolis",
+    "int_fakty",
+    "int_muzyka",
+    "int_wydarzenia",
+    "kosmonauta",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1098,7 +3973,42 @@
     "en": "Theatre & opera",
     "de": "Theater & Oper"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [],
+   "keywords": [
+    "teatr",
+    "spektakl",
+    "=opera",
+    "operze",
+    "opery",
+    "operowy",
+    "balet",
+    "filharmoni",
+    "musical"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "elle",
+    "int_fakty",
+    "int_kobieta",
+    "int_wydarzenia",
+    "krytyka",
+    "mamstartup",
+    "newsweek",
+    "oko",
+    "onet",
+    "pb",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "sztuka",
@@ -1108,7 +4018,51 @@
     "en": "Art & exhibitions",
     "de": "Kunst & Ausstellungen"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [],
+   "keywords": [
+    "wystaw",
+    "muzeum",
+    "muzeów",
+    "muzea",
+    "galeri",
+    "malar",
+    "artyst",
+    "rzeźb",
+    "sztuka współczesn",
+    "sztuki współczesnej",
+    "~obraz",
+    "~obrazy",
+    "dzieło sztuki",
+    "dzieła sztuki",
+    "aukcj"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "fotopolis",
+    "int_fakty",
+    "int_geekweek",
+    "int_nt",
+    "int_wydarzenia",
+    "ithardware",
+    "krytyka",
+    "natgeo",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "polsat_swiat",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tvn_warszawa",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "architektura",
@@ -1118,7 +4072,43 @@
     "en": "Architecture & design",
     "de": "Architektur & Design"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [],
+   "keywords": [
+    "architekt",
+    "architektur",
+    "wieżowiec",
+    "wieżowc",
+    "urbanist",
+    "design",
+    "projektant",
+    "wnętrz"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "elektrowoz",
+    "fotopolis",
+    "int_fakty",
+    "int_kobieta",
+    "int_wydarzenia",
+    "ithardware",
+    "krytyka",
+    "natgeo",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_kultura",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "fotografia",
@@ -1128,7 +4118,47 @@
     "en": "Photography",
     "de": "Fotografie"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "fotopolis",
+    "optyczne"
+   ],
+   "keywords": [
+    "fotograf",
+    "aparat fotograficzn",
+    "obiektyw",
+    "=Leica",
+    "=Nikon",
+    "=Canon",
+    "=Fujifilm",
+    "zdjęci"
+   ],
+   "keywordFeeds": [
+    "antyweb",
+    "chip",
+    "dorzeczy",
+    "int_fakty",
+    "int_film",
+    "int_wydarzenia",
+    "int_zielona",
+    "krytyka",
+    "kwestiasmaku",
+    "natgeo",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_tech",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "planszowki",
@@ -1138,7 +4168,36 @@
     "en": "Board games",
     "de": "Brettspiele"
    },
-   "aliases": []
+   "aliases": [],
+   "feeds": [
+    "boardtime"
+   ],
+   "keywords": [
+    "gra planszow",
+    "gry planszowe",
+    "gier planszowych",
+    "planszówk"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "mamstartup",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
+   ]
   },
   {
    "id": "show-biznes",
@@ -1153,6 +4212,47 @@
     "celebryci",
     "plotki",
     "pudelek"
+   ],
+   "feeds": [],
+   "keywords": [
+    "celebryt",
+    "gwiazd",
+    "aktor",
+    "aktork",
+    "piosenkar",
+    "show-biznes",
+    "Taniec z gwiazdami",
+    "Top Model",
+    "Eurowizj",
+    "rozwód",
+    "ślub"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "elle",
+    "glamour",
+    "int_fakty",
+    "int_film",
+    "int_muzyka",
+    "int_sport",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "serialowa",
+    "sf_tenis",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_film",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1171,6 +4271,52 @@
     "sci-fi",
     "Marvel",
     "Star Wars"
+   ],
+   "feeds": [],
+   "keywords": [
+    "komiks",
+    "fantasy",
+    "science fiction",
+    "sci-fi",
+    "Marvel",
+    "=DC",
+    "Star Wars",
+    "Gwiezdne Wojny",
+    "Gwiezdnych Wojen",
+    "Wiedźmin",
+    "Tolkien",
+    "anime",
+    "manga",
+    "Star Trek",
+    "Diuna",
+    "Harry Potter"
+   ],
+   "keywordFeeds": [
+    "antyweb",
+    "dorzeczy",
+    "filmweb",
+    "gryonline",
+    "int_fakty",
+    "int_film",
+    "int_gry",
+    "int_wydarzenia",
+    "ithardware",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "serialowa",
+    "spidersweb",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1185,7 +4331,14 @@
     "profilaktyka",
     "choroby",
     "lekarz"
-   ]
+   ],
+   "feeds": [
+    "medonet",
+    "int_zdrowie",
+    "rmf_zdrowie"
+   ],
+   "keywords": [],
+   "keywordFeeds": []
   },
   {
    "id": "dieta-fitness",
@@ -1200,6 +4353,48 @@
     "siłownia",
     "trening",
     "fit"
+   ],
+   "feeds": [],
+   "keywords": [
+    "diet",
+    "odchudz",
+    "trening",
+    "ćwiczeni",
+    "ćwicz",
+    "kalori",
+    "białk",
+    "fitness",
+    "siłowni",
+    "suplement",
+    "zdrowe odżywian",
+    "witamin"
+   ],
+   "keywordFeeds": [
+    "antyweb",
+    "bankier",
+    "bieganie",
+    "defence24",
+    "dorzeczy",
+    "gazetawroclawska",
+    "int_fakty",
+    "int_wydarzenia",
+    "int_zdrowie",
+    "krytyka",
+    "medonet",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "space24",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1215,6 +4410,43 @@
     "gotowanie",
     "jedzenie",
     "obiad"
+   ],
+   "feeds": [
+    "kwestiasmaku",
+    "mojegotowanie"
+   ],
+   "keywords": [
+    "przepis na",
+    "przepisy na",
+    "kuchni",
+    "kulinarn",
+    "restaurac",
+    "szef kuchni",
+    "Michelin"
+   ],
+   "keywordFeeds": [
+    "antyweb",
+    "dorzeczy",
+    "int_fakty",
+    "int_kobieta",
+    "int_wydarzenia",
+    "krytyka",
+    "natgeo",
+    "newsweek",
+    "oko",
+    "onet",
+    "pepper_hot",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "telepolis",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1231,6 +4463,46 @@
     "turystyka",
     "loty",
     "wycieczki"
+   ],
+   "feeds": [
+    "fly4free"
+   ],
+   "keywords": [
+    "podróż",
+    "turyst",
+    "wakacj",
+    "urlop",
+    "wycieczk",
+    "lotnisk",
+    "hotel",
+    "biuro podróży",
+    "biura podróży"
+   ],
+   "keywordFeeds": [
+    "antyweb",
+    "bankier",
+    "dorzeczy",
+    "focus",
+    "int_biznes",
+    "int_fakty",
+    "int_kobieta",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "ps_walki",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tvn_warszawa",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1246,7 +4518,13 @@
     "ubrania",
     "trendy",
     "makijaż"
-   ]
+   ],
+   "feeds": [
+    "elle",
+    "glamour"
+   ],
+   "keywords": [],
+   "keywordFeeds": []
   },
   {
    "id": "rodzina",
@@ -1261,6 +4539,44 @@
     "rodzice",
     "ciąża",
     "wychowanie"
+   ],
+   "feeds": [
+    "dziecisawazne"
+   ],
+   "keywords": [
+    "rodzic",
+    "dzieck",
+    "dzieci",
+    "ciąż",
+    "macierzyń",
+    "ojcost",
+    "przedszkol",
+    "niemowl",
+    "żłob"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "elle",
+    "focus",
+    "glamour",
+    "int_fakty",
+    "int_wydarzenia",
+    "int_zdrowie",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tvn_warszawa",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1277,6 +4593,50 @@
     "pies",
     "kot",
     "weterynarz"
+   ],
+   "feeds": [
+    "psy"
+   ],
+   "keywords": [
+    "~pies",
+    "~psa",
+    "~psy",
+    "~psem",
+    "~psów",
+    "~kot",
+    "~kota",
+    "~koty",
+    "~kotem",
+    "~kotów",
+    "szczeni",
+    "kociak",
+    "weterynar",
+    "schronisk",
+    "zwierzęta domowe"
+   ],
+   "keywordFeeds": [
+    "antyweb",
+    "dorzeczy",
+    "fotopolis",
+    "glamour",
+    "int_fakty",
+    "int_wydarzenia",
+    "int_zielona",
+    "krytyka",
+    "natgeo",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1293,6 +4653,47 @@
     "ogród",
     "rośliny",
     "DIY"
+   ],
+   "feeds": [
+    "swiatkwiatow"
+   ],
+   "keywords": [
+    "ogród",
+    "ogrodzie",
+    "ogrodnicz",
+    "rośli",
+    "kwiat",
+    "remont",
+    "wnętrz",
+    "działk",
+    "trawnik",
+    "pomp ciepła",
+    "pompy ciepła"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "elle",
+    "focus",
+    "int_fakty",
+    "int_kobieta",
+    "int_moto",
+    "int_wydarzenia",
+    "int_zdrowie",
+    "krytyka",
+    "natgeo",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1308,7 +4709,15 @@
     "auta",
     "auto",
     "kierowcy"
-   ]
+   ],
+   "feeds": [
+    "autoswiat",
+    "int_moto",
+    "wp_moto",
+    "polsat_moto"
+   ],
+   "keywords": [],
+   "keywordFeeds": []
   },
   {
    "id": "elektromobilnosc",
@@ -1323,6 +4732,48 @@
     "elektryki",
     "EV",
     "ładowarki"
+   ],
+   "feeds": [
+    "elektrowoz"
+   ],
+   "keywords": [
+    "samochód elektryczn",
+    "samochody elektryczne",
+    "samochodów elektrycznych",
+    "elektryk",
+    "Tesla",
+    "ładowar",
+    "ładowan",
+    "=BYD",
+    "=EV",
+    "Izera"
+   ],
+   "keywordFeeds": [
+    "antyweb",
+    "autoswiat",
+    "chip",
+    "dorzeczy",
+    "focus",
+    "imagazine",
+    "int_fakty",
+    "int_wydarzenia",
+    "ithardware",
+    "krytyka",
+    "mamstartup",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_biznes",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1338,6 +4789,42 @@
     "policja",
     "wypadki",
     "kryminał"
+   ],
+   "feeds": [],
+   "keywords": [
+    "polic",
+    "prokurat",
+    "zatrzyma",
+    "wypad",
+    "pożar",
+    "zabójst",
+    "zabił",
+    "morderst",
+    "aresztow",
+    "wyrok",
+    "przestęp",
+    "napad",
+    "zderzeni",
+    "karambol"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1354,6 +4841,52 @@
     "komunikacja",
     "autobusy",
     "tramwaje"
+   ],
+   "feeds": [],
+   "keywords": [
+    "=PKP",
+    "pociąg",
+    "~kolej",
+    "~kolei",
+    "~koleje",
+    "kolejow",
+    "kolejarz",
+    "Intercity",
+    "tramwaj",
+    "=metro",
+    "metra",
+    "autobus",
+    "=CPK",
+    "komunikacj miejsk",
+    "komunikacji miejskiej",
+    "=KDP",
+    "Polregio",
+    "dworc",
+    "dworzec"
+   ],
+   "keywordFeeds": [
+    "cyberdefence24",
+    "dorzeczy",
+    "elle",
+    "infosecurity24",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "natgeo",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tvn_warszawa",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1369,6 +4902,48 @@
     "lotnisko",
     "LOT",
     "loty"
+   ],
+   "feeds": [],
+   "keywords": [
+    "lotnict",
+    "samolot",
+    "=LOT",
+    "Ryanair",
+    "Wizz",
+    "lotnisk",
+    "Boeing",
+    "Airbus",
+    "pilot",
+    "linie lotnicze",
+    "linii lotniczych",
+    "lądowan",
+    "Lotnisko Chopina",
+    "Okęci"
+   ],
+   "keywordFeeds": [
+    "benchmark",
+    "defence24",
+    "dorzeczy",
+    "fly4free",
+    "int_fakty",
+    "int_wydarzenia",
+    "ithardware",
+    "krytyka",
+    "natgeo",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_tech",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1385,6 +4960,43 @@
     "NATO",
     "MON",
     "zbrojenia"
+   ],
+   "feeds": [
+    "defence24",
+    "zbiam"
+   ],
+   "keywords": [
+    "wojsk",
+    "armi",
+    "=NATO",
+    "=MON",
+    "żołnierz",
+    "czołg",
+    "=F-35",
+    "Patriot",
+    "Kosiniak-Kamysz",
+    "obronnoś",
+    "Bezpieczeństwa Narodowego"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "polsat_swiat",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1399,6 +5011,49 @@
     "papież",
     "Watykan",
     "Kościół katolicki"
+   ],
+   "feeds": [],
+   "keywords": [
+    "Kościół",
+    "Kościoła",
+    "Kościele",
+    "Kościołem",
+    "kościeln",
+    "papież",
+    "papieża",
+    "papieżem",
+    "Watykan",
+    "biskup",
+    "arcybiskup",
+    "ksiądz",
+    "księdza",
+    "księża",
+    "duchown",
+    "Episkopat",
+    "Leon XIV",
+    "parafi",
+    "pielgrzym"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "historia",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tvn_warszawa",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1413,6 +5068,36 @@
     "Berlin",
     "Bundestag",
     "Deutschland"
+   ],
+   "feeds": [],
+   "keywords": [
+    "Niemc",
+    "niemieck",
+    "=Berlin",
+    "Bundestag",
+    "=Merz",
+    "=AfD",
+    "Bundeswehr",
+    "=RFN"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1428,6 +5113,34 @@
     "Anglia",
     "Londyn",
     "Brexit"
+   ],
+   "feeds": [],
+   "keywords": [
+    "Wielk Brytan",
+    "brytyjsk",
+    "Londyn",
+    "=Starmer",
+    "Downing Street",
+    "Brytyjczy"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1444,6 +5157,36 @@
     "PKW",
     "kampania",
     "referendum"
+   ],
+   "feeds": [],
+   "keywords": [
+    "sondaż",
+    "~wybory",
+    "~wyborach",
+    "~wyborów",
+    "kampani wyborcz",
+    "=PKW",
+    "frekwencj",
+    "referend"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1460,6 +5203,38 @@
     "Trybunał",
     "wyroki",
     "prawnik"
+   ],
+   "feeds": [],
+   "keywords": [
+    "~sąd",
+    "~sądu",
+    "~sądzie",
+    "sędzi",
+    "Trybunał",
+    "prokurat",
+    "wyrok",
+    "=KRS",
+    "Sąd Najwyższ",
+    "kodeks"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1476,6 +5251,41 @@
     "waloryzacja",
     "trzynastka",
     "seniorzy"
+   ],
+   "feeds": [],
+   "keywords": [
+    "emeryt",
+    "=ZUS",
+    "~renta",
+    "~renty",
+    "waloryzacj",
+    "czternast"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "infosecurity24",
+    "int_biznes",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "money",
+    "newsweek",
+    "oko",
+    "onet",
+    "parkiet",
+    "pb",
+    "polsat_all",
+    "polsat_biznes",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_ekonomia",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1493,6 +5303,43 @@
     "stacje",
     "Orlen",
     "tankowanie"
+   ],
+   "feeds": [],
+   "keywords": [
+    "paliw",
+    "benzyn",
+    "olej napędow",
+    "=LPG",
+    "=e-petrol",
+    "stacj benzynow",
+    "na stacjach"
+   ],
+   "keywordFeeds": [
+    "autoswiat",
+    "dorzeczy",
+    "energetyka24",
+    "int_fakty",
+    "int_moto",
+    "int_wydarzenia",
+    "ithardware",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_ekonomia",
+    "rmf_polska",
+    "rp",
+    "tvn_biznes",
+    "tvn_najnowsze",
+    "tvn_warszawa",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza",
+    "wysokienapiecie"
    ]
   },
   {
@@ -1510,6 +5357,41 @@
     "burze",
     "upał",
     "alerty"
+   ],
+   "feeds": [],
+   "keywords": [
+    "=IMGW",
+    "~pogoda",
+    "~pogody",
+    "~pogodę",
+    "ostrzeżen",
+    "synoptyk",
+    "śnieżyc",
+    "przymrozk",
+    "wichur",
+    "gołoledź",
+    "zamieć",
+    "upał",
+    "opady śniegu"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1523,6 +5405,35 @@
    "aliases": [
     "Lubelszczyzna",
     "lubelskie"
+   ],
+   "feeds": [],
+   "keywords": [
+    "Lublin",
+    "lubelsk"
+   ],
+   "keywordFeeds": [
+    "dorzeczy",
+    "int_fakty",
+    "int_sport",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "polsat_sport",
+    "ps_all",
+    "ps_siatkowka",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "sf_siatkowka",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1540,6 +5451,48 @@
     "TOPR",
     "turystyka górska",
     "Himalaje"
+   ],
+   "feeds": [],
+   "keywords": [
+    "Tatr",
+    "=TOPR",
+    "=GOPR",
+    "schronisk",
+    "Zakopan",
+    "Karkonosz",
+    "Bieszczad",
+    "Giewont",
+    "himalai",
+    "ośmiotysięcz",
+    "Everest",
+    "Annapurn",
+    "~K2"
+   ],
+   "keywordFeeds": [
+    "bankier",
+    "dorzeczy",
+    "int_fakty",
+    "int_film",
+    "int_geekweek",
+    "int_nt",
+    "int_wydarzenia",
+    "int_zielona",
+    "krytyka",
+    "mamstartup",
+    "natgeo",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1555,6 +5508,40 @@
     "Xbox",
     "Office",
     "Copilot"
+   ],
+   "feeds": [],
+   "keywords": [
+    "Microsoft",
+    "Windows",
+    "=Xbox",
+    "Copilot"
+   ],
+   "keywordFeeds": [
+    "antyweb",
+    "cyberdefence24",
+    "dorzeczy",
+    "int_fakty",
+    "int_wydarzenia",
+    "ithardware",
+    "komputerswiat",
+    "krytyka",
+    "mamstartup",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "purepc",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "spidersweb",
+    "tvn_biznes",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   },
   {
@@ -1572,6 +5559,45 @@
     "Prime Video",
     "VOD",
     "SkyShowtime"
+   ],
+   "feeds": [],
+   "keywords": [
+    "Netflix",
+    "=HBO",
+    "HBO Max",
+    "Disney+",
+    "Prime Video",
+    "SkyShowtime",
+    "Canal+",
+    "streaming",
+    "Apple TV"
+   ],
+   "keywordFeeds": [
+    "antyweb",
+    "dorzeczy",
+    "elle",
+    "filmweb",
+    "glamour",
+    "gryonline",
+    "int_fakty",
+    "int_film",
+    "int_wydarzenia",
+    "krytyka",
+    "newsweek",
+    "oko",
+    "onet",
+    "polsat_all",
+    "polsat_polska",
+    "rmf_all",
+    "rmf_polska",
+    "rp",
+    "serialowa",
+    "telepolis",
+    "tvn_najnowsze",
+    "tygodnik",
+    "wp_wiadomosci",
+    "wprost",
+    "wyborcza"
    ]
   }
  ]
