@@ -3,6 +3,7 @@ import SwiftUI
 /// Tablica: ok. 20% zegar, 20% pogoda, 60% trzy bloki wiadomości. Na szerokim polu (iPad,
 /// widget „bardzo duży”, poziomo) te same proporcje układają się w kolumny.
 struct BoardView: View {
+    /// `compact` = średni widget: tylko zegar i pogoda (wiadomości byłyby nieczytelne).
     enum Density { case full, compact }
 
     let snapshot: BoardSnapshot
@@ -28,7 +29,14 @@ struct BoardView: View {
             let wide = geo.size.width > geo.size.height * 1.3
             let pad = max(10, min(geo.size.width, geo.size.height) * 0.04)
             Group {
-                if wide {
+                if density == .compact {
+                    HStack(spacing: 0) {
+                        clock(width: geo.size.width * 0.5 - pad, height: geo.size.height - pad * 2)
+                            .frame(width: geo.size.width * 0.5 - pad)
+                        rule(vertical: true)
+                        weather(width: geo.size.width * 0.5 - pad - 14, height: geo.size.height - pad * 2)
+                    }
+                } else if wide {
                     HStack(spacing: 0) {
                         clock(width: geo.size.width * 0.25 - pad, height: geo.size.height - pad * 2)
                             .frame(width: geo.size.width * 0.25 - pad)
@@ -165,9 +173,7 @@ struct BoardView: View {
     // MARK: Wiadomości
 
     private func news(width: CGFloat, height: CGFloat) -> some View {
-        let shown: [String] = density == .compact
-            ? [topics[Int(floor(date.timeIntervalSince1970 / 3600)) % max(topics.count, 1)]]
-            : topics
+        let shown = topics
         let blockHeight = (height - CGFloat(shown.count - 1) * 9) / CGFloat(max(shown.count, 1))
         return VStack(spacing: 0) {
             ForEach(Array(shown.enumerated()), id: \.offset) { index, topic in
