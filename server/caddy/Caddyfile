@@ -13,11 +13,7 @@
 	}
 	encode zstd gzip
 
-	# Codziennik — tylko API z kluczem; nic poza /v1/ nie jest wystawione
-	handle /codziennik/v1/* {
-		uri strip_prefix /codziennik
-		reverse_proxy codziennik-api:8000
-	}
+	# Nic nie jest wystawione (codziennik pobiera RSS w aplikacji, bez serwera).
 	handle {
 		respond 404
 	}

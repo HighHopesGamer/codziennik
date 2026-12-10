@@ -17,7 +17,7 @@ Ogólne zasady (wygląd, języki, wydania, ASC) są w `~/.claude/CLAUDE.md`. Tu 
   `python3 -m app.app_catalog SNAPSHOT.json ../Shared/Topics.json ../docs/catalog.json`
   (SNAPSHOT = zrzut wpisów do wyboru kanałów słów kluczowych; `-` zostawia poprzednie). Zmiana w `docs/catalog.json` dociera do aplikacji bez aktualizacji w App Store.
 - Kanały muszą być https bez przekierowań na http (ATS) – sprawdź `curl -sIL`.
-- Stary serwer (`server/` → `ubuntuserver:~/apps/codziennik`, Caddy `https://78.9.239.191/codziennik/v1/*`) obsługuje tylko buildy 1–5; do wyłączenia, gdy nikt ich nie używa.
+- Serwer usunięty 2026-12-10 (kontener i trasa w Caddy). `server/` zawiera już tylko katalog (`app/catalog.py`, `app/app_catalog.py`) i wzorcowy kod Pythona (`news.py`, `text.py`). `server/caddy/` → `ubuntuserver:~/apps/caddy` (obecnie wszystko 404).
 
 ## Strony
 - `docs/privacy.html` i `docs/support.html` – adresy wpisane w ASC, nie zmieniaj nazw.

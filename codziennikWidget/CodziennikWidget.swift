@@ -43,13 +43,12 @@ struct BoardProvider: TimelineProvider {
 struct CodziennikWidgetView: View {
     let entry: BoardEntry
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.widgetFamily) private var family
 
     var body: some View {
         let dark = AppearanceMode.current.isDark(systemIsDark: colorScheme == .dark)
         let style = BoardStyle(palette: .current, type: .current, visual: .current, dark: dark)
         BoardView(snapshot: entry.snapshot, date: entry.date, topics: entry.topics, style: style,
-                  density: family == .systemMedium ? .compact : .full,
+                  density: .full,
                   link: { DeepLink.article($0) })
             .containerBackground(for: .widget) { style.paper }
             .environment(\.colorScheme, dark ? .dark : .light)
@@ -65,7 +64,7 @@ struct CodziennikWidget: Widget {
         }
         .configurationDisplayName(L10n.tr("widget.name"))
         .description(L10n.tr("widget.description"))
-        .supportedFamilies([.systemLarge, .systemExtraLarge, .systemMedium])
+        .supportedFamilies([.systemLarge, .systemExtraLarge])  // tylko duży (na iPadzie także bardzo duży)
         .contentMarginsDisabled()
     }
 }
