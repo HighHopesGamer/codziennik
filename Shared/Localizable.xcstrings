@@ -352,19 +352,19 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatisch (Telefonsprache)"
+            "value": "Automatisch"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatic (phone language)"
+            "value": "Automatic"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatyczny (język telefonu)"
+            "value": "Automatyczny"
           }
         }
       }
