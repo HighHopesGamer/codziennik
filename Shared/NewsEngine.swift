@@ -17,6 +17,13 @@ nonisolated enum NewsEngine {
     static let maxAge: TimeInterval = 7 * 24 * 3600    // starsze wpisy pomijamy
     static let maxPerSource = 2                        // różnorodność: najwyżej tyle wpisów z jednego serwisu
     static let itemsPerTopic = 8
+    #if WIDGET_EXTENSION
+    static let parallelFeeds = 3
+    static let fetchPageDescriptions = false
+    #else
+    static let parallelFeeds = 6
+    static let fetchPageDescriptions = true
+    #endif
     static let enrichPerTopic = 4                      // ilu pierwszym wpisom bez opisu szukamy opisu na stronie
     static let userAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS like Mac OS X) codziennik/1.0 (czytnik RSS)"
 
@@ -131,7 +138,7 @@ nonisolated enum NewsEngine {
                     return entries(feedID: id, data: data, catalog: catalog, now: t)
                 }
             }
-            for _ in 0..<6 { addNext() }
+            for _ in 0..<parallelFeeds { addNext() }
             for await result in group {
                 if let result { pool += result; succeeded += 1 }
                 addNext()
@@ -142,7 +149,8 @@ nonisolated enum NewsEngine {
 
         var selected: [String: [FeedEntry]] = [:]
         for topic in topics { selected[topic.id] = select(topic: topic, pool: pool, now: t) }
-        await DescriptionStore.fill(&selected, perTopic: enrichPerTopic, session: session, now: t)
+        // Widget ma mało pamięci i czasu: opisy ze stron doczytuje tylko aplikacja (widget korzysta z jej pamięci podręcznej).
+        await DescriptionStore.fill(&selected, perTopic: fetchPageDescriptions ? enrichPerTopic : 0, session: session, now: t)
         return selected.mapValues { $0.map {
             NewsItem(title: $0.title, summary: $0.summary, source: $0.source, url: $0.url, published: $0.published)
         } }

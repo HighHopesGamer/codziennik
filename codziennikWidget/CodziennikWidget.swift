@@ -22,21 +22,45 @@ struct BoardProvider: TimelineProvider {
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<BoardEntry>) -> Void) {
+        // System daje rozszerzeniu widgetu mało czasu. Jeśli pobieranie trwa dłużej niż `deadline`,
+        // pokazujemy ostatnie zapisane dane (zapisuje je też aplikacja), a pobieranie kończy się w tle.
+        let once = OnceCompletion(completion)
         Task {
             let snapshot = await SnapshotStore.refresh(location: LocationProvider())
-            let topics = BoardSettings.topics
-            let now = Date.now
-            let calendar = Calendar.current
-            let nextHour = calendar.nextDate(after: now, matching: DateComponents(minute: 0, second: 0),
-                                             matchingPolicy: .nextTime) ?? now.addingTimeInterval(3600)
-            // Wpis teraz + kolejne pełne godziny (rotacja wiadomości), nowe dane co godzinę.
-            var entries = [BoardEntry(date: now, snapshot: snapshot, topics: topics)]
-            for h in 0..<3 {
-                entries.append(BoardEntry(date: nextHour.addingTimeInterval(Double(h) * 3600),
-                                          snapshot: snapshot, topics: topics))
-            }
-            completion(Timeline(entries: entries, policy: .after(nextHour.addingTimeInterval(60))))
+            once.fire(Self.timeline(snapshot, retrySoon: false))
         }
+        Task {
+            try? await Task.sleep(for: .seconds(Self.deadline))
+            once.fire(Self.timeline(SnapshotStore.load(), retrySoon: true))
+        }
+    }
+
+    static let deadline: Double = 10
+
+    static func timeline(_ snapshot: BoardSnapshot, retrySoon: Bool, now: Date = .now) -> Timeline<BoardEntry> {
+        let topics = BoardSettings.topics
+        let nextHour = Calendar.current.nextDate(after: now, matching: DateComponents(minute: 0, second: 0),
+                                                 matchingPolicy: .nextTime) ?? now.addingTimeInterval(3600)
+        // Wpis teraz + kolejne pełne godziny (rotacja wiadomości), nowe dane co godzinę.
+        var entries = [BoardEntry(date: now, snapshot: snapshot, topics: topics)]
+        for h in 0..<3 {
+            entries.append(BoardEntry(date: nextHour.addingTimeInterval(Double(h) * 3600),
+                                      snapshot: snapshot, topics: topics))
+        }
+        // Po przekroczeniu czasu próbujemy ponownie za kwadrans (dane z tła będą już zapisane).
+        let next = retrySoon ? min(now.addingTimeInterval(15 * 60), nextHour) : nextHour.addingTimeInterval(60)
+        return Timeline(entries: entries, policy: .after(next))
+    }
+}
+
+/// Wywołuje completion dokładnie raz (wygrywa pierwszy: pobranie albo limit czasu).
+private final class OnceCompletion: @unchecked Sendable {
+    private let lock = NSLock()
+    private var completion: ((Timeline<BoardEntry>) -> Void)?
+    init(_ completion: @escaping (Timeline<BoardEntry>) -> Void) { self.completion = completion }
+    func fire(_ timeline: Timeline<BoardEntry>) {
+        let c: ((Timeline<BoardEntry>) -> Void)? = lock.withLock { defer { completion = nil }; return completion }
+        c?(timeline)
     }
 }
 
