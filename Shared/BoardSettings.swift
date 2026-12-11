@@ -14,6 +14,36 @@ nonisolated struct WeatherPlace: Codable, Hashable, Sendable {
     static let warsaw = WeatherPlace(name: "Warszawa", latitude: 52.23, longitude: 21.01)
 }
 
+/// Układ dużego widgetu i tablicy w aplikacji.
+nonisolated enum BoardLayout: String, CaseIterable, Identifiable, Sendable {
+    /// Zegar + pogoda + 3 wiadomości.
+    case clockWeather
+    /// Pogoda + 4 wiadomości.
+    case weather
+    /// 5 wiadomości.
+    case news
+
+    var id: String { rawValue }
+    static let storageKey = "boardLayout"
+
+    var newsCount: Int {
+        switch self {
+        case .clockWeather: 3
+        case .weather: 4
+        case .news: 5
+        }
+    }
+    var showsClock: Bool { self == .clockWeather }
+    var showsWeather: Bool { self != .news }
+
+    var title: String { L10n.tr("layout.\(rawValue)") }
+
+    static var current: BoardLayout {
+        get { AppGroup.defaults.string(forKey: storageKey).flatMap(BoardLayout.init(rawValue:)) ?? .clockWeather }
+        set { AppGroup.defaults.set(newValue.rawValue, forKey: storageKey) }
+    }
+}
+
 /// Ustawienia treści tablicy (tematy, pogoda) zapisane w App Group – wspólne dla aplikacji i widgetu.
 nonisolated enum BoardSettings {
     static let topicsKey = "topics"
@@ -21,7 +51,9 @@ nonisolated enum BoardSettings {
     static let manualPlaceKey = "manualPlace"
     static let lastLocationKey = "lastLocation"
 
+    /// Domyślna liczba tematów (układ z zegarem) i maksymalna (układ „5 wiadomości”).
     static let slotCount = 3
+    static let maxSlots = 5
     static let storyOffsetKey = "storyOffset"
     static let onboardedKey = "onboarded"
 
@@ -37,20 +69,27 @@ nonisolated enum BoardSettings {
         set { AppGroup.defaults.set(newValue, forKey: onboardedKey) }
     }
     static let defaultTopics = ["najwazniejsze", "technologie", "sport"]
+    /// Uzupełnienie do pięciu tematów, gdy użytkownik wybierze układ z większą liczbą wiadomości.
+    static let extraDefaultTopics = ["polityka-swiatowa", "gospodarka"]
 
-    /// Trzy wybrane tematy (zawsze dokładnie 3, poprawne identyfikatory, bez powtórzeń).
-    static var topics: [String] {
-        get { normalized(AppGroup.defaults.stringArray(forKey: topicsKey) ?? defaultTopics) }
-        set { AppGroup.defaults.set(normalized(newValue), forKey: topicsKey) }
+    /// Wszystkie zapamiętane tematy (zawsze dokładnie 5). Układ pokazuje pierwsze `newsCount`,
+    /// więc po powrocie do układu z mniejszą liczbą wiadomości wybór się nie gubi.
+    static var allTopics: [String] {
+        get { normalized(AppGroup.defaults.stringArray(forKey: topicsKey) ?? defaultTopics, count: maxSlots) }
+        set { AppGroup.defaults.set(normalized(newValue, count: maxSlots), forKey: topicsKey) }
     }
 
-    static func normalized(_ ids: [String], catalog: TopicCatalog = .shared) -> [String] {
+    /// Tematy widoczne w bieżącym układzie.
+    static var topics: [String] { Array(allTopics.prefix(BoardLayout.current.newsCount)) }
+
+    static func normalized(_ ids: [String], count: Int = slotCount, catalog: TopicCatalog = .shared) -> [String] {
         var result: [String] = []
         for id in ids where catalog.topic(id) != nil && !result.contains(id) {
             result.append(id)
-            if result.count == slotCount { break }
+            if result.count == count { break }
         }
-        for id in defaultTopics + catalog.topics.map(\.id) where result.count < slotCount && !result.contains(id) {
+        let fill = defaultTopics + extraDefaultTopics + catalog.topics.map(\.id)
+        for id in fill where result.count < count && !result.contains(id) {
             result.append(id)
         }
         return result
@@ -83,5 +122,15 @@ nonisolated enum BoardSettings {
         } else {
             AppGroup.defaults.removeObject(forKey: key)
         }
+    }
+}
+
+/// Pełne minuty po `date` – wpisy osi czasu widgetu, żeby zegar zmieniał się co minutę.
+nonisolated enum ClockSchedule {
+    static func minuteDates(after date: Date, count: Int, calendar: Calendar = .current) -> [Date] {
+        guard count > 0 else { return [] }
+        let first = calendar.nextDate(after: date, matching: DateComponents(second: 0),
+                                      matchingPolicy: .nextTime) ?? date.addingTimeInterval(60)
+        return (0..<count).map { first.addingTimeInterval(Double($0) * 60) }
     }
 }

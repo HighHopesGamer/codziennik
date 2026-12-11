@@ -11,15 +11,25 @@ struct BoardView: View {
     let topics: [String]
     let style: BoardStyle
     var density: Density = .full
+    /// Układ: zegar + pogoda + 3 wiadomości, pogoda + 4 albo 5 wiadomości.
+    var layout: BoardLayout = .current
     /// Dokąd prowadzi stuknięcie w wiadomość (widget: deep link do aplikacji).
     var link: (NewsItem) -> URL? = { URL(string: $0.url) }
-    /// Zegar sam się aktualizuje (widget) – inaczej pokazujemy `date`.
+    /// Nieużywane (zegar zawsze pokazuje `date`); zostawione dla zgodności wywołań.
     var liveClock = true
     /// Przesunięcie rotacji (przycisk ↻ w aplikacji), wspólne z widgetem.
     var offset: Int = BoardSettings.storyOffset
 
     /// Udziały wysokości w układzie pionowym: zegar, pogoda, wiadomości.
     static let verticalShares: (clock: CGFloat, weather: CGFloat, news: CGFloat) = (0.2, 0.2, 0.6)
+
+    static func shares(_ layout: BoardLayout) -> (clock: CGFloat, weather: CGFloat, news: CGFloat) {
+        switch layout {
+        case .clockWeather: verticalShares
+        case .weather: (0, 0.2, 0.8)
+        case .news: (0, 0, 1)
+        }
+    }
 
     private var languageCode: String { L10n.code }
     private var locale: Locale { L10n.locale }
@@ -37,27 +47,25 @@ struct BoardView: View {
                         weather(width: geo.size.width * 0.5 - pad - 14, height: geo.size.height - pad * 2)
                     }
                 } else if wide {
-                    HStack(spacing: 0) {
-                        clock(width: geo.size.width * 0.25 - pad, height: geo.size.height - pad * 2)
-                            .frame(width: geo.size.width * 0.25 - pad)
-                        rule(vertical: true)
-                        weather(width: geo.size.width * 0.25 - pad, height: geo.size.height - pad * 2)
-                            .frame(width: geo.size.width * 0.25 - pad)
-                        rule(vertical: true)
-                        news(width: geo.size.width * 0.5 - pad, height: geo.size.height - pad * 2)
-                    }
+                    wideLayout(size: geo.size, pad: pad)
                 } else {
                     // Dodatkowy margines na dole, żeby ostatnia wiadomość nie dotykała krawędzi.
                     let h = geo.size.height - pad * 2.6
-                    let share = Self.verticalShares
+                    let share = Self.shares(layout)
+                    let w = geo.size.width - pad * 2
                     VStack(spacing: 0) {
-                        clock(width: geo.size.width - pad * 2, height: h * share.clock)
-                            .frame(height: h * share.clock)
-                        weather(width: geo.size.width - pad * 2, height: h * share.weather)
-                            .frame(height: h * share.weather)
-                        rule(vertical: false)
-                        news(width: geo.size.width - pad * 2, height: h * share.news - 9)
-                            .frame(height: h * share.news - 9)
+                        if layout.showsClock {
+                            clock(width: w, height: h * share.clock)
+                                .frame(height: h * share.clock)
+                        }
+                        if layout.showsWeather {
+                            weather(width: w, height: h * share.weather)
+                                .frame(height: h * share.weather)
+                            rule(vertical: false)
+                        }
+                        let newsHeight = h * share.news - (layout.showsWeather ? 9 : 0)
+                        news(width: w, height: newsHeight)
+                            .frame(height: newsHeight)
                     }
                     .padding(.bottom, pad * 0.6)
                 }
@@ -66,6 +74,33 @@ struct BoardView: View {
         }
         .foregroundStyle(style.ink)
         .environment(\.locale, locale)
+    }
+
+    /// Szerokie pole (iPad, „bardzo duży” widget, poziomo): segmenty w kolumnach.
+    @ViewBuilder
+    private func wideLayout(size: CGSize, pad: CGFloat) -> some View {
+        let h = size.height - pad * 2
+        switch layout {
+        case .clockWeather:
+            HStack(spacing: 0) {
+                clock(width: size.width * 0.25 - pad, height: h)
+                    .frame(width: size.width * 0.25 - pad)
+                rule(vertical: true)
+                weather(width: size.width * 0.25 - pad, height: h)
+                    .frame(width: size.width * 0.25 - pad)
+                rule(vertical: true)
+                news(width: size.width * 0.5 - pad, height: h)
+            }
+        case .weather:
+            HStack(spacing: 0) {
+                weather(width: size.width * 0.3 - pad, height: h)
+                    .frame(width: size.width * 0.3 - pad)
+                rule(vertical: true)
+                news(width: size.width * 0.7 - pad - 14, height: h)
+            }
+        case .news:
+            news(width: size.width - pad * 2, height: h)
+        }
     }
 
     /// Odstęp między segmentami (bez linii – czysty, minimalistyczny układ).
@@ -80,13 +115,8 @@ struct BoardView: View {
     private func clock(width: CGFloat, height: CGFloat) -> some View {
         let size = max(18, min(height * 0.66, width * (density == .compact ? 0.3 : 0.26)))
         return VStack(spacing: height * 0.02) {
-            Group {
-                if liveClock {
-                    Text(date, style: .time)
-                } else {
-                    Text(date.formatted(.dateTime.hour().minute().locale(locale)))
-                }
-            }
+            // Widget dostaje osobny wpis na każdą minutę, aplikacja – TimelineView, więc wystarczy zwykły tekst.
+            Text(date.formatted(.dateTime.hour().minute().locale(locale)))
             .font(style.type.font(size: size, weight: style.clockWeight))
             .monospacedDigit()
             .minimumScaleFactor(0.4)

@@ -62,6 +62,48 @@ struct BoardSettingsTests {
         #expect(BoardSettings.normalized(["usa", "azja", "tenis", "szachy"]) == ["usa", "azja", "tenis"])
     }
 
+    @Test func normalizedFillsFiveSlots() {
+        let result = BoardSettings.normalized(["kolarstwo"], count: BoardSettings.maxSlots)
+        #expect(result.count == 5)
+        #expect(result.first == "kolarstwo")
+        #expect(Set(result).count == 5)
+        #expect(BoardSettings.normalized([], count: 5) == BoardSettings.defaultTopics + BoardSettings.extraDefaultTopics)
+    }
+
+    @Test func layoutsShowThreeFourOrFiveTopics() {
+        #expect(BoardLayout.clockWeather.newsCount == 3)
+        #expect(BoardLayout.weather.newsCount == 4)
+        #expect(BoardLayout.news.newsCount == 5)
+        #expect(BoardLayout.clockWeather.showsClock && BoardLayout.clockWeather.showsWeather)
+        #expect(!BoardLayout.weather.showsClock && BoardLayout.weather.showsWeather)
+        #expect(!BoardLayout.news.showsClock && !BoardLayout.news.showsWeather)
+        for layout in BoardLayout.allCases {
+            let s = BoardView.shares(layout)
+            #expect(abs(s.clock + s.weather + s.news - 1) < 0.001)
+        }
+    }
+
+    @Test func layoutTitlesAreTranslated() {
+        for layout in BoardLayout.allCases {
+            for lang in ["pl", "en", "de"] {
+                let t = L10n.tr("layout.\(layout.rawValue)", lang: lang)
+                #expect(!t.isEmpty && !t.hasPrefix("layout."))
+            }
+        }
+    }
+
+    @Test func clockGetsAnEntryEveryFullMinute() {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "Europe/Warsaw")!
+        let now = cal.date(from: DateComponents(year: 2026, month: 12, day: 11, hour: 7, minute: 31, second: 20))!
+        let dates = ClockSchedule.minuteDates(after: now, count: 180, calendar: cal)
+        #expect(dates.count == 180)
+        #expect(cal.component(.minute, from: dates[0]) == 32)
+        #expect(cal.component(.second, from: dates[0]) == 0)
+        #expect(zip(dates, dates.dropFirst()).allSatisfy { $1.timeIntervalSince($0) == 60 })
+        #expect(dates.last!.timeIntervalSince(now) > 2.9 * 3600)
+    }
+
     @Test func placeIsRoundedToAboutOneKilometre() {
         let p = WeatherPlace(name: "X", latitude: 52.229676, longitude: 21.012229).rounded
         #expect(p.latitude == 52.23)

@@ -93,6 +93,29 @@
         }
       }
     },
+    "config.layout": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layout"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layout"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Układ"
+          }
+        }
+      }
+    },
     "config.topics": {
       "extractionState": "manual",
       "localizations": {
@@ -122,19 +145,19 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wähle drei aus über 100 Themen. Die Meldungen polnischer Nachrichtenseiten wechseln stündlich; der Aktualisieren-Pfeil oben zeigt sofort andere."
+            "value": "Wähle Themen aus über 100 – wie viele, hängt vom Layout ab. Die Meldungen polnischer Nachrichtenseiten wechseln stündlich; der Aktualisieren-Pfeil oben zeigt sofort andere."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pick three of more than 100 topics. Headlines from Polish news sites change every hour; the refresh arrow at the top shows others right away."
+            "value": "Pick topics from more than 100 – how many depends on the layout. Headlines from Polish news sites change every hour; the refresh arrow at the top shows others right away."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wybierz trzy spośród ponad 100 tematów. Wiadomości z polskich serwisów zmieniają się co godzinę, a strzałka odświeżania u góry od razu pokazuje inne."
+            "value": "Wybierz tematy spośród ponad 100 – ich liczba zależy od układu. Wiadomości z polskich serwisów zmieniają się co godzinę, a strzałka odświeżania u góry od razu pokazuje inne."
           }
         }
       }
@@ -365,6 +388,75 @@
           "stringUnit": {
             "state": "translated",
             "value": "Automatyczny"
+          }
+        }
+      }
+    },
+    "layout.clockWeather": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uhr, Wetter und 3 Themen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clock, weather and 3 topics"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zegar, pogoda i 3 tematy"
+          }
+        }
+      }
+    },
+    "layout.news": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 Themen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 topics"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 tematów"
+          }
+        }
+      }
+    },
+    "layout.weather": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wetter und 4 Themen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather and 4 topics"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pogoda i 4 tematy"
           }
         }
       }
@@ -1895,19 +1987,19 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uhr, Wetter und deine drei Themen im Schreibmaschinenstil."
+            "value": "Uhr, Wetter und deine Themen im Schreibmaschinenstil."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clock, weather and your three topics in a typewriter style."
+            "value": "Clock, weather and your topics in a typewriter style."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zegar, pogoda i trzy Twoje tematy w stylu maszynopisu."
+            "value": "Zegar, pogoda i Twoje tematy w stylu maszynopisu."
           }
         }
       }

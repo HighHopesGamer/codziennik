@@ -13,7 +13,7 @@ struct FullScreenBoard: View {
             style.paper.ignoresSafeArea()
             TimelineView(.everyMinute) { context in
                 BoardView(snapshot: model.snapshot, date: context.date, topics: model.topics, style: style,
-                          liveClock: false, offset: model.storyOffset)
+                          layout: model.layout, liveClock: false, offset: model.storyOffset)
             }
             .contentShape(.rect)
             .onTapGesture { withAnimation { showChrome.toggle() } }

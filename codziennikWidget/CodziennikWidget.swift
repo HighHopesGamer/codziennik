@@ -5,6 +5,7 @@ struct BoardEntry: TimelineEntry {
     let date: Date
     let snapshot: BoardSnapshot
     let topics: [String]
+    var layout: BoardLayout = .current
 }
 
 struct BoardProvider: TimelineProvider {
@@ -37,17 +38,22 @@ struct BoardProvider: TimelineProvider {
 
     static let deadline: Double = 10
 
+    /// Ile minut naprzód przygotowujemy wpisy (zegar). Dłużej niż odstęp odświeżania danych,
+    /// żeby zegar szedł dalej, nawet gdy system spóźni się z odświeżeniem.
+    static let clockHorizonMinutes = 180
+
     static func timeline(_ snapshot: BoardSnapshot, retrySoon: Bool, now: Date = .now) -> Timeline<BoardEntry> {
         let topics = BoardSettings.topics
-        let nextHour = Calendar.current.nextDate(after: now, matching: DateComponents(minute: 0, second: 0),
-                                                 matchingPolicy: .nextTime) ?? now.addingTimeInterval(3600)
-        // Wpis teraz + kolejne pełne godziny (rotacja wiadomości), nowe dane co godzinę.
+        let calendar = Calendar.current
+        let nextHour = calendar.nextDate(after: now, matching: DateComponents(minute: 0, second: 0),
+                                         matchingPolicy: .nextTime) ?? now.addingTimeInterval(3600)
+        // Zegar w widgecie nie tyka sam: system pokazuje gotowe wpisy, więc dajemy jeden na każdą minutę.
+        // Ten sam zrzut danych, zmienia się tylko godzina (i co godzinę rotacja wiadomości).
         var entries = [BoardEntry(date: now, snapshot: snapshot, topics: topics)]
-        for h in 0..<3 {
-            entries.append(BoardEntry(date: nextHour.addingTimeInterval(Double(h) * 3600),
-                                      snapshot: snapshot, topics: topics))
+        for date in ClockSchedule.minuteDates(after: now, count: clockHorizonMinutes, calendar: calendar) {
+            entries.append(BoardEntry(date: date, snapshot: snapshot, topics: topics))
         }
-        // Po przekroczeniu czasu próbujemy ponownie za kwadrans (dane z tła będą już zapisane).
+        // Nowe dane co godzinę; po przekroczeniu czasu próbujemy ponownie za kwadrans.
         let next = retrySoon ? min(now.addingTimeInterval(15 * 60), nextHour) : nextHour.addingTimeInterval(60)
         return Timeline(entries: entries, policy: .after(next))
     }
@@ -74,6 +80,7 @@ struct CodziennikWidgetView: View {
         let style = BoardStyle(palette: .current, type: .current, visual: .current, dark: dark)
         BoardView(snapshot: entry.snapshot, date: entry.date, topics: entry.topics, style: style,
                   density: family == .systemMedium ? .compact : .full,
+                  layout: entry.layout,
                   link: { DeepLink.article($0) })
             .containerBackground(for: .widget) { style.paper }
             .environment(\.colorScheme, dark ? .dark : .light)

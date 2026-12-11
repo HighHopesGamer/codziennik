@@ -6,7 +6,10 @@ import SwiftUI
 @Observable
 final class AppModel {
     var snapshot: BoardSnapshot = SnapshotStore.load()
-    var topics: [String] = BoardSettings.topics
+    /// Wszystkie 5 zapamiętanych tematów; układ pokazuje pierwsze `layout.newsCount`.
+    var allTopics: [String] = BoardSettings.allTopics
+    var layout: BoardLayout = BoardLayout.current
+    var topics: [String] { Array(allTopics.prefix(layout.newsCount)) }
     var useCurrentLocation: Bool = BoardSettings.useCurrentLocation
     var manualPlace: WeatherPlace? = BoardSettings.manualPlace
     var isRefreshing = false
@@ -36,17 +39,25 @@ final class AppModel {
     }
 
     func setTopic(_ id: String, at slot: Int) {
-        var list = topics
+        var list = allTopics
         if let existing = list.firstIndex(of: id) { list.swapAt(existing, slot) } else { list[slot] = id }
-        topics = BoardSettings.normalized(list)
-        BoardSettings.topics = topics
+        allTopics = BoardSettings.normalized(list, count: BoardSettings.maxSlots)
+        BoardSettings.allTopics = allTopics
+        settingsChanged()
+    }
+
+    func setLayout(_ new: BoardLayout) {
+        guard new != layout else { return }
+        layout = new
+        BoardLayout.current = new
+        SnapshotStore.reloadWidgets()
         settingsChanged()
     }
 
     /// Pierwsze uruchomienie: użytkownik wybrał trzy tematy.
     func finishOnboarding(with ids: [String]) {
-        topics = BoardSettings.normalized(ids)
-        BoardSettings.topics = topics
+        allTopics = BoardSettings.normalized(ids + allTopics, count: BoardSettings.maxSlots)
+        BoardSettings.allTopics = allTopics
         BoardSettings.onboarded = true
         needsOnboarding = false
         settingsChanged()

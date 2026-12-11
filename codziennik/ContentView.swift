@@ -33,7 +33,12 @@ struct ContentView: View {
                     header
                     if wide {
                         HStack(alignment: .top, spacing: 20) {
-                            ScrollView { configuration }
+                            ScrollView {
+                                VStack(alignment: .leading, spacing: 22) {
+                                    layoutSection
+                                    configuration
+                                }
+                            }
                                 .frame(width: min(400, geo.size.width * 0.42))
                                 .scrollIndicators(.hidden)
                             preview
@@ -44,6 +49,7 @@ struct ContentView: View {
                     } else {
                         ScrollView {
                             VStack(spacing: 22) {
+                                layoutSection
                                 preview
                                     .frame(height: min(geo.size.width * 1.05, 460))
                                 configuration
@@ -135,7 +141,7 @@ struct ContentView: View {
     private var preview: some View {
         TimelineView(.everyMinute) { context in
             BoardView(snapshot: model.snapshot, date: context.date, topics: model.topics, style: style,
-                      liveClock: false, offset: model.storyOffset)
+                      layout: model.layout, liveClock: false, offset: model.storyOffset)
         }
         .background(style.paper)
         .clipShape(.rect(cornerRadius: 22))
@@ -146,13 +152,22 @@ struct ContentView: View {
         .accessibilityLabel(L10n.tr("preview"))
     }
 
+    // MARK: Układ
+
+    private var layoutSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            sectionTitle(L10n.tr("config.layout"))
+            LayoutPicker(selected: model.layout, style: style) { model.setLayout($0) }
+        }
+    }
+
     // MARK: Konfiguracja
 
     private var configuration: some View {
         VStack(alignment: .leading, spacing: 10) {
             sectionTitle(L10n.tr("config.topics"))
-            ForEach(0..<BoardSettings.slotCount, id: \.self) { slot in
-                let topic = TopicCatalog.shared.topic(model.topics[slot])
+            ForEach(0..<model.layout.newsCount, id: \.self) { slot in
+                let topic = TopicCatalog.shared.topic(model.allTopics[slot])
                 row(number: "\(slot + 1).", title: topic?.title ?? "—",
                     subtitle: topic.flatMap { t in
                         TopicCatalog.shared.categories.first { $0.id == t.category }?.title
