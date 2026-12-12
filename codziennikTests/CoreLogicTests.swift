@@ -104,6 +104,23 @@ struct BoardSettingsTests {
         #expect(dates.last!.timeIntervalSince(now) > 2.9 * 3600)
     }
 
+    @Test func timelineStaysSmallEnoughForWidgetKit() {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "Europe/Warsaw")!
+        let now = cal.date(from: DateComponents(year: 2026, month: 12, day: 12, hour: 8, minute: 1, second: 5))!
+        // 180 wpisów z pełną tablicą przekraczało limit archiwum (puste kreski w trybie bezbarwnym).
+        let clock = ClockSchedule.entryDates(after: now, showsClock: true, calendar: cal)
+        #expect(clock.count <= 90)
+        // Zapas ponad cogodzinne odświeżanie danych, żeby zegar nie stanął.
+        #expect(clock.last!.timeIntervalSince(now) > 75 * 60)
+
+        // Układy bez zegara: co kwadrans, razem z pełną godziną (rotacja wiadomości).
+        let noClock = ClockSchedule.entryDates(after: now, showsClock: false, calendar: cal)
+        #expect(noClock.count == 12)
+        #expect(noClock.allSatisfy { cal.component(.minute, from: $0) % 15 == 0 })
+        #expect(noClock.contains { cal.component(.minute, from: $0) == 0 })
+    }
+
     @Test func placeIsRoundedToAboutOneKilometre() {
         let p = WeatherPlace(name: "X", latitude: 52.229676, longitude: 21.012229).rounded
         #expect(p.latitude == 52.23)

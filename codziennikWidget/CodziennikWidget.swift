@@ -26,33 +26,29 @@ struct BoardProvider: TimelineProvider {
         // System daje rozszerzeniu widgetu mało czasu. Jeśli pobieranie trwa dłużej niż `deadline`,
         // pokazujemy ostatnie zapisane dane (zapisuje je też aplikacja), a pobieranie kończy się w tle.
         let once = OnceCompletion(completion)
+        let showsClock = context.family == .systemMedium || BoardLayout.current.showsClock
         Task {
             let snapshot = await SnapshotStore.refresh(location: LocationProvider())
-            once.fire(Self.timeline(snapshot, retrySoon: false))
+            once.fire(Self.timeline(snapshot, retrySoon: false, showsClock: showsClock))
         }
         Task {
             try? await Task.sleep(for: .seconds(Self.deadline))
-            once.fire(Self.timeline(SnapshotStore.load(), retrySoon: true))
+            once.fire(Self.timeline(SnapshotStore.load(), retrySoon: true, showsClock: showsClock))
         }
     }
 
     static let deadline: Double = 10
 
-    /// Ile minut naprzód przygotowujemy wpisy (zegar). Dłużej niż odstęp odświeżania danych,
-    /// żeby zegar szedł dalej, nawet gdy system spóźni się z odświeżeniem.
-    static let clockHorizonMinutes = 180
-
-    static func timeline(_ snapshot: BoardSnapshot, retrySoon: Bool, now: Date = .now) -> Timeline<BoardEntry> {
+    static func timeline(_ snapshot: BoardSnapshot, retrySoon: Bool, showsClock: Bool,
+                         now: Date = .now) -> Timeline<BoardEntry> {
         let topics = BoardSettings.topics
         let calendar = Calendar.current
         let nextHour = calendar.nextDate(after: now, matching: DateComponents(minute: 0, second: 0),
                                          matchingPolicy: .nextTime) ?? now.addingTimeInterval(3600)
         // Zegar w widgecie nie tyka sam: system pokazuje gotowe wpisy, więc dajemy jeden na każdą minutę.
         // Ten sam zrzut danych, zmienia się tylko godzina (i co godzinę rotacja wiadomości).
-        var entries = [BoardEntry(date: now, snapshot: snapshot, topics: topics)]
-        for date in ClockSchedule.minuteDates(after: now, count: clockHorizonMinutes, calendar: calendar) {
-            entries.append(BoardEntry(date: date, snapshot: snapshot, topics: topics))
-        }
+        let entries = ([now] + ClockSchedule.entryDates(after: now, showsClock: showsClock, calendar: calendar))
+            .map { BoardEntry(date: $0, snapshot: snapshot, topics: topics) }
         // Nowe dane co godzinę; po przekroczeniu czasu próbujemy ponownie za kwadrans.
         let next = retrySoon ? min(now.addingTimeInterval(15 * 60), nextHour) : nextHour.addingTimeInterval(60)
         return Timeline(entries: entries, policy: .after(next))

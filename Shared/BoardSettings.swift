@@ -127,6 +127,19 @@ nonisolated enum BoardSettings {
 
 /// Pełne minuty po `date` – wpisy osi czasu widgetu, żeby zegar zmieniał się co minutę.
 nonisolated enum ClockSchedule {
+    /// Ile minut naprzód przygotowujemy wpisy z zegarem. Dane odświeżamy co godzinę, reszta to zapas.
+    /// Nie zwiększać bez pomiaru: system odrzuca za duże archiwum osi czasu („too large timeline archive”)
+    /// i zamiast treści zostają szare kreski. Tak było przy 180 wpisach w trybie bezbarwnym (12 MB).
+    static let clockMinutes = 90
+    /// Bez zegara wystarczy wpis co kwadrans (wiek wiadomości, rotacja o pełnej godzinie).
+    static let quarterHours = 12
+
+    static func entryDates(after date: Date, showsClock: Bool, calendar: Calendar = .current) -> [Date] {
+        if showsClock { return minuteDates(after: date, count: clockMinutes, calendar: calendar) }
+        return minuteDates(after: date, count: quarterHours * 15, calendar: calendar)
+            .filter { calendar.component(.minute, from: $0) % 15 == 0 }
+    }
+
     static func minuteDates(after date: Date, count: Int, calendar: Calendar = .current) -> [Date] {
         guard count > 0 else { return [] }
         let first = calendar.nextDate(after: date, matching: DateComponents(second: 0),
