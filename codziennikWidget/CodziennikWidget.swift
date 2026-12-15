@@ -77,7 +77,9 @@ struct CodziennikWidgetView: View {
         BoardView(snapshot: entry.snapshot, date: entry.date, topics: entry.topics, style: style,
                   density: family == .systemMedium ? .compact : .full,
                   layout: entry.layout,
-                  link: { DeepLink.article($0) })
+                  link: { DeepLink.article($0) },
+                  clockLink: DeepLink.SystemApp.clock.link,
+                  weatherLink: DeepLink.SystemApp.weather.link)
             .containerBackground(for: .widget) { style.paper }
             .environment(\.colorScheme, dark ? .dark : .light)
     }

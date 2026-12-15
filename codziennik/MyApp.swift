@@ -7,8 +7,8 @@ import SwiftUI
         WindowGroup {
             ContentView()
                 .onOpenURL { url in
-                    // Stuknięcie w wiadomość na widgecie: otwieramy artykuł w Safari.
-                    if let article = DeepLink.articleURL(from: url) { openURL(article) }
+                    // Stuknięcie na widgecie: wiadomość otwiera Safari, zegar – Zegar, pogoda – Pogodę.
+                    if let target = DeepLink.target(from: url) { openURL(target) }
                 }
         }
     }

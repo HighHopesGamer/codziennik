@@ -110,7 +110,7 @@ struct BoardSettingsTests {
         let now = cal.date(from: DateComponents(year: 2026, month: 12, day: 12, hour: 8, minute: 1, second: 5))!
         // 180 wpisów z pełną tablicą przekraczało limit archiwum (puste kreski w trybie bezbarwnym).
         let clock = ClockSchedule.entryDates(after: now, showsClock: true, calendar: cal)
-        #expect(clock.count <= 90)
+        #expect(clock.count <= 80)
         // Zapas ponad cogodzinne odświeżanie danych, żeby zegar nie stanął.
         #expect(clock.last!.timeIntervalSince(now) > 75 * 60)
 
@@ -240,6 +240,16 @@ struct NetworkingTests {
         let link = try #require(DeepLink.article(item))
         #expect(link.scheme == "codziennik")
         #expect(DeepLink.articleURL(from: link)?.absoluteString == URL(string: item.url)?.absoluteString)
+    }
+
+    @Test func clockAndWeatherOpenAppleApps() {
+        #expect(DeepLink.SystemApp.clock.link.absoluteString == "codziennik://clock")
+        #expect(DeepLink.SystemApp.weather.link.absoluteString == "codziennik://weather")
+        #expect(DeepLink.target(from: DeepLink.SystemApp.clock.link)?.scheme == "clock-alarm")
+        #expect(DeepLink.target(from: DeepLink.SystemApp.weather.link)?.scheme == "weather")
+        #expect(DeepLink.target(from: URL(string: "codziennik://settings")!) == nil)
+        #expect(DeepLink.target(from: URL(string: "other://clock")!) == nil)
+        #expect(DeepLink.target(from: URL(string: "codziennik://article?u=https://a.pl/x")!)?.absoluteString == "https://a.pl/x")
     }
 
     @Test func deepLinkRejectsNonWebTargets() {

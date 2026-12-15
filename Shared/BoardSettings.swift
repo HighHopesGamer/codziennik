@@ -130,7 +130,7 @@ nonisolated enum ClockSchedule {
     /// Ile minut naprzód przygotowujemy wpisy z zegarem. Dane odświeżamy co godzinę, reszta to zapas.
     /// Nie zwiększać bez pomiaru: system odrzuca za duże archiwum osi czasu („too large timeline archive”)
     /// i zamiast treści zostają szare kreski. Tak było przy 180 wpisach w trybie bezbarwnym (12 MB).
-    static let clockMinutes = 90
+    static let clockMinutes = 80
     /// Bez zegara wystarczy wpis co kwadrans (wiek wiadomości, rotacja o pełnej godzinie).
     static let quarterHours = 12
 

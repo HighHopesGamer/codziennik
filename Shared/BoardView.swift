@@ -15,6 +15,9 @@ struct BoardView: View {
     var layout: BoardLayout = .current
     /// Dokąd prowadzi stuknięcie w wiadomość (widget: deep link do aplikacji).
     var link: (NewsItem) -> URL? = { URL(string: $0.url) }
+    /// Dokąd prowadzi stuknięcie w zegar i pogodę (tylko widget; w aplikacji bez linków).
+    var clockLink: URL?
+    var weatherLink: URL?
     /// Nieużywane (zegar zawsze pokazuje `date`); zostawione dla zgodności wywołań.
     var liveClock = true
     /// Przesunięcie rotacji (przycisk ↻ w aplikacji), wspólne z widgetem.
@@ -112,7 +115,25 @@ struct BoardView: View {
 
     // MARK: Zegar
 
+    @ViewBuilder
+    private func linked(_ url: URL?, @ViewBuilder content: () -> some View) -> some View {
+        if let url {
+            Link(destination: url) { content().contentShape(.rect) }
+                .buttonStyle(.plain)
+        } else {
+            content()
+        }
+    }
+
     private func clock(width: CGFloat, height: CGFloat) -> some View {
+        linked(clockLink) { clockContent(width: width, height: height) }
+    }
+
+    private func weather(width: CGFloat, height: CGFloat) -> some View {
+        linked(weatherLink) { weatherContent(width: width, height: height) }
+    }
+
+    private func clockContent(width: CGFloat, height: CGFloat) -> some View {
         let size = max(18, min(height * 0.66, width * (density == .compact ? 0.3 : 0.26)))
         return VStack(spacing: height * 0.02) {
             // Widget dostaje osobny wpis na każdą minutę, aplikacja – TimelineView, więc wystarczy zwykły tekst.
@@ -136,7 +157,7 @@ struct BoardView: View {
     // MARK: Pogoda
 
     @ViewBuilder
-    private func weather(width: CGFloat, height: CGFloat) -> some View {
+    private func weatherContent(width: CGFloat, height: CGFloat) -> some View {
         if let w = snapshot.weather {
             let big = max(16, min(height * 0.5, width * 0.2))
             let small = max(9, min(big * 0.3, 17))
