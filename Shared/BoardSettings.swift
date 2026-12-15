@@ -127,10 +127,12 @@ nonisolated enum BoardSettings {
 
 /// Pełne minuty po `date` – wpisy osi czasu widgetu, żeby zegar zmieniał się co minutę.
 nonisolated enum ClockSchedule {
-    /// Ile minut naprzód przygotowujemy wpisy z zegarem. Dane odświeżamy co godzinę, reszta to zapas.
+    /// Ile minut naprzód przygotowujemy wpisy z zegarem. Odświeżamy co `clockRefreshMinutes`, reszta to zapas.
     /// Nie zwiększać bez pomiaru: system odrzuca za duże archiwum osi czasu („too large timeline archive”)
     /// i zamiast treści zostają szare kreski. Tak było przy 180 wpisach w trybie bezbarwnym (12 MB).
-    static let clockMinutes = 80
+    /// Archiwum trzyma każdy użyty styl ekranu osobno, a przycisk systemowy na zegarze dokłada ok. 30%.
+    static let clockMinutes = 60
+    static let clockRefreshMinutes = 45
     /// Bez zegara wystarczy wpis co kwadrans (wiek wiadomości, rotacja o pełnej godzinie).
     static let quarterHours = 12
 

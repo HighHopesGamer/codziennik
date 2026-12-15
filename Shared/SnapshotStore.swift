@@ -12,6 +12,18 @@ nonisolated enum SnapshotStore {
     static let newsMaxAge: TimeInterval = 10 * 60
     static let weatherMaxAge: TimeInterval = 20 * 60
 
+    /// Tak świeże dane widget pokazuje od razu, bez czekania na lokalizację i sieć. Po zmianie stylu ekranu
+    /// system rysuje widget od nowa i do tego czasu widać same kreski.
+    static let widgetMaxAge: TimeInterval = 40 * 60
+
+    /// Wiek najstarszej części danych albo `nil`, gdy czegoś brakuje (np. nowo wybranego tematu).
+    static func age(of snapshot: BoardSnapshot, topics: [String], place: WeatherPlace?, now: Date) -> TimeInterval? {
+        guard let news = snapshot.newsFetchedAt, let weather = snapshot.weather,
+              topics.allSatisfy({ snapshot.news[$0] != nil }),
+              place == nil || place?.name == weather.placeName else { return nil }
+        return max(0, now.timeIntervalSince(min(news, weather.fetchedAt)))
+    }
+
     static func load() -> BoardSnapshot {
         guard let data = try? Data(contentsOf: fileURL),
               let snapshot = try? decoder.decode(BoardSnapshot.self, from: data) else { return .empty }

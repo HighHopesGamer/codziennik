@@ -93,6 +93,52 @@
         }
       }
     },
+    "clock.help.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle die App einmal aus: Halte das Widget gedrückt, tippe auf „Widget bearbeiten“ und wähle bei „Tippen auf die Uhr“ das Öffnen der App „Uhr“. Danach öffnet ein Tippen auf die Uhrzeit sie sofort."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the app once: touch and hold the widget, tap “Edit Widget”, then under “Tap on the clock” choose to open the Clock app. From then on, tapping the time opens it right away."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz raz aplikację: przytrzymaj widżet, stuknij „Edytuj widżet”, a w polu „Stuknięcie w zegar” wskaż otwieranie aplikacji Zegar. Od tej chwili stuknięcie w godzinę otworzy ją od razu."
+          }
+        }
+      }
+    },
+    "clock.help.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uhr öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening Clock"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwieranie Zegara"
+          }
+        }
+      }
+    },
     "config.layout": {
       "extractionState": "manual",
       "localizations": {
@@ -1977,6 +2023,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Przytrzymaj palec na ekranie głównym, stuknij Edytuj → Dostosuj i wybierz Bezbarwny. Widget stanie się szklany, a tapeta będzie przez niego prześwitywać."
+          }
+        }
+      }
+    },
+    "widget.clockAction": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen auf die Uhr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap on the clock"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stuknięcie w zegar"
           }
         }
       }

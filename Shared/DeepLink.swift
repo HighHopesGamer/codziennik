@@ -5,26 +5,15 @@ import Foundation
 nonisolated enum DeepLink {
     static let scheme = "codziennik"
 
-    /// Systemowe aplikacje otwierane stuknięciem w zegar i pogodę.
-    enum SystemApp: String, CaseIterable, Sendable {
-        case clock, weather
+    /// Stuknięcie w pogodę: aplikacja przekazuje je do systemowej Pogody.
+    static let weather = URL(string: "\(scheme)://weather")!
+    /// Stuknięcie w zegar, gdy w ustawieniach widgetu nie wybrano aplikacji: pokazujemy instrukcję.
+    /// (Adresy `clock-…` aplikacji Zegar iOS otwiera tylko aplikacjom Apple.)
+    static let clockHelp = URL(string: "\(scheme)://clock")!
 
-        /// Link w widgecie.
-        var link: URL { URL(string: "\(DeepLink.scheme)://\(rawValue)")! }
-
-        /// Adres aplikacji Apple: Zegar (Alarmy – tego samego adresu używa ekran blokady) albo Pogoda.
-        var target: URL {
-            switch self {
-            case .clock: URL(string: "clock-alarm:default")!
-            case .weather: URL(string: "weather://")!
-            }
-        }
-    }
-
-    /// Dokąd prowadzi link z widgetu: artykuł, Zegar albo Pogoda. Nieznane linki dają `nil`.
+    /// Dokąd prowadzi link z widgetu: artykuł albo Pogoda. Nieznane linki dają `nil`.
     static func target(from url: URL) -> URL? {
-        if url.scheme == scheme, let app = url.host.flatMap(SystemApp.init(rawValue:)) { return app.target }
-        return articleURL(from: url)
+        url == weather ? URL(string: "weather://") : articleURL(from: url)
     }
 
     static func article(_ item: NewsItem) -> URL? {

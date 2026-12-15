@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 import WidgetKit
 
@@ -23,10 +24,21 @@ struct BoardProvider: TimelineProvider {
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<BoardEntry>) -> Void) {
+        Self.load(family: context.family, completion: completion)
+    }
+
+    static func load(family: WidgetFamily, completion: @escaping (Timeline<BoardEntry>) -> Void) {
         // System daje rozszerzeniu widgetu mało czasu. Jeśli pobieranie trwa dłużej niż `deadline`,
         // pokazujemy ostatnie zapisane dane (zapisuje je też aplikacja), a pobieranie kończy się w tle.
         let once = OnceCompletion(completion)
-        let showsClock = context.family == .systemMedium || BoardLayout.current.showsClock
+        let showsClock = family == .systemMedium || BoardLayout.current.showsClock
+        let cached = SnapshotStore.load()
+        let manual = BoardSettings.useCurrentLocation ? nil : BoardSettings.manualPlace
+        if let age = SnapshotStore.age(of: cached, topics: BoardSettings.topics, place: manual, now: .now),
+           age < SnapshotStore.widgetMaxAge {
+            once.fire(Self.timeline(cached, retrySoon: false, showsClock: showsClock, dataAge: age))
+            return
+        }
         Task {
             let snapshot = await SnapshotStore.refresh(location: LocationProvider())
             once.fire(Self.timeline(snapshot, retrySoon: false, showsClock: showsClock))
@@ -40,7 +52,7 @@ struct BoardProvider: TimelineProvider {
     static let deadline: Double = 10
 
     static func timeline(_ snapshot: BoardSnapshot, retrySoon: Bool, showsClock: Bool,
-                         now: Date = .now) -> Timeline<BoardEntry> {
+                         dataAge: TimeInterval = 0, now: Date = .now) -> Timeline<BoardEntry> {
         let topics = BoardSettings.topics
         let calendar = Calendar.current
         let nextHour = calendar.nextDate(after: now, matching: DateComponents(minute: 0, second: 0),
@@ -49,8 +61,11 @@ struct BoardProvider: TimelineProvider {
         // Ten sam zrzut danych, zmienia się tylko godzina (i co godzinę rotacja wiadomości).
         let entries = ([now] + ClockSchedule.entryDates(after: now, showsClock: showsClock, calendar: calendar))
             .map { BoardEntry(date: $0, snapshot: snapshot, topics: topics) }
-        // Nowe dane co godzinę; po przekroczeniu czasu próbujemy ponownie za kwadrans.
-        let next = retrySoon ? min(now.addingTimeInterval(15 * 60), nextHour) : nextHour.addingTimeInterval(60)
+        // Z zegarem odświeżamy, zanim skończą się minuty; bez zegara co godzinę.
+        // Po przekroczeniu czasu próbujemy ponownie za kwadrans.
+        let regular = showsClock ? now.addingTimeInterval(max(60, Double(ClockSchedule.clockRefreshMinutes) * 60 - dataAge))
+                                 : nextHour.addingTimeInterval(60)
+        let next = retrySoon ? min(now.addingTimeInterval(15 * 60), nextHour) : regular
         return Timeline(entries: entries, policy: .after(next))
     }
 }
@@ -66,8 +81,72 @@ private final class OnceCompletion: @unchecked Sendable {
     }
 }
 
+// MARK: iOS 27: aplikacja otwierana stuknięciem w zegar
+
+/// Ustawienie widgetu „Stuknięcie w zegar”. Adresów aplikacji Zegar iOS nie udostępnia innym aplikacjom,
+/// więc użytkownik wskazuje ją raz, a otwiera ją system (`RunSystemShortcutIntent`).
+@available(iOS 27.0, *)
+struct BoardConfigurationIntent: WidgetConfigurationIntent {
+    static let title: LocalizedStringResource = "widget.name"
+    static let description = IntentDescription("widget.description")
+
+    @Parameter(title: "widget.clockAction")
+    var clockAction: SystemShortcut?
+}
+
+@available(iOS 27.0, *)
+struct ConfiguredEntry: TimelineEntry {
+    let board: BoardEntry
+    let configuration: BoardConfigurationIntent
+    var date: Date { board.date }
+}
+
+@available(iOS 27.0, *)
+struct ConfiguredProvider: AppIntentTimelineProvider {
+    func placeholder(in context: Context) -> ConfiguredEntry {
+        ConfiguredEntry(board: BoardProvider().placeholder(in: context), configuration: BoardConfigurationIntent())
+    }
+
+    func snapshot(for configuration: BoardConfigurationIntent, in context: Context) async -> ConfiguredEntry {
+        await withCheckedContinuation { continuation in
+            BoardProvider().getSnapshot(in: context) {
+                continuation.resume(returning: ConfiguredEntry(board: $0, configuration: configuration))
+            }
+        }
+    }
+
+    func timeline(for configuration: BoardConfigurationIntent, in context: Context) async -> Timeline<ConfiguredEntry> {
+        let family = context.family
+        return await withCheckedContinuation { continuation in
+            BoardProvider.load(family: family) { timeline in
+                continuation.resume(returning: Timeline(
+                    entries: timeline.entries.map { ConfiguredEntry(board: $0, configuration: configuration) },
+                    policy: timeline.policy))
+            }
+        }
+    }
+}
+
+@available(iOS 27.0, *)
+struct ConfiguredWidgetView: View {
+    let entry: ConfiguredEntry
+
+    var body: some View {
+        if let action = entry.configuration.clockAction {
+            CodziennikWidgetView(entry: entry.board, clockButton: { label in
+                AnyView(Button(intent: RunSystemShortcutIntent(shortcut: action)) { label }.buttonStyle(.plain))
+            })
+        } else {
+            // Nic nie wybrano: stuknięcie otwiera aplikację z krótką instrukcją.
+            CodziennikWidgetView(entry: entry.board, clockLink: DeepLink.clockHelp)
+        }
+    }
+}
+
 struct CodziennikWidgetView: View {
     let entry: BoardEntry
+    var clockLink: URL?
+    var clockButton: ((AnyView) -> AnyView)?
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.widgetFamily) private var family
 
@@ -78,8 +157,9 @@ struct CodziennikWidgetView: View {
                   density: family == .systemMedium ? .compact : .full,
                   layout: entry.layout,
                   link: { DeepLink.article($0) },
-                  clockLink: DeepLink.SystemApp.clock.link,
-                  weatherLink: DeepLink.SystemApp.weather.link)
+                  clockLink: clockLink,
+                  clockButton: clockButton,
+                  weatherLink: DeepLink.weather)
             .containerBackground(for: .widget) { style.paper }
             .environment(\.colorScheme, dark ? .dark : .light)
     }
@@ -89,10 +169,24 @@ struct CodziennikWidget: Widget {
     let kind = "CodziennikBoard"
 
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: kind, provider: BoardProvider()) { entry in
-            CodziennikWidgetView(entry: entry)
+        if #available(iOS 27.0, *) {
+            return AppIntentConfiguration(kind: kind, intent: BoardConfigurationIntent.self,
+                                          provider: ConfiguredProvider()) { entry in
+                ConfiguredWidgetView(entry: entry)
+            }
+            .boardOptions()
+        } else {
+            return StaticConfiguration(kind: kind, provider: BoardProvider()) { entry in
+                CodziennikWidgetView(entry: entry)
+            }
+            .boardOptions()
         }
-        .configurationDisplayName(L10n.tr("widget.name"))
+    }
+}
+
+private extension WidgetConfiguration {
+    func boardOptions() -> some WidgetConfiguration {
+        configurationDisplayName(L10n.tr("widget.name"))
         .description(L10n.tr("widget.description"))
         .supportedFamilies([.systemMedium, .systemLarge, .systemExtraLarge])  // średni: tylko zegar i pogoda
         .contentMarginsDisabled()

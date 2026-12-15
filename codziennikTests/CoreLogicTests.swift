@@ -110,15 +110,31 @@ struct BoardSettingsTests {
         let now = cal.date(from: DateComponents(year: 2026, month: 12, day: 12, hour: 8, minute: 1, second: 5))!
         // 180 wpisów z pełną tablicą przekraczało limit archiwum (puste kreski w trybie bezbarwnym).
         let clock = ClockSchedule.entryDates(after: now, showsClock: true, calendar: cal)
-        #expect(clock.count <= 80)
-        // Zapas ponad cogodzinne odświeżanie danych, żeby zegar nie stanął.
-        #expect(clock.last!.timeIntervalSince(now) > 75 * 60)
+        #expect(clock.count <= 60)
+        // Zapas ponad odświeżanie danych, żeby zegar nie stanął.
+        #expect(clock.last!.timeIntervalSince(now) > Double(ClockSchedule.clockRefreshMinutes + 10) * 60)
 
         // Układy bez zegara: co kwadrans, razem z pełną godziną (rotacja wiadomości).
         let noClock = ClockSchedule.entryDates(after: now, showsClock: false, calendar: cal)
         #expect(noClock.count == 12)
         #expect(noClock.allSatisfy { cal.component(.minute, from: $0) % 15 == 0 })
         #expect(noClock.contains { cal.component(.minute, from: $0) == 0 })
+    }
+
+    @Test func freshDataIsShownWithoutWaitingForNetwork() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        var snapshot = SampleBoard.snapshot
+        let topics = Array(snapshot.news.keys)
+        snapshot.newsFetchedAt = now.addingTimeInterval(-600)
+        snapshot.weather?.fetchedAt = now.addingTimeInterval(-1200)
+        #expect(SnapshotStore.age(of: snapshot, topics: topics, place: nil, now: now) == 1200)
+        // Nowy temat, inne miasto albo brak danych: trzeba pobrać.
+        #expect(SnapshotStore.age(of: snapshot, topics: topics + ["nowy"], place: nil, now: now) == nil)
+        #expect(SnapshotStore.age(of: snapshot, topics: topics,
+                                  place: WeatherPlace(name: "Inne", latitude: 0, longitude: 0), now: now) == nil)
+        #expect(SnapshotStore.age(of: .empty, topics: [], place: nil, now: now) == nil)
+        // Widget musi pobrać nowe dane przy najbliższym planowym odświeżeniu.
+        #expect(SnapshotStore.widgetMaxAge < Double(ClockSchedule.clockRefreshMinutes) * 60)
     }
 
     @Test func placeIsRoundedToAboutOneKilometre() {
@@ -242,11 +258,14 @@ struct NetworkingTests {
         #expect(DeepLink.articleURL(from: link)?.absoluteString == URL(string: item.url)?.absoluteString)
     }
 
-    @Test func clockAndWeatherOpenAppleApps() {
-        #expect(DeepLink.SystemApp.clock.link.absoluteString == "codziennik://clock")
-        #expect(DeepLink.SystemApp.weather.link.absoluteString == "codziennik://weather")
-        #expect(DeepLink.target(from: DeepLink.SystemApp.clock.link)?.scheme == "clock-alarm")
-        #expect(DeepLink.target(from: DeepLink.SystemApp.weather.link)?.scheme == "weather")
+    @Test func weatherOpensAppleAppAndClockShowsHelp() {
+        #expect(DeepLink.target(from: DeepLink.weather)?.scheme == "weather")
+        #expect(DeepLink.target(from: DeepLink.clockHelp) == nil)
+        for lang in ["pl", "en", "de"] {
+            for key in ["widget.clockAction", "clock.help.title", "clock.help.message"] {
+                #expect(L10n.tr(key, lang: lang) != key)
+            }
+        }
         #expect(DeepLink.target(from: URL(string: "codziennik://settings")!) == nil)
         #expect(DeepLink.target(from: URL(string: "other://clock")!) == nil)
         #expect(DeepLink.target(from: URL(string: "codziennik://article?u=https://a.pl/x")!)?.absoluteString == "https://a.pl/x")

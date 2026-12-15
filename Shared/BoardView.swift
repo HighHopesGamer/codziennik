@@ -17,6 +17,8 @@ struct BoardView: View {
     var link: (NewsItem) -> URL? = { URL(string: $0.url) }
     /// Dokąd prowadzi stuknięcie w zegar i pogodę (tylko widget; w aplikacji bez linków).
     var clockLink: URL?
+    /// Zamiast linku: przycisk systemowy owinięty wokół zegara (widget na iOS 27).
+    var clockButton: ((AnyView) -> AnyView)?
     var weatherLink: URL?
     /// Nieużywane (zegar zawsze pokazuje `date`); zostawione dla zgodności wywołań.
     var liveClock = true
@@ -125,8 +127,13 @@ struct BoardView: View {
         }
     }
 
+    @ViewBuilder
     private func clock(width: CGFloat, height: CGFloat) -> some View {
-        linked(clockLink) { clockContent(width: width, height: height) }
+        if let clockButton {
+            clockButton(AnyView(clockContent(width: width, height: height).contentShape(.rect)))
+        } else {
+            linked(clockLink) { clockContent(width: width, height: height) }
+        }
     }
 
     private func weather(width: CGFloat, height: CGFloat) -> some View {

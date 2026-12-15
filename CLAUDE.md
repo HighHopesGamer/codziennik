@@ -10,6 +10,8 @@ Ogólne zasady (wygląd, języki, wydania, ASC) są w `~/.claude/CLAUDE.md`. Tu 
 - Katalog tematów + kanałów: `Shared/Topics.json` (w aplikacji) i `docs/catalog.json` (GitHub Pages, aplikacja sprawdza raz na dobę i bierze nowszy `version`). Repo jest publiczne – żadnych sekretów.
 - Widok tablicy: `Shared/BoardView.swift` (układ 25/25/50, w poziomie kolumny). Bez linii między segmentami – życzenie użytkownika.
 - Wybór tematów tylko w aplikacji; widget pokazuje tylko tablicę (zegar, pogoda, 3 tematy).
+- Stuknięcie w zegar: adresów `clock-…` iOS nie otwiera obcym aplikacjom (sprawdzone na iPhonie), więc od iOS 27 użytkownik wybiera aplikację w „Edytuj widżet” (`SystemShortcut` + `RunSystemShortcutIntent`). Stuknięcie w pogodę: `codziennik://weather` → `weather://`.
+- Archiwum osi czasu widgetu ma limit ok. 10 MB (sumują się style ekranu); po zmianach w widgecie zmierz je w symulatorze. Przy świeżych danych widget rysuje się z pamięci (`SnapshotStore.widgetMaxAge`).
 - Pogoda domyślnie dla bieżącej lokalizacji; współrzędne zaokrąglane do 0,01°.
 
 ## Katalog kanałów (dawniej serwer)
